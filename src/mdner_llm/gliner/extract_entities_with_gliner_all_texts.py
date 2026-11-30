@@ -7,6 +7,7 @@ from pathlib import Path
 
 import click
 import loguru
+from dotenv import load_dotenv
 from gliner import GLiNER
 from gliner2 import AutoExtractor
 from gliner2.processor import WhitespaceTokenSplitter
@@ -421,8 +422,8 @@ def extract_entities_with_gliner_all_texts(
 )
 @click.option(
     "--device",
-    type=str,
-    default=click.Choice(["cpu", "cuda"], case_sensitive=False),
+    type=click.Choice(["cpu", "cuda"], case_sensitive=False),
+    default="cuda",
     help="Device to run inference on (CPU or GPU).",
 )
 @click.option(
@@ -443,6 +444,8 @@ def run_main_from_cli(
     model_name_id: str | None,
 ) -> None:
     """Run CLI entrypoint for batch entity extraction."""
+    # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
+    load_dotenv()
     logger = create_logger(level="INFO")
     extract_entities_with_gliner_all_texts(
         texts_path=texts_path,
