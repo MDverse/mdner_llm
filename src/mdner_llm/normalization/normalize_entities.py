@@ -226,9 +226,9 @@ def norm_mol(predicted_entity: str) -> dict[str, Any]:
             if chebi_id
             else None,
         }
-    # 4. Other sequence types (DNA, RNA, LIPID, etc.)
+    # 4. Other sequence types (DNA, RNA, LIPID, etc.): no database, keep the text.
     return {
-        "text_normalized": cleaned_predicted_entity,
+        "text_normalized": predicted_entity,
         "molecular_type": detected_type,
     }
 
@@ -379,6 +379,7 @@ def main(
 @click.option(
     "--model-name",
     type=str,
+    required=True,
     help="Name of the LLM model to use for simulation time normalization.",
 )
 @click.option(
