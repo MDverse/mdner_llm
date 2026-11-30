@@ -353,37 +353,48 @@ def get_generation_group(family_name: str) -> str:
 
 
 def aggregate_cv_metrics(df: pd.DataFrame) -> pd.DataFrame:
-    """Aggregate GLiNER metrics by model and category across CV folds.
+    """Aggregate GLiNER metrics by model and category across seeds and CV folds.
+
+    For each metric, ``<metric>_std`` is the standard deviation between folds
+    (computed within each seed, then averaged over seeds) and
+    ``<metric>_std_seeds`` is the standard deviation between seeds
+    (of the scores averaged over the folds of each seed).
+    Both are NaN for zero-shot models, evaluated once on all texts.
 
     Returns
     -------
     pd.DataFrame
-        A summary DataFrame with mean and standard deviation of metrics across folds,
+        A summary DataFrame with mean and standard deviations of metrics,
         including information about the base model and F1 improvement.
     """
-    # Aggregate metrics within each fold
-    fold_metrics = df.groupby(["model", "category", "fold"], as_index=False).agg(
+    metrics = ["precision", "f1", "recall", "latency_by_entity"]
+    # One row per model, category, seed and fold
+    run_metrics = df.groupby(["model", "category", "seed", "fold"], as_index=False).agg(
         precision=("precision_no_hallucination", "mean"),
         f1=("f1_no_hallucination", "mean"),
         recall=("recall", "mean"),
         total_inference_time_sec=("total_inference_time_sec", "sum"),
         nb_predicted_entities=("nb_predicted_entities", "sum"),
     )
-    # Compute latency per predicted entity for each fold
-    fold_metrics["latency_by_entity_sec"] = fold_metrics[
-        "total_inference_time_sec"
-    ].div(fold_metrics["nb_predicted_entities"].replace(0, np.nan))
-    # Compute mean and standard deviation across folds
-    summary = fold_metrics.groupby(["model", "category"], as_index=False).agg(
-        precision_mean=("precision", "mean"),
-        precision_std=("precision", "std"),
-        f1_mean=("f1", "mean"),
-        f1_std=("f1", "std"),
-        recall_mean=("recall", "mean"),
-        recall_std=("recall", "std"),
-        latency_by_entity_mean=("latency_by_entity_sec", "mean"),
-        latency_by_entity_std=("latency_by_entity_sec", "std"),
+    # Compute latency per predicted entity for each run
+    run_metrics["latency_by_entity"] = run_metrics["total_inference_time_sec"].div(
+        run_metrics["nb_predicted_entities"].replace(0, np.nan)
+    )
+    # Mean and standard deviation between folds, within each seed
+    seed_metrics = run_metrics.groupby(
+        ["model", "category", "seed"], as_index=False
+    ).agg(
+        **{f"{metric}_mean": (metric, "mean") for metric in metrics},
+        **{f"{metric}_std": (metric, "std") for metric in metrics},
         n_folds=("fold", "nunique"),
+    )
+    # Average over seeds, and standard deviation between seed means
+    summary = seed_metrics.groupby(["model", "category"], as_index=False).agg(
+        **{f"{metric}_mean": (f"{metric}_mean", "mean") for metric in metrics},
+        **{f"{metric}_std": (f"{metric}_std", "mean") for metric in metrics},
+        **{f"{metric}_std_seeds": (f"{metric}_mean", "std") for metric in metrics},
+        n_folds=("n_folds", "max"),
+        n_seeds=("seed", "nunique"),
     )
     # Associate each fine-tuned model with its base model
     summary["base_model"] = summary["model"].str.replace("-finetuned", "", regex=False)
@@ -588,13 +599,13 @@ def format_mean_std(mean: pd.Series, std: pd.Series) -> pd.Series:
     Returns
     -------
     pd.Series
-        A series of strings formatted as "mean ± std" with two decimal places.
+        A series of strings formatted as "mean ± std" with two decimal places,
+        or only "mean" when the standard deviation is NaN (e.g. zero-shot models).
     """
-    # Format mean to two decimal places and std to one decimal place
-    # if std is NaN, remove the ± part and just show the mean
-    if std.isna().all():
-        return mean.map("{:.2f}".format)
-    return mean.map("{:.2f}".format) + " ± " + std.map("{:.1f}".format)
+    formatted = mean.map("{:.2f}".format)
+    has_std = std.notna()
+    formatted[has_std] += " ± " + std[has_std].map("{:.2f}".format)
+    return formatted
 
 
 def plot_confidence_retention_curves(
