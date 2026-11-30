@@ -22,7 +22,7 @@ gliner_settings:
     - name: "gliner2.5-base"
       path: "fastino/gliner2.5-base-v1"
     - name: "gliner2.5-base-finetuned"
-      path: "results/gliner/models/gliner2.5-base-v1-finetuned/fold_3/best"
+      path: "results/gliner/models/gliner2.5-base-v1-finetuned/seed_42/fold_3/best"
 
 # LLM evaluation specifications.
 llm_settings:
