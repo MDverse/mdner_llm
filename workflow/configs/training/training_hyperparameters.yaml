@@ -1,14 +1,21 @@
+# Common fine-tuning configuration shared by all GLiNER models.
+# The pretrained model (model.name), the experiment name and the training seed
+# are given on the command line (see `train-gliner --help`),
+# so that all models are trained with exactly the same hyperparameters.
+
 model:
-  name: "fastino/gliner2-large-v1" # Pretrained base model ID or path
-  experiment_name: "gliner2-large-v1-finetuned" # Experiment run tag
-  output_dir: "results/gliner/models" # Directory to save everything (checkpoints, data, plots, etc.)
+  output_dir: "results/gliner/models" # Models are saved in <output_dir>/<experiment_name>/seed_<seed>/fold_<fold>
+
+# Training seeds: each model is trained once per seed, on the same folds.
+# The fold split only depends on data.seed, so it is identical for all seeds.
+seeds: [42, 43, 44, 45, 46]
 
 data:
   annotations_path: "data/groundtruth" # Directory with annotated JSON files
   cv_folds: 5 # Number of cross-validation folds (1 = no CV)
   train_ratio: 0.8 # Fraction of data used for training
   val_ratio: 0.2 # Fraction of data used for validation
-  seed: 42 # Seed for reproducible data splits
+  seed: 42 # Seed for the fold split (kept fixed: same folds for every training seed)
   max_tokens: 1024 # Max tokens/words per sequence chunk (using WhitespaceTokenSplitter for tokenization)
   overlap_tokens: 30 # Overlapping tokens between consecutive chunks
 
@@ -27,17 +34,24 @@ training:
   prefetch_factor: 2 # Batches prefetched per worker
 
   # Training steps
+  # ~103 training texts / 8 = ~13 updates per epoch, i.e. up to ~260 updates.
   num_epochs: 20 # Total training passes through the dataset
   max_steps: -1 # Step limit (-1 defers to num_epochs)
 
   # Batch size
+  # Batch of 1 text (up to 1024 tokens) so that the large model fits in GPU memory,
+  # with an effective batch size of 8 (twice more updates than with 16).
   batch_size: 1 # Training batch size per GPU
-  gradient_accumulation_steps: 32 # Steps to accumulate before weight updates (only for training not validation)
+  gradient_accumulation_steps: 8 # Steps to accumulate before weight updates (only for training not validation)
   eval_batch_size: 8 # Validation batch size per GPU
 
   # Learning rates
-  encoder_lr: 1.5e-05 # Learning rate (LR) for encoder layers
-  task_lr: 3e-05 # Learning rate (LR) for task-specific layers
+  # Encoder: 2e-5, a standard value to fine-tune pretrained transformers
+  # (gliner2 default: 1e-5, a bit low for ~260 updates).
+  # Task heads (already pretrained): 1e-4, 5x the encoder,
+  # but more cautious than the gliner2 default (5e-4) with ~100 training texts.
+  encoder_lr: 2e-05 # Learning rate (LR) for encoder layers
+  task_lr: 1e-04 # Learning rate (LR) for task-specific layers
   warmup_ratio: 0.1 # Fraction of total steps for LR warmup
   warmup_steps: 0 # Exact warmup step count (0 uses ratio)
   scheduler_type: "cosine" # LR decay schedule ("linear", "cosine", etc.)
@@ -46,13 +60,15 @@ training:
   weight_decay: 0.01 # L2 regularization strength
   adam_beta1: 0.9 # Momentum decay for Adam optimizer
   adam_beta2: 0.999 # Second moment scale for Adam optimizer
+  max_grad_norm: 1.0 # Maximum gradient norm for gradient clipping (gliner2 default)
 
   # Precision / hardware
-  # Defaults to FP32 mixed precision.
+  # Full FP32 for all models: same numerical precision for every model,
+  # and no risk of BF16 instabilities (previously seen with GLiNER2.5).
   fp16: False # Enable FP16 mixed precision
-  bf16: True # Enable BF16 mixed precision
+  bf16: False # Enable BF16 mixed precision
 
-  # LoRA settings
+  # LoRA settings (not used: full fine-tuning)
   use_lora: False # Toggle parameter-efficient LoRA tuning
   lora_r: 16 # Rank dimension of LoRA matrices
   lora_alpha: 32.0 # LoRA scaling factor (typically 2 * r)
@@ -61,10 +77,11 @@ training:
   save_adapter_only: True # Save adapter weights only, not base model
 
   # Checkpointing
+  # Validation F1 is noisy (~26 texts): patience of 5 epochs to avoid stopping too early.
   eval_strategy: "epoch" # Evaluation cadence ("epoch", "steps", "no")
   save_total_limit: 3 # Max saved checkpoints kept on disk
   early_stopping: True # Stop early when validation plateaus
-  early_stopping_patience: 3 # Checkpoint evaluations tolerated without gain
+  early_stopping_patience: 5 # Checkpoint evaluations tolerated without gain
   metric_for_best: "eval_f1" # Target metric used to select best model
   greater_is_better: True # Direction of target metric optimization
   save_best: True # Keep the highest-scoring checkpoint
@@ -74,9 +91,11 @@ training:
   logging_first_step: True # Emit logs at step 1
 
   # Other
-  seed: 42 # Seed for training run reproducibility
+  seed: 42 # Training seed (overridden by --seed, one run per value of `seeds`)
   deterministic: True # Force deterministic GPU kernel execution
-  gradient_checkpointing: False # Trade compute for lower VRAM usage
+  # Needed for the large model in FP32: without it, the longest text (857 words)
+  # runs out of GPU memory and gliner2 silently skips it. Same results, ~30% slower.
+  gradient_checkpointing: True # Trade compute for lower VRAM usage
   max_train_samples: -1 # Training sample cap (-1 uses full set)
   max_eval_samples: -1 # Eval sample cap (-1 uses full set)
   validate_data: True # Validate sample integrity before training
