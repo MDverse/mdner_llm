@@ -204,6 +204,18 @@
     "openrouter_link": "https://openrouter.ai/google/gemini-4-argon"
   },
   {
+    "id": "google/gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "size_in_B": {
+      "active": null,
+      "all": null
+    },
+    "open_weight": false,
+    "architecture": "MoE Decoder",
+    "release_date": "2026-11-18",
+    "openrouter_link": "https://openrouter.ai/google/gemini-4-neon"
+  },
+  {
     "id": "x-ai/grok-4.7",
     "name": "Grok 4.7",
     "size_in_B": {
