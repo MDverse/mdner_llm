@@ -25,6 +25,7 @@ import pandas as pd
 import torch
 import torch.multiprocessing as mp
 import yaml
+from dotenv import load_dotenv
 from gliner2 import AutoExtractor, GLiNER2
 from gliner2.processor import WhitespaceTokenSplitter
 from gliner2.training.data import InputExample, TrainingDataset
@@ -39,10 +40,17 @@ from mdner_llm.normalization.normalize_entities import check_hallucination
 
 
 def load_config(
-    config_path: str | Path, logger: "loguru.Logger" = loguru.logger
+    config_path: str | Path,
+    logger: "loguru.Logger" = loguru.logger,
+    model_name: str | None = None,
+    experiment_name: str | None = None,
+    seed: int | None = None,
 ) -> GLiNERConfig | None:
     """
     Load and validate YAML configuration for GLiNER training.
+
+    `model_name`, `experiment_name` and `seed`, when given, override the
+    values of the YAML file. This allows one common YAML for all models.
 
     Returns
     -------
@@ -63,6 +71,13 @@ def load_config(
         if raw_config is None:
             logger.warning("Config file is empty.")
             return None
+        # Override YAML values with the command-line ones.
+        if model_name is not None:
+            raw_config.setdefault("model", {})["name"] = model_name
+        if experiment_name is not None:
+            raw_config.setdefault("model", {})["experiment_name"] = experiment_name
+        if seed is not None:
+            raw_config.setdefault("training", {})["seed"] = seed
         # Validate config through Pydantic model.
         validated_config = GLiNERConfig.model_validate(raw_config)
     except yaml.YAMLError as exc:
@@ -766,8 +781,13 @@ def train_all_folds(
     RuntimeError
         If a fold process dies without returning its results.
     """
-    # Setup output directory.
-    output_dir = Path(cfg.model.output_dir) / f"{cfg.model.experiment_name}"
+    # Setup output directory: one sub-directory per training seed.
+    # Example: results/gliner/models/gliner2-base-v1-finetuned/seed_42
+    output_dir = (
+        Path(cfg.model.output_dir)
+        / cfg.model.experiment_name
+        / f"seed_{cfg.training.seed}"
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     # Create dataset from annotation files
     dataset, selected_annotation_paths, urls = build_train_dataset(
@@ -831,17 +851,35 @@ def train_all_folds(
     return all_results
 
 
-def main(config_path: str | Path) -> None:
-    """Train GLINER2 model using the specified training configuration file."""
+def main(
+    config_path: str | Path,
+    model_name: str | None = None,
+    experiment_name: str | None = None,
+    seed: int | None = None,
+) -> None:
+    """Train GLINER2 model using the specified training configuration file.
+
+    Raises
+    ------
+    SystemExit
+        If the configuration cannot be loaded, so that Snakemake sees the failure.
+    """
     # Initialize logger.
     logger = create_logger(level="DEBUG")
     logger.info("Starting GLiNER2 finetuning process.")
     # Load config.
-    cfg = load_config(config_path, logger=logger)
+    cfg = load_config(
+        config_path,
+        logger=logger,
+        model_name=model_name,
+        experiment_name=experiment_name,
+        seed=seed,
+    )
     if not cfg:
         logger.error("Failed to load training configuration.")
         logger.error("Exiting training process.")
-        return
+        # Exit with an error code, otherwise Snakemake marks training as done.
+        raise SystemExit(1)
     # Execute the training pipeline.
     train_all_folds(cfg, logger=logger)
 
@@ -852,9 +890,33 @@ def main(config_path: str | Path) -> None:
     type=click.Path(exists=True, dir_okay=False),
     help="Path to the training config YAML file.",
 )
-def run_main_from_cli(config_path: str | Path) -> None:
+@click.option(
+    "--model-name",
+    default=None,
+    help="Pretrained model to fine-tune (overrides model.name in the YAML).",
+)
+@click.option(
+    "--experiment-name",
+    default=None,
+    help="Experiment name, used as output folder (overrides the YAML).",
+)
+@click.option(
+    "--seed",
+    type=int,
+    default=None,
+    help="Training seed (overrides training.seed in the YAML).",
+)
+def run_main_from_cli(
+    config_path: str | Path,
+    model_name: str | None,
+    experiment_name: str | None,
+    seed: int | None,
+) -> None:
     """Run the main function with config path from CLI."""
-    main(config_path)
+    # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
+    # Fold processes inherit these environment variables.
+    load_dotenv()
+    main(config_path, model_name, experiment_name, seed)
 
 
 if __name__ == "__main__":
