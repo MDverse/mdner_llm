@@ -12,6 +12,9 @@ annotation file or a directory of annotation files. Specifically, it:
 - Removes unwanted entities based on a predefined list (e.g., 'water',
   'protein', 'lipid') with case-insensitive matching.
 - Sorts entities in order of their appearance in the text (by start index).
+- When validating a directory, checks annotation consistency across files:
+  every occurrence in a raw text of an annotation found in any file must be
+  annotated as an entity.
 - Logs all warnings and actions, including removed entities, using loguru.
 - Persists the cleaned and sorted annotations back to the original JSON
   file.
@@ -19,6 +22,7 @@ annotation file or a directory of annotation files. Specifically, it:
 
 import json
 import operator
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -28,6 +32,10 @@ import loguru
 
 from mdner_llm.annotations.categories import BLACKLIST
 from mdner_llm.logger import create_logger
+
+# Categories and minimal text length considered for the consistency check
+CONSISTENCY_CATEGORIES = {"MOL", "SOFTNAME", "FFM"}
+CONSISTENCY_MIN_LENGTH = 3
 
 
 def remove_unwanted_entities(
@@ -249,6 +257,77 @@ def validate_annotations(
     }
 
 
+def check_annotations_consistency(
+    annotation_files: list[Path],
+    logger: "loguru.Logger" = loguru.logger,
+) -> int:
+    """Check that known annotations are annotated everywhere they appear.
+
+    Entities from all files are gathered into a set of unique annotations
+    (entity texts). Only entities of categories MOL, SOFTNAME and FFM with
+    at least 3 characters are considered. Then, for each file, every occurrence of a
+    unique annotation in the raw text must correspond to an annotated entity.
+
+    Matching is case-insensitive and restricted to whole words: an occurrence
+    must not be directly preceded or followed by a word character.
+
+    Parameters
+    ----------
+    annotation_files : list[Path]
+        JSON annotation files to check.
+    logger : loguru.Logger, optional
+        Logger used to report missing annotations.
+
+    Returns
+    -------
+    int
+        Number of occurrences of known annotations that are not annotated.
+    """
+    # Load all JSON files
+    all_data = {}
+    for json_name in annotation_files:
+        with open(json_name, "r", encoding="utf-8") as f:
+            json_content = json.load(f)
+            all_data[json_name] = {
+                "raw_text": json_content.get("raw_text", ""),
+                "entities": json_content.get("entities", []),
+            }
+    # Get unique annotations, with the categories they were annotated with
+    unique_entities = set()
+    for data in all_data.values():
+        for entities in data.get("entities", []):
+            entity_text = entities.get("text", "")
+            entity_category = entities.get("category")
+            if (
+                entity_category in CONSISTENCY_CATEGORIES
+                and len(entity_text) >= CONSISTENCY_MIN_LENGTH
+            ):
+                unique_entities.add(entity_text.casefold())
+    logger.info(
+        f"Found {len(unique_entities)} unique entities "
+        f"in {len(all_data)} files that will be checked for consistency."
+    )
+    # Compile one whole-word regex per unique annotation
+    patterns = {
+        text.casefold(): re.compile(rf"(?<!\w){re.escape(text)}(?!\w)", re.IGNORECASE)
+        for text in unique_entities
+    }
+
+    count_missing = 0
+    for json_file, data in all_data.items():
+        raw_text = data.get("raw_text", "")
+        unique_entities_in_file = {entity["text"].casefold() for entity in data.get("entities", [])}
+        for entity_text, entity_pattern in patterns.items():
+            for _ in entity_pattern.finditer(raw_text):
+                if not any(entity_text for unique_entity in unique_entities_in_file if entity_text.casefold() in unique_entity):
+                    count_missing += 1
+                    logger.error(
+                        f"Missing annotation: '{entity_text}' in {json_file}"
+                        f"(annotated elsewhere as)"
+                    )
+    return count_missing
+
+
 def validate_all_annotations_from_dir(
     annotations_dir: str, log_path: str | None = None
 ):
@@ -275,6 +354,8 @@ def validate_all_annotations_from_dir(
         total_invalid_boundaries += count_errors["invalid_boundaries"]
         total_removed += count_errors["removed"]
         total_unknown_categories += count_errors["unknown_categories"]
+    # Check annotation consistency across all files
+    total_missing = check_annotations_consistency(annotation_files, logger)
     # Log summary
     logger.info(f"Total text mismatches: {total_text_mismatches}")
     logger.info(f"Total span mismatches: {total_span_mismatches}")
@@ -282,6 +363,7 @@ def validate_all_annotations_from_dir(
     logger.info(f"Total removed entities: {total_removed}")
     logger.info(f"Total entities with invalid boundaries: {total_invalid_boundaries}")
     logger.info(f"Total unknown categories: {total_unknown_categories}")
+    logger.info(f"Total missing annotations: {total_missing}")
     logger.success("Validation completed successfully!")
 
 
