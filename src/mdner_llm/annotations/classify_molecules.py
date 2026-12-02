@@ -507,8 +507,8 @@ def create_molecules_database(
     database = load_database(db_path)
     new = database[~database["name"].isin(names_before)]
     logger.success(f"Added {len(new)}/{total} molecules to {db_path}.")
-    # Log how it was classified: LLM, PDB, UniProt or REGEX.
-    logger.info(f"Sources:\n{new['curation'].str[0].value_counts().to_string()}")
+    # Log how the whole database was classified: LLM, PDB, UniProt or REGEX.
+    logger.info(f"Sources:\n{database['curation'].str[0].value_counts().to_string()}")
     # Log the number of molecules per category.
     logger.info(f"Categories:\n{database['category'].value_counts().to_string()}")
     elapsed_time = int(time.perf_counter() - start_time)
