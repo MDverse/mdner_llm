@@ -45,12 +45,6 @@
         },
         {
             "category": "MOL",
-            "text": "peroxidase",
-            "start": 324,
-            "end": 334
-        },
-        {
-            "category": "MOL",
             "text": "hydrogen peroxide",
             "start": 362,
             "end": 379
