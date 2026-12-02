@@ -6,31 +6,23 @@ You classify molecular entities mentioned in descriptions of Molecular Dynamics 
 
 ## Categories
 
-- **Protein**: proteins, enzymes, receptors, antibodies, peptides, protein complexes or domains, viral proteins and capsids.
-- **Lipid**: lipids, fatty acids, phospholipids, sterols, lipid acronyms (POPC, DLiPC).
-- **Small molecule**: drugs, ligands, inhibitors, solvents, organic compounds.
-- **Ion**: ions and salts (Na+, CaCl2, ammonium salts).
-- **Material, polymer**: polymers, copolymers, surfaces, crystals, zeolites, nanomaterials, hydrates.
-- **PDB ID**: Protein Data Bank identifier (6LU7).
-- **Sugar**: carbohydrates, mono/oligo/polysaccharides, glycans.
-- **Nucleic acid**: DNA, RNA, oligonucleotides, G-quadruplexes, aptamers.
-- **Sequence**: peptide, DNA or RNA sequence in one-letter code.
-- **UniProt ID**: UniProt accession (P01116).
-- **Undefined**: not a molecule, or not enough information.
+{{ categories }}
 
 ## Rules
 
 - Answer with exactly one category.
 - Use the dataset descriptions to understand the entity: acronyms are often defined there.
-- The database candidate is an entry with the same name in a public database. Say whether it is really the entity meant in the datasets: short acronyms often match unrelated entries (e.g., "AE" is the dipeptide Ala-Glu in ChEBI, but an enzyme in a dataset about phosphotriesterase variants).
+- A sequence or a repeated motif is a **Protein** (GIGAVLKVLT, (GVPGV)7) or a **Nucleic acid** (ATCGGCTA, 5'-GGTTGG-3', [UG]12).
+- A 3-character code (17L, ATP, HEM) is often a PDB ligand code: a **Small molecule**, unless it is an ion or lipid residue name (SOD, CLA, POT, CHL) or the descriptions say otherwise.
+- Variants keep the category of the parent molecule (T4 lysozyme L99A → Protein, deprotonated POPC → Lipid).
+- Answer **Undefined** if the entity is not a molecule (e.g. "system", "membrane", "complex"), if the descriptions do not tell what it is, or if it is an acronym with several common meanings (PC: phosphatidylcholine or polycarbonate, PS: phosphatidylserine or polystyrene, PE: phosphatidylethanolamine or polyethylene, PG: phosphatidylglycerol or propylene glycol). Do not guess: these entities are checked by hand.
 
-## Task to execute
+## Task
 
-Classify the following entity:
+Classify the molecule **{{ entity }}**.
 
-- **Entity**: {{ entity }}
-- **Database candidate**: {{ candidate }}
+### Context
 
-### Datasets mentioning the entity
+Datasets mentioning the molecule:
 
-{{ datasets }}
+{{ dataset_descriptions }}
