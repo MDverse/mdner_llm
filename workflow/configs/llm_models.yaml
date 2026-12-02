@@ -64,6 +64,7 @@ full_eval_models:
   - "nvidia/nemotron-3.5-lightning"
   - "nvidia/nemotron-3.5-super-vl"
   - "anthropic/claude-fable-5.2"
+  - "google/gemini-4-neon"
 
 # --- Scenario 3: Determinism (repeated runs of some models) ---
 # Run 1 reuses the Scenario 2 run (with_instructor_with_guidelines, T = 1).
