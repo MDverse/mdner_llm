@@ -458,6 +458,31 @@ def save_database(database: pd.DataFrame, path: Path) -> None:
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def log_database_stats(
+    database: pd.DataFrame, logger: "loguru.Logger" = loguru.logger
+) -> None:
+    """Log statistics on the whole molecules database.
+
+    Missing values are counted (`dropna=False`), so molecules
+    without a category or a model name are not hidden.
+    """
+    logger.info(f"Molecules in database: {len(database)}")
+    if database.empty:
+        return
+    # Number of empty fields per column, e.g. no "model_name" for PDB IDs.
+    logger.info(f"Missing values per column:\n{database.isna().sum().to_string()}")
+    # Number of molecules per category.
+    categories = database["category"].value_counts(dropna=False)
+    logger.info(f"Molecules per category:\n{categories.to_string()}")
+    # Number of molecules per classification source (first curation step):
+    # LLM, PDB, Uniprot or REGEX.
+    sources = database["curation"].str[0].value_counts(dropna=False)
+    logger.info(f"Molecules per source:\n{sources.to_string()}")
+    # Number of molecules per LLM used to classify them.
+    models = database["model_name"].value_counts(dropna=False)
+    logger.info(f"Molecules per model:\n{models.to_string()}")
+
+
 def create_molecules_database(
     annotations_path: Path,
     db_path: Path,
@@ -507,10 +532,7 @@ def create_molecules_database(
     database = load_database(db_path)
     new = database[~database["name"].isin(names_before)]
     logger.success(f"Added {len(new)}/{total} molecules to {db_path}.")
-    # Log how the whole database was classified: LLM, PDB, UniProt or REGEX.
-    logger.info(f"Sources:\n{database['curation'].str[0].value_counts().to_string()}")
-    # Log the number of molecules per category.
-    logger.info(f"Categories:\n{database['category'].value_counts().to_string()}")
+    log_database_stats(database, logger)
     elapsed_time = int(time.perf_counter() - start_time)
     logger.success(f"Classification duration: {timedelta(seconds=elapsed_time)}")
     return database
