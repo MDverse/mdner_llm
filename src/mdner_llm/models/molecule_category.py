@@ -1,32 +1,29 @@
-"""Pydantic model for the category of a MOL entity, as answered by an LLM."""
+"""Categories of the MOL entities, and the answer expected from the LLM."""
 
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
-# Molecular categories of MOL entities. Their order is the sort order of the
-# MOL database.
-Category = Literal[
-    "Protein",
-    "Lipid",
-    "Small molecule",
-    "Ion",
-    "Material, polymer",
-    "PDB ID",
-    "Sugar",
-    "Nucleic acid",
-    "Sequence",
-    "UniProt ID",
-    "Undefined",
-]
-
-# How the category of a MOL entity was found:
-# - "": not classified yet.
-# - "regex_match": by its shape (PDB ID, UniProt ID or sequence).
-# - "api_match": by ChEBI, UniProt or PubChem.
-# - "LLM": by an LLM.
-# - "manual": by a human (never changed by the script).
-Curation = Literal["", "regex_match", "api_match", "LLM", "manual"]
+# Definition of each category that the LLM can choose, given in its prompt.
+CATEGORY_DEFINITIONS = {
+    "Protein": (
+        "proteins, enzymes, receptors, antibodies, peptides (including lipopeptides), "
+        "protein complexes or domains, viral proteins and capsids, "
+        "amino acid sequences (e.g. RKIRRKFKK) or repeated motifs (e.g. (GVPGV)7)"
+    ),
+    "Lipid": "lipids, fatty acids, phospholipids, sterols, lipid acronyms (POPC)",
+    "Small molecule": "drugs, ligands, inhibitors, solvents, organic compounds",
+    "Ion": "ions and salts (Na+, CaCl2, ammonium salts)",
+    "Material, polymer": (
+        "polymers, copolymers, surfaces, crystals, zeolites, nanomaterials, hydrates"
+    ),
+    "Carbohydrate": "sugars, mono/oligo/polysaccharides, glycans",
+    "Nucleic acid": (
+        "DNA, RNA, oligonucleotides, G-quadruplexes, aptamers, "
+        "nucleotide sequences (e.g. 5'-GGTTGG-3') or repeated motifs (e.g. [UG]12)"
+    ),
+    "Undefined": "not a molecule, or not enough information",
+}
 
 
 class MoleculeCategory(BaseModel):
@@ -35,14 +32,13 @@ class MoleculeCategory(BaseModel):
     justification: str = Field(
         ..., description="One sentence explaining the choice, using the context."
     )
-    candidate_matches: bool = Field(
-        ...,
-        description=(
-            "True if the database candidate is the entity meant in the datasets. "
-            "False if it is another thing with the same name, or if there is "
-            "no candidate."
-        ),
-    )
-    category: Category = Field(
-        ..., description="Category of the entity, 'Undefined' if unsure."
-    )
+    category: Literal[
+        "Protein",
+        "Lipid",
+        "Small molecule",
+        "Ion",
+        "Material, polymer",
+        "Carbohydrate",
+        "Nucleic acid",
+        "Undefined",
+    ] = Field(..., description="Category of the entity, 'Undefined' if unsure.")
