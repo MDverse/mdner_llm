@@ -195,13 +195,13 @@ def ask_llm(
     model: str,
     prompt_path: Path,
     logger: "loguru.Logger" = loguru.logger,
-) -> str:
+) -> str | None:
     """Ask an LLM for the category of a molecule.
 
     Returns
     -------
-    str
-        Category chosen by the LLM, "Undefined" if it fails.
+    str | None
+        Category chosen by the LLM, None if the LLM call fails.
     """
     # Build prompt.
     # Retrieve the definitions of the categories.
@@ -244,8 +244,8 @@ def ask_llm(
         )
     except (InstructorError, OpenAIError) as exc:
         logger.error(f"The LLM failed for '{name}': {exc}")
-        # Return "Undefined" so that the molecule is checked by hand next time.
-        return "Undefined"
+        # Return None: the molecule is not saved and is classified again next time.
+        return None
     # The justification is only kept in the logs.
     logger.debug(f"Justification: {answer.justification}")
     return answer.category
@@ -301,6 +301,9 @@ def classify_molecule(
     else:
         category = ask_llm(name_normalized, dataset_paths, model, prompt_path, logger)
         source = "LLM"
+        # LLM call failed: not saved, so that it is classified again next time.
+        if category is None:
+            return "Undefined"
         # A sequence must keep the category found by its regex.
         sequence_category = get_sequence_category(name_normalized)
         if sequence_category and category != sequence_category:
@@ -312,13 +315,12 @@ def classify_molecule(
                 f"{name_normalized}: {sequence_category} sequence classified as "
                 f"{category} by the LLM (to check by hand)",
             )
-    # Undefined molecules are not saved: they are classified again next time.
+    # Undefined molecules are saved too, but must be checked by hand.
     if category == "Undefined":
         logger.warning(f"'{name_normalized}' is Undefined: to check by hand.")
         if dataset_paths:
             dataset = json.loads(dataset_paths[0].read_text(encoding="utf-8"))
             logger.debug(f"URL: {dataset.get('url')}")
-        return category
     # Build its entry: curation, ChEBI or PubChem ID, date.
     molecule = make_molecule(name_normalized, category, source, model, logger)
     # Save it now, so that nothing is lost.
@@ -431,9 +433,9 @@ def make_molecule(
         molecule["curation"] = ["LLM"]
         molecule["model_name"] = model
         # Identification: ChEBI first, else PubChem.
-        # Not for the proteins and nucleic acid sequences,
+        # Not for the proteins/nucleic acid sequences or undefined molecules,
         # because its not reliable for them.
-        if category not in ("Protein", "Nucleic acid"):
+        if category not in ("Protein", "Nucleic acid", "Undefined"):
             chebi_id = search_in_chebi(name_normalized, logger)
             if chebi_id:
                 molecule["chebi_id"] = chebi_id
