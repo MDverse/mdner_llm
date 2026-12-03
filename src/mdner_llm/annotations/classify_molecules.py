@@ -313,11 +313,11 @@ def classify_molecule(
             logger.log(
                 level,
                 f"{name_normalized}: {sequence_category} sequence classified as "
-                f"{category} by the LLM (to check by hand)",
+                f"{category} by the LLM (requires manual review)",
             )
-    # Undefined molecules are saved too, but must be checked by hand.
+    # Undefined molecules are saved too, but require manual review.
     if category == "Undefined":
-        logger.warning(f"'{name_normalized}' is Undefined: to check by hand.")
+        logger.warning(f"'{name_normalized}' is Undefined: requires manual review.")
         if dataset_paths:
             dataset = json.loads(dataset_paths[0].read_text(encoding="utf-8"))
             logger.debug(f"URL: {dataset.get('url')}")
