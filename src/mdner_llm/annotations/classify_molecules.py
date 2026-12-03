@@ -18,7 +18,7 @@ from jinja2 import Template
 from openai import OpenAI, OpenAIError
 
 from mdner_llm.annotations.build_entity_inventory import collect_entities
-from mdner_llm.common import clean_text
+from mdner_llm.common import clean_text, normalize_name
 from mdner_llm.logger import create_logger
 from mdner_llm.models.molecule_category import (
     CATEGORY_DEFINITIONS,
@@ -53,19 +53,6 @@ SEQUENCE_REGEXES = {
         r"[ACDEFGHIKLMNPQRSTVWY]{9,}(-NH2)?|[\[(][ACDEFGHIKLMNPQRSTVWY]{2,}[\])]\d+"
     ),
 }
-
-
-def normalize_name(name: str) -> str:
-    """Lower-case a name whose only upper-case letter is the first one.
-
-    "Cholesterol" -> "cholesterol", but "POPC" and "CaCl2" are kept.
-
-    Returns
-    -------
-    str
-        Normalized name.
-    """
-    return name.lower() if name[1:].islower() else name
 
 
 def load_database(path: Path) -> pd.DataFrame:
@@ -510,12 +497,9 @@ def create_molecules_database(
     entities_df = collect_entities(annotations_path, logger)
     # Only keep the molecules.
     molecules_df = entities_df[entities_df["category"] == "MOL"].copy()
-    # Normalize their names.
-    # e.g. "Cholesterol" -> "cholesterol" but "POPC" and "CaCl2" are kept.
-    molecules_df["name"] = molecules_df["entity_normalized"].map(normalize_name)
     # Get annotation files mentioning each molecule.
     # e.g. {"cholesterol": ["zenodo_573274.json", "zenodo_573275.json"]}.
-    files_per_molecule = molecules_df.groupby("name")["json_file"].unique()
+    files_per_molecule = molecules_df.groupby("entity_normalized")["json_file"].unique()
     logger.info(f"Found {len(files_per_molecule)} unique MOL entities.")
     # Classify each molecule and add it to the database if it is new.
     total = len(files_per_molecule)

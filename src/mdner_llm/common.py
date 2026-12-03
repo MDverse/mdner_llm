@@ -116,3 +116,16 @@ def clean_text(text: str) -> str:
         }
     )
     return text.translate(table)
+
+
+def normalize_name(name: str) -> str:
+    """Lower-case a name whose only upper-case letter is the first one.
+
+    "Cholesterol" -> "cholesterol", but "POPC" and "CaCl2" are kept.
+
+    Returns
+    -------
+    str
+        Normalized name.
+    """
+    return name.lower() if name[1:].islower() else name

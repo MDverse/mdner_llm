@@ -17,7 +17,7 @@ import click
 import loguru
 import pandas as pd
 
-from mdner_llm.common import clean_text
+from mdner_llm.common import clean_text, normalize_name
 from mdner_llm.logger import create_logger
 
 
@@ -74,7 +74,7 @@ def collect_entities(
             entity_dict = {
                 "entity": text,
                 # e.g. "n-Octacosane" with a non-breaking hyphen -> "n-octacosane".
-                "entity_normalized": clean_text(text),
+                "entity_normalized": normalize_name(clean_text(text)),
                 "category": category,
                 "json_file": Path(json_file).name,
             }
