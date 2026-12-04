@@ -2,7 +2,7 @@
 
 The script [classify_molecules.py](../src/mdner_llm/annotations/classify_molecules.py) gives one category to each molecule entity (`MOL`) of the annotated datasets, and looks for its ID in ChEBI or PubChem. Results are saved in a JSON database.
 
-**Categories:** `Protein`, `Lipid`, `Small molecule`, `Ion`, `Material and polymer`, `Carbohydrate`, `Nucleic acid`, `PDB ID`, `Undefined`. Their definitions are in [molecule_category.py](../src/mdner_llm/models/molecule_category.py).
+**Categories:** `Protein`, `Lipid`, `Small molecule`, `Ion`, `Material and polymer`, `Carbohydrate`, `Nucleic acid`, `Gas, aerosol`, `PDB ID`, `Undefined`. Their definitions are in [molecule_category.py](../src/mdner_llm/models/molecule_category.py).
 
 Here is the flowchart of the classification process:
 ```mermaid
@@ -23,10 +23,10 @@ flowchart TD
     F["<b>5. Ask an LLM</b><br/>classifies sequences + unmatched names with context (dataset descriptions)"]
     F --> G
 
-    G{"<b>6. Category?</b><br/>Protein, Nucleic acid<br/>Lipid, Small molecule, Ion<br/>Carbohydrate, Material and polymer,<br/>Undefined"}
+    G{"<b>6. Category?</b><br/>Protein, Nucleic acid<br/>Lipid, Small molecule, Ion<br/>Carbohydrate, Material and polymer,<br/>Gas, aerosol, Undefined"}
     G -- "Protein / sequence" --> G1["Save to DB"]
     G -- Undefined --> G2["Left as is"]
-    G -- "Lipid, Small molecule, Ion,<br/>Carbohydrate, Material and polymer" --> H
+    G -- "Lipid, Small molecule, Ion,<br/>Carbohydrate, Material and polymer,<br/>Gas, aerosol" --> H
     G -. "Sequence classified as<br/>neither Protein nor Nucleic acid" .- W1["⚠ Warning: inconsistent category"]
     W1 --> M["Manual curation"]
 
@@ -69,7 +69,7 @@ uv run classify-molecules \
 
 > [!NOTE]
 > - `OPENROUTER_API_KEY` must be in the `.env` file.
-> - `--prompt-path` changes the [prompt](mol_classification_prompt.md).
+> - `--prompt-path` changes the [prompt template](mol_classification_prompt.md).
 > - The log is written in `logs/molecule_classification/<annotations-path>_<timestamp>` (e.g. `logs/molecule_classification/groundtruth_2026-12-02.log`).
 
 ### Output
@@ -117,7 +117,7 @@ A field is only written when it is known. `curation` tells how the molecule was 
 | `LLM` | Category given by the LLM | `model_name` |
 | `Chebi` | Name found in [ChEBI](https://www.ebi.ac.uk/chebi/) | `chebi_id` |
 | `Pubchem` | Name found in [PubChem](https://pubchem.ncbi.nlm.nih.gov/) | `pubchem_id`, and `chebi_id` if PubChem links one |
-| `manual` | Checked or corrected by hand | |
+| `manual` | Corrected by hand | |
 
 ## How it works
 
@@ -151,7 +151,7 @@ It removes the differences in how characters are written, without changing the n
 | Letter + separate accent | `e` + `´` (2 characters) | `é` (1 character) |
 | Twin characters | `µ` (micro sign) | `μ` (Greek letter) |
 
-#### Normalizing: [`normalize_name`](../src/mdner_llm/annotations/classify_molecules.py)
+#### Normalizing: [`normalize_name`](../src/mdner_llm/common.py)
 
 The first letter is lowercased only if it is the only uppercase letter. Other names are kept as they are:
 

@@ -1903,15 +1903,6 @@
     "date": "2026-12-02T17:46:21"
   },
   {
-    "name": "peroxidase",
-    "category": "Protein",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:22:56"
-  },
-  {
     "name": "phenylalanine-4-hydroxylase",
     "category": "Protein",
     "curation": [
@@ -4292,17 +4283,6 @@
     "chebi_id": "CHEBI:17996"
   },
   {
-    "name": "choline",
-    "category": "Ion",
-    "curation": [
-      "LLM",
-      "Chebi"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-02T17:25:44",
-    "chebi_id": "CHEBI:15354"
-  },
-  {
     "name": "choline chloride",
     "category": "Ion",
     "curation": [
@@ -5158,84 +5138,27 @@
   },
   {
     "name": "CAM833",
-    "category": "Undefined",
+    "category": "Small molecule",
     "curation": [
-      "LLM"
+      "Manual"
     ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:23:09"
+    "date": "2026-12-04T00:00:00"
   },
   {
     "name": "air",
-    "category": "Undefined",
+    "category": "Gas, aerosol",
     "curation": [
-      "LLM"
+      "Manual"
     ],
-    "model_name": "openai/gpt-6.1-terra",
     "date": "2026-12-03T16:22:40"
   },
   {
     "name": "atmospheric aerosols",
-    "category": "Undefined",
+    "category": "Gas, aerosol",
     "curation": [
-      "LLM"
+      "Manual"
     ],
-    "model_name": "openai/gpt-6.1-terra",
     "date": "2026-12-03T16:22:42"
-  },
-  {
-    "name": "carbon",
-    "category": "Undefined",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:23:03"
-  },
-  {
-    "name": "hydrogen",
-    "category": "Undefined",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:22:36"
-  },
-  {
-    "name": "methylene",
-    "category": "Undefined",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:22:52"
-  },
-  {
-    "name": "se",
-    "category": "Undefined",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:22:59"
-  },
-  {
-    "name": "selenium",
-    "category": "Undefined",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:22:54"
-  },
-  {
-    "name": "te",
-    "category": "Undefined",
-    "curation": [
-      "LLM"
-    ],
-    "model_name": "openai/gpt-6.1-terra",
-    "date": "2026-12-03T16:23:02"
   },
   {
     "name": "1AFO",
