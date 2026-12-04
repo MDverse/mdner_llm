@@ -33,10 +33,13 @@ API_PDB = "https://data.rcsb.org/rest/v1/core/entry"
 API_UNIPROT = "https://rest.uniprot.org/uniprotkb"
 API_OLS = "https://www.ebi.ac.uk/ols4/api"
 API_PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
-# Identifiers from PDB (e.g., 6LU7) and Uniprot (e.g., P01116).
+# Identifiers from PDB and Uniprot.
+# The PDB regex accepts the 4-character ID (e.g. 6LU7) and the extended ID
+# ("pdb_" + 8 characters, e.g. pdb_00006lu7), used alone from July 2027:
+# https://www.wwpdb.org/documentation/new-format-for-pdb-ids
+PDB_REGEX = re.compile(r"[1-9][a-z0-9]{3}|pdb_[a-z0-9]{8}", flags=re.IGNORECASE)
 # The UniProt regex accepts the isoform suffix (e.g. P01116-2,
 # isoform 2 of K-Ras4B, from https://figshare.com/articles/dataset/13135976).
-PDB_REGEX = re.compile(r"[1-9][a-z0-9]{3}", flags=re.IGNORECASE)
 UNIPROT_REGEX = re.compile(
     r"([opq][0-9][a-z0-9]{3}[0-9]|[a-nr-z][0-9]([a-z][a-z0-9]{2}[0-9]){1,2})(-\d+)?",
     flags=re.IGNORECASE,
