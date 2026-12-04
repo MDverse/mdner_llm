@@ -44,12 +44,6 @@
             "end": 149
         },
         {
-            "category": "MOL",
-            "text": "hydrogen",
-            "start": 167,
-            "end": 175
-        },
-        {
             "category": "STIME",
             "text": "400-500 ns",
             "start": 469,
