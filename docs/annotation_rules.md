@@ -20,6 +20,7 @@ MOL entities should be uniquely identifiable.
 7. Exclude generic terms like `protein`, `lipid`, `phospholipid`, `DNA`, `sugar`, `water`, `ions`, `compounds`...
 8. Exclude specific residues or domains like `Lys-353`...
 9. Annotate individual components of a molecular complex or mixture separately, excluding connectors (`/`, `-`) and generic assembly terms (`complex`, `dimer`, `mixture`).
+10. Exclude isolated chemical elements, atoms and chemical groups (`carbon`, `hydrogen`, `selenium`, `Se`, `Te`, `methylene`...): they are not informative about the simulated system.
 
 ### Good examples
 
@@ -29,7 +30,6 @@ MOL entities should be uniquely identifiable.
 - `Q29537`
 - `2RH1`
 - `Na⁺`
-- `carbon`
 - `L-alanine`
 - `POPC`
 
@@ -42,6 +42,7 @@ MOL entities should be uniquely identifiable.
 - `binding protein` (Rule 7)
 - `ions in solvent` (Rule 7)
 - `TLR4/MD-2 complex` (annotate `TLR4` and `MD-2` separately, Rule 9)
+- `selenium` (Rule 10)
 
 ## Force field and model: FFM
 

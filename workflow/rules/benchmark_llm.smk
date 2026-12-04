@@ -140,7 +140,7 @@ def extraction_settings(wildcards) -> dict:
 
 rule extract_entities:
     input:
-        texts_files=TEXT_FILES,
+        texts_files=ancient(TEXT_FILES),
         prompt=config["prompt_path"],
         examples=config["examples_path"],
     output:
@@ -227,6 +227,8 @@ rule aggregate_consensus:
 # 3. NORMALIZATION (LLM API for STIME)
 # ==============================================================================
 
+# Pass --config hallucination_only=true to skip normalization (no API calls).
+HALLU_FLAG = "--hallucination-only" if config.get("hallucination_only", False) else ""
 NORMALIZE_SHELL = """
     mkdir -p {output.norm_dir}
     uv run normalize-extracted-entities \
@@ -234,7 +236,7 @@ NORMALIZE_SHELL = """
         --ffm-db-path {input.ffm_db} \
         --softname-db-path {input.softname_db} \
         --model-name "{params.norm_model}" \
-        --output-dir {output.norm_dir}
+        --output-dir {output.norm_dir} """ + HALLU_FLAG + """
     if [ -z "$(find {output.norm_dir} -maxdepth 1 -name '*.json')" ]; then
         echo "[ERROR] No normalized files produced in {output.norm_dir}." >&2
         rm -rf {output.norm_dir}

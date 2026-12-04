@@ -9,9 +9,15 @@
         },
         {
             "category": "MOL",
-            "text": "human pancreatic α-amylase:maltopentose complex",
+            "text": "human pancreatic α-amylase",
             "start": 223,
-            "end": 270
+            "end": 249
+        },
+        {
+            "category": "MOL",
+            "text": "maltopentose",
+            "start": 250,
+            "end": 262
         },
         {
             "category": "STIME",

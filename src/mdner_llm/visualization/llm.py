@@ -13,14 +13,27 @@ from plotly.subplots import make_subplots
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
 
-def plot_strategy_heatmap(raw_df: pd.DataFrame, metric: str) -> go.Figure:
+def plot_strategy_heatmap(
+    raw_df: pd.DataFrame, metric: str, model: str | None = None
+) -> go.Figure:
     """Plot mean metric per prompting strategy as an annotated 2x2 heatmap.
+
+    Parameters
+    ----------
+    raw_df : pd.DataFrame
+        Strategy benchmark results.
+    metric : str
+        Metric column to plot (e.g. "f1", "precision", "recall").
+    model : str | None
+        If given, only plot this model; otherwise average over all models.
 
     Returns
     -------
     go.Figure
         Annotated Plotly heatmap.
     """
+    if model is not None:
+        raw_df = raw_df[raw_df["name"] == model]
     micro_df = raw_df[raw_df["category"] == "OVERALL_MICRO"].assign(
         Strategy=lambda frame: (
             frame["framework"]
@@ -43,7 +56,9 @@ def plot_strategy_heatmap(raw_df: pd.DataFrame, metric: str) -> go.Figure:
     # Cell text: mean ± std, then valid format and hallucinations in small font.
     summary["label"] = summary.apply(
         lambda row: (
-            f"<b>{row['mean']:.2f}</b> ± {row['std']:.1f}<br>"
+            f"<b>{row['mean']:.2f}</b>"
+            + (f" ± {row['std']:.1f}" if pd.notna(row["std"]) else "")
+            + "<br>"
             f"<span style='font-size:11px'>{row['valid']:.0f}% valid · "
             f"{row['hallucinations']:.1f}% halluc.</span>"
         ),
@@ -64,8 +79,12 @@ def plot_strategy_heatmap(raw_df: pd.DataFrame, metric: str) -> go.Figure:
         text=labels.to_numpy(), texttemplate="%{text}", textfont_size=20, xgap=8, ygap=8
     )
     metric_label = "F1" if metric == "f1" else metric.capitalize()
+    if model is not None:
+        title = f"<b>{metric_label} of {model}</b>"
+    else:
+        title = f"<b>Mean {metric_label} of {micro_df['name'].nunique()} models</b>"
     fig.update_layout(
-        title=f"<b>Mean {metric_label} of {micro_df['name'].nunique()} models</b>",
+        title=title,
         coloraxis_showscale=False,
         width=520,
         height=380,

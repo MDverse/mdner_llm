@@ -33,12 +33,6 @@
         },
         {
             "category": "MOL",
-            "text": "carbon",
-            "start": 869,
-            "end": 875
-        },
-        {
-            "category": "MOL",
             "text": "DOPC",
             "start": 883,
             "end": 887

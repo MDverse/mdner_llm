@@ -204,6 +204,18 @@
     "openrouter_link": "https://openrouter.ai/google/gemini-4-argon"
   },
   {
+    "id": "google/gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "size_in_B": {
+      "active": null,
+      "all": null
+    },
+    "open_weight": false,
+    "architecture": "MoE Decoder",
+    "release_date": "2026-11-18",
+    "openrouter_link": "https://openrouter.ai/google/gemini-4-neon"
+  },
+  {
     "id": "x-ai/grok-4.7",
     "name": "Grok 4.7",
     "size_in_B": {
@@ -286,5 +298,41 @@
     "architecture": "MoE Decoder",
     "release_date": "2026-10-15",
     "openrouter_link": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl"
+  },
+  {
+    "id": "z-ai/glm-5.4",
+    "name": "GLM-5.4",
+    "size_in_B": {
+      "active": null,
+      "all": null
+    },
+    "open_weight": false,
+    "architecture": "Decoder",
+    "release_date": "2026-12-02",
+    "openrouter_link": "https://openrouter.ai/z-ai/glm-5.4"
+  },
+  {
+    "id": "amazon/ergo-1.0",
+    "name": "Amazon Ergo 1.0",
+    "size_in_B": {
+      "active": 55,
+      "all": 1106
+    },
+    "open_weight": true,
+    "architecture": "MoE Decoder",
+    "release_date": "2026-12-01",
+    "openrouter_link": "https://openrouter.ai/amazon/ergo-1.0"
+  },
+  {
+    "id": "thinkingmachines/inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "size_in_B": {
+      "active": 3.4,
+      "all": 26.4
+    },
+    "open_weight": true,
+    "architecture": "MoE Decoder",
+    "release_date": "2026-11-21",
+    "openrouter_link": "https://openrouter.ai/thinkingmachines/inkling-2-mini"
   }
 ]
