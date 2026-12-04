@@ -27,8 +27,14 @@
         },
         {
             "category": "MOL",
-            "text": "Fibroblast Growth Factor 2-heparin hexamer",
+            "text": "Fibroblast Growth Factor 2",
             "start": 218,
+            "end": 244
+        },
+        {
+            "category": "MOL",
+            "text": "heparin hexamer",
+            "start": 245,
             "end": 260
         },
         {
@@ -39,8 +45,14 @@
         },
         {
             "category": "MOL",
-            "text": "Fibroblast Growth Factor 1-heparin hexamer",
+            "text": "Fibroblast Growth Factor 1",
             "start": 277,
+            "end": 303
+        },
+        {
+            "category": "MOL",
+            "text": "heparin hexamer",
+            "start": 304,
             "end": 319
         },
         {
@@ -51,8 +63,14 @@
         },
         {
             "category": "MOL",
-            "text": "Cathepsin K-chondroitin 4-sulfate hexamer",
+            "text": "Cathepsin K",
             "start": 339,
+            "end": 350
+        },
+        {
+            "category": "MOL",
+            "text": "chondroitin 4-sulfate hexamer",
+            "start": 351,
             "end": 380
         },
         {
