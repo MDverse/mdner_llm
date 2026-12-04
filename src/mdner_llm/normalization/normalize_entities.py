@@ -228,7 +228,7 @@ def norm_mol(predicted_entity: str) -> dict[str, Any]:
         }
     # 4. Other sequence types (DNA, RNA, LIPID, etc.)
     return {
-        "text_normalized": cleaned_predicted_entity,
+        "text_normalized": predicted_entity,
         "molecular_type": detected_type,
     }
 
@@ -240,6 +240,7 @@ def normalize_json_content(
     model_name: str,
     logger: "loguru.Logger" = loguru.logger,
     api_key: str | None = None,
+    hallucination_only: bool = False,
 ) -> dict[str, Any] | None:
     """Normalize entities in the JSON content and check for hallucinations.
 
@@ -270,7 +271,9 @@ def normalize_json_content(
             data.get("input_json_path", "NA"),
             data.get("url", "NA"),
         )
-        if entity.category == "STEMP":
+        if hallucination_only:
+            pass
+        elif entity.category == "STEMP":
             ent_dict["value"], ent_dict["unit"] = norm_temp(entity.text)
         elif entity.category == "FFM":
             ent_dict.update(norm_from_db(ffm_db_path, "FFM", predicted_entity_cleaned))
@@ -322,6 +325,7 @@ def main(
     softname_db_path: Path,
     model_name: str,
     output_dir: Path,
+    hallucination_only: bool = False,
 ) -> None:
     """Load JSON files, normalize their entities, and save the updated data."""
     logger = create_logger(f"logs/normalize_{inferences_dir.name}.log")
@@ -343,7 +347,8 @@ def main(
             continue
         # Normalize the entities in the JSON content
         updated_data = normalize_json_content(
-            data, ffm_db_path, softname_db_path, model_name, logger
+            data, ffm_db_path, softname_db_path, model_name, logger,
+            hallucination_only=hallucination_only,
         )
         if updated_data is None:
             continue
@@ -386,12 +391,18 @@ def main(
     type=click.Path(file_okay=False, path_type=Path),
     help="Directory where normalized JSON files will be saved.",
 )
+@click.option(
+    "--hallucination-only",
+    is_flag=True,
+    help="Only run the hallucination check (no API calls, no normalization).",
+)
 def run_main_from_cli(
     inferences_dir: Path,
     ffm_db_path: Path,
     softname_db_path: Path,
     model_name: str,
     output_dir: Path,
+    hallucination_only: bool,
 ) -> None:
     """Run the normalization process from the command line."""
     main(
@@ -400,6 +411,7 @@ def run_main_from_cli(
         softname_db_path,
         model_name,
         output_dir,
+        hallucination_only,
     )
 
 

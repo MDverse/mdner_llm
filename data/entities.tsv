@@ -63,7 +63,6 @@ charmm36-ua	FFM	zenodo_1129456.json
 dops	MOL	zenodo_1129456.json
 303 k	STEMP	zenodo_1129456.json
 charmm-gui	SOFTNAME	zenodo_1129456.json
-hydrogen	MOL	zenodo_1129456.json
 400-500 ns	STIME	zenodo_1129456.json
 nitrile butadiene rubber	MOL	figshare_3556404.json
 nitrile butadiene rubber	MOL	figshare_3556404.json
@@ -816,7 +815,6 @@ lna	MOL	figshare_19102457.json
 aptamer	MOL	figshare_19102457.json
 locked nucleic acid	MOL	figshare_19102457.json
 lna	MOL	figshare_19102457.json
-methylene	MOL	figshare_19102457.json
 lna	MOL	figshare_19102457.json
 dna aptamer	MOL	figshare_19102457.json
 rnv66	MOL	figshare_19102457.json
@@ -845,7 +843,6 @@ diphenyl diselenides	MOL	figshare_3457004.json
 diphenyl ditellurides	MOL	figshare_3457004.json
 general amber force field	FFM	figshare_3457004.json
 gaff	FFM	figshare_3457004.json
-selenium	MOL	figshare_3457004.json
 tellurium diphenyl dichalcogenides	MOL	figshare_3457004.json
 peroxidase	MOL	figshare_3457004.json
 hydrogen peroxide	MOL	figshare_3457004.json
@@ -853,8 +850,6 @@ hydroperoxides	MOL	figshare_3457004.json
 gaff	FFM	figshare_3457004.json
 diphenyl diselenide	MOL	figshare_3457004.json
 cdcl3	MOL	figshare_3457004.json
-se	MOL	figshare_3457004.json
-te	MOL	figshare_3457004.json
 gpa	MOL	zenodo_573274.json
 depc	MOL	zenodo_573274.json
 dopc	MOL	zenodo_573274.json
@@ -1320,7 +1315,6 @@ popc	MOL	zenodo_6010416.json
 dppc	MOL	zenodo_6010416.json
 cholesterol	MOL	zenodo_6010416.json
 d-c14-pc	MOL	zenodo_6010416.json
-carbon	MOL	zenodo_6010416.json
 dopc	MOL	zenodo_6010416.json
 d-c18-pc	MOL	zenodo_6010416.json
 gromacs	SOFTNAME	zenodo_6010416.json
