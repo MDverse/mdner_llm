@@ -1,4 +1,4 @@
-# 1. Zero-shot GLiNER Biomedical Models
+# 1.a Zero-shot GLiNER Biomedical Models
 gliner-biomed-base-v1.0:
   display_name: "ihor/gliner-biomed-base-v1.0"
   model_path: "ihor/gliner-biomed-base-v1.0"
@@ -7,6 +7,17 @@ gliner-biomed-base-v1.0:
 gliner-biomed-large-v1.0:
   display_name: "ihor/gliner-biomed-large-v1.0"
   model_path: "ihor/gliner-biomed-large-v1.0"
+  is_trainable: false
+
+# 1b. Zero-shot GLiNER bi-encoder Models (ModernBERT backbone)
+modern-gliner-bi-base-v1.0:
+  display_name: "knowledgator/modern-gliner-bi-base-v1.0"
+  model_path: "knowledgator/modern-gliner-bi-base-v1.0"
+  is_trainable: false
+
+modern-gliner-bi-large-v1.0:
+  display_name: "knowledgator/modern-gliner-bi-large-v1.0"
+  model_path: "knowledgator/modern-gliner-bi-large-v1.0"
   is_trainable: false
 
 # 2. Zero-shot GLiNER2 Models
@@ -30,21 +41,21 @@ gliner2.5-base-v1:
 gliner2-base-v1-finetuned:
   display_name: "fastino/gliner2-base-v1-finetuned"
   base_model: "fastino/gliner2-base-v1"
-  model_path: "results/gliner/models/gliner2-base-v1-finetuned/fold_{fold}/best"
-  training_config_path: "workflow/configs/training/gliner2-base-v1-finetuned.yaml"
+  model_path: "results/gliner/models/gliner2-base-v1-finetuned/seed_{seed}/fold_{fold}/best"
+  training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true
 
 gliner2-large-v1-finetuned:
   display_name: "fastino/gliner2-large-v1-finetuned"
   base_model: "fastino/gliner2-large-v1"
-  model_path: "results/gliner/models/gliner2-large-v1-finetuned/fold_{fold}/best"
-  training_config_path: "workflow/configs/training/gliner2-large-v1-finetuned.yaml"
+  model_path: "results/gliner/models/gliner2-large-v1-finetuned/seed_{seed}/fold_{fold}/best"
+  training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true
 
 # 5. GLiNER2.5 Fine-tuned Models
 gliner2.5-base-v1-finetuned:
   display_name: "fastino/gliner2.5-base-v1-finetuned"
   base_model: "fastino/gliner2.5-base-v1"
-  model_path: "results/gliner/models/gliner2.5-base-v1-finetuned/fold_{fold}/best"
-  training_config_path: "workflow/configs/training/gliner2.5-base-v1-finetuned.yaml"
+  model_path: "results/gliner/models/gliner2.5-base-v1-finetuned/seed_{seed}/fold_{fold}/best"
+  training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true

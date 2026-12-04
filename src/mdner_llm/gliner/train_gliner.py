@@ -3,6 +3,7 @@
 import json
 import operator
 import os
+import queue
 import random
 from functools import partial
 from pathlib import Path
@@ -24,6 +25,7 @@ import pandas as pd
 import torch
 import torch.multiprocessing as mp
 import yaml
+from dotenv import load_dotenv
 from gliner2 import AutoExtractor, GLiNER2
 from gliner2.processor import WhitespaceTokenSplitter
 from gliner2.training.data import InputExample, TrainingDataset
@@ -34,13 +36,21 @@ from pydantic import ValidationError
 from mdner_llm.core.evaluate_entities_extraction import compute_scores
 from mdner_llm.gliner.training_models import GLiNERConfig
 from mdner_llm.logger import create_logger
+from mdner_llm.normalization.normalize_entities import check_hallucination
 
 
 def load_config(
-    config_path: str | Path, logger: "loguru.Logger" = loguru.logger
+    config_path: str | Path,
+    logger: "loguru.Logger" = loguru.logger,
+    model_name: str | None = None,
+    experiment_name: str | None = None,
+    seed: int | None = None,
 ) -> GLiNERConfig | None:
     """
     Load and validate YAML configuration for GLiNER training.
+
+    `model_name`, `experiment_name` and `seed`, when given, override the
+    values of the YAML file. This allows one common YAML for all models.
 
     Returns
     -------
@@ -61,6 +71,13 @@ def load_config(
         if raw_config is None:
             logger.warning("Config file is empty.")
             return None
+        # Override YAML values with the command-line ones.
+        if model_name is not None:
+            raw_config.setdefault("model", {})["name"] = model_name
+        if experiment_name is not None:
+            raw_config.setdefault("model", {})["experiment_name"] = experiment_name
+        if seed is not None:
+            raw_config.setdefault("training", {})["seed"] = seed
         # Validate config through Pydantic model.
         validated_config = GLiNERConfig.model_validate(raw_config)
     except yaml.YAMLError as exc:
@@ -555,29 +572,31 @@ def compute_evaluation_metrics(
         queried_descriptions = entity_descriptions or metadata.get(
             "entity_descriptions", {}
         )
-        # Collect unique ground truth mentions across categories.
-        # Format input: {"FFM": ["CHARMM36", "AMBER"], "SOFTNAME": ["GROMACS"]}
-        # Format output: {"CHARMM36", "AMBER", "GROMACS"}
+        # Keep (category, text) pairs, as in the test evaluation:
+        # "GROMACS" predicted as MOL must not count as correct.
+        # Format input: {"FFM": ["CHARMM36"], "SOFTNAME": ["GROMACS"]}
+        # Format output: {("FFM", "CHARMM36"), ("SOFTNAME", "GROMACS")}
         groundtruth_entities = set()
-        for entities_by_category in raw_entities_dict.values():
-            groundtruth_entities.update(entities_by_category)
+        for category, entities in raw_entities_dict.items():
+            groundtruth_entities.update((category, entity) for entity in entities)
         # Predict candidate entities for the input text.
         predictions = model.extract_entities(source_text, queried_descriptions)
-        # Extract text mentions from predictions dictionary.
-        # Format input:{"entities": {"FFM": [{"text": "CHARMM36", "confidence": 0.99}]}}
-        # Format output: {"CHARMM36"}
+        # Same (category, text) pairs for predictions.
+        # Format input: {"entities": {"SOFTNAME": ["GROMACS"]}}
+        # Format output: {("SOFTNAME", "GROMACS")}
         predicted_entities = set()
-        entities_by_category_with_scores = predictions.get("entities", {})
-        for entities_by_category in entities_by_category_with_scores.values():
-            predicted_entities.update(entities_by_category)
+        for category, entities in predictions.get("entities", {}).items():
+            predicted_entities.update((category, entity) for entity in entities)
         # Compute intersection and differences between ground truth and predictions.
         true_positives = groundtruth_entities & predicted_entities
         false_positives = predicted_entities - groundtruth_entities
         false_negatives = groundtruth_entities - predicted_entities
-        # Filter false positives to exclude text hallucinations not grounded in source.
-        clean_false_positives = {
-            entity for entity in false_positives if entity in source_text
-        }
+        # Remove hallucinated false positives (not found in the text),
+        # with the same check as the test evaluation.
+        clean_false_positives = set()
+        for category, mention in false_positives:
+            if not check_hallucination(mention, category, source_text, "", ""):
+                clean_false_positives.add((category, mention))
         # Accumulate sample-level confusion counts.
         total_true_positives += len(true_positives)
         total_false_positives += len(false_positives)
@@ -756,9 +775,19 @@ def train_all_folds(
     -------
     list[dict]
         List of training results for each fold, containing metrics and loss history.
+
+    Raises
+    ------
+    RuntimeError
+        If a fold process dies without returning its results.
     """
-    # Setup output directory.
-    output_dir = Path(cfg.model.output_dir) / f"{cfg.model.experiment_name}"
+    # Setup output directory: one sub-directory per training seed.
+    # Example: results/gliner/models/gliner2-base-v1-finetuned/seed_42
+    output_dir = (
+        Path(cfg.model.output_dir)
+        / cfg.model.experiment_name
+        / f"seed_{cfg.training.seed}"
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     # Create dataset from annotation files
     dataset, selected_annotation_paths, urls = build_train_dataset(
@@ -795,12 +824,21 @@ def train_all_folds(
             args=(fold_id, cfg, train_data, val_data, output_dir, result_queue),
         )
         process.start()
-        # Wait for the process to finish and retrieve results.
-        results = result_queue.get()
+        # Wait for the fold result, but stop if the fold process died
+        # (e.g. CUDA OOM): get() alone would wait forever.
+        results = None
+        while results is None:
+            try:
+                results = result_queue.get(timeout=60)
+            except queue.Empty:
+                if not process.is_alive():
+                    break
         process.join()
-        # Check if the process exited successfully.
-        if process.exitcode != 0:
-            logger.error(f"Fold {fold_id} failed with exitcode {process.exitcode}.")
+        # Stop with an error, so Snakemake does not mark training as done.
+        if results is None:
+            msg = f"Fold {fold_id} failed (exitcode {process.exitcode})."
+            logger.error(msg)
+            raise RuntimeError(msg)
         # Append results to the overall list for plotting.
         all_results.append(results)
 
@@ -813,17 +851,35 @@ def train_all_folds(
     return all_results
 
 
-def main(config_path: str | Path) -> None:
-    """Train GLINER2 model using the specified training configuration file."""
+def main(
+    config_path: str | Path,
+    model_name: str | None = None,
+    experiment_name: str | None = None,
+    seed: int | None = None,
+) -> None:
+    """Train GLINER2 model using the specified training configuration file.
+
+    Raises
+    ------
+    SystemExit
+        If the configuration cannot be loaded, so that Snakemake sees the failure.
+    """
     # Initialize logger.
     logger = create_logger(level="DEBUG")
     logger.info("Starting GLiNER2 finetuning process.")
     # Load config.
-    cfg = load_config(config_path, logger=logger)
+    cfg = load_config(
+        config_path,
+        logger=logger,
+        model_name=model_name,
+        experiment_name=experiment_name,
+        seed=seed,
+    )
     if not cfg:
         logger.error("Failed to load training configuration.")
         logger.error("Exiting training process.")
-        return
+        # Exit with an error code, otherwise Snakemake marks training as done.
+        raise SystemExit(1)
     # Execute the training pipeline.
     train_all_folds(cfg, logger=logger)
 
@@ -834,9 +890,33 @@ def main(config_path: str | Path) -> None:
     type=click.Path(exists=True, dir_okay=False),
     help="Path to the training config YAML file.",
 )
-def run_main_from_cli(config_path: str | Path) -> None:
+@click.option(
+    "--model-name",
+    default=None,
+    help="Pretrained model to fine-tune (overrides model.name in the YAML).",
+)
+@click.option(
+    "--experiment-name",
+    default=None,
+    help="Experiment name, used as output folder (overrides the YAML).",
+)
+@click.option(
+    "--seed",
+    type=int,
+    default=None,
+    help="Training seed (overrides training.seed in the YAML).",
+)
+def run_main_from_cli(
+    config_path: str | Path,
+    model_name: str | None,
+    experiment_name: str | None,
+    seed: int | None,
+) -> None:
     """Run the main function with config path from CLI."""
-    main(config_path)
+    # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
+    # Fold processes inherit these environment variables.
+    load_dotenv()
+    main(config_path, model_name, experiment_name, seed)
 
 
 if __name__ == "__main__":
