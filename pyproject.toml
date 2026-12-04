@@ -32,7 +32,7 @@ dependencies = [
     "fastparquet>=2025.12.0",
     "gliner>=0.2.26",
     "gliner2>=2.1.0",
-    "instructor>=1.15.1",
+    "instructor>=1.16.0",
     "ipython==8.13.2",
     "jupyterlab>=4.4.4",
     "kaleido>=1.4.0",
@@ -40,7 +40,7 @@ dependencies = [
     "matplotlib>=3.10.3",
     "openai>=2.15.0",
     "pandas>=2.2.3",
-    "pydantic>=2.12.3",
+    "pydantic>=2.12.5",
     "pydantic-ai-slim[openrouter]>=1.43.0",
     "pydantic-settings>=2.15.0",
     "python-dotenv>=1.1.1",
@@ -96,4 +96,4 @@ extract-entities-with-gliner-all-texts = "mdner_llm.gliner.extract_entities_with
 manage-gt = "mdner_llm.annotations.manage_groundtruth:main"
 build-entity-inventory = "mdner_llm.annotations.build_entity_inventory:run_cli"
 validate-annotations = "mdner_llm.annotations.validate_annotations:run_main_from_cli"
-
+classify-molecules = "mdner_llm.annotations.classify_molecules:run_main_from_cli"

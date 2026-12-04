@@ -1,0 +1,5499 @@
+[
+  {
+    "name": "(GVPGV)7",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:52:21"
+  },
+  {
+    "name": "17L",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:04"
+  },
+  {
+    "name": "23L",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:42"
+  },
+  {
+    "name": "29L",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:44"
+  },
+  {
+    "name": "AAAQAAQAQWAQRQATWQA",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:26"
+  },
+  {
+    "name": "AB40",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:28"
+  },
+  {
+    "name": "AB42",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:29"
+  },
+  {
+    "name": "ACE2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:31"
+  },
+  {
+    "name": "ADAM10",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:32"
+  },
+  {
+    "name": "ADGRG1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:34"
+  },
+  {
+    "name": "ADGRG2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:55:35"
+  },
+  {
+    "name": "AT1R",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:08"
+  },
+  {
+    "name": "ATAD2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:09"
+  },
+  {
+    "name": "Alanine Dipeptide",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:10"
+  },
+  {
+    "name": "BAZ2B",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:12"
+  },
+  {
+    "name": "BRC repeats",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:16"
+  },
+  {
+    "name": "BRC-repeats",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:15"
+  },
+  {
+    "name": "BRC4",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:18"
+  },
+  {
+    "name": "BRD2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:48"
+  },
+  {
+    "name": "CD-NBD",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:57:52"
+  },
+  {
+    "name": "CDH23",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:07"
+  },
+  {
+    "name": "CEACAM-Ig1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:09"
+  },
+  {
+    "name": "CEACAM1-Ig1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:10"
+  },
+  {
+    "name": "CPs",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:05"
+  },
+  {
+    "name": "CRAC channel",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:06"
+  },
+  {
+    "name": "CRAC ion channel",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:07"
+  },
+  {
+    "name": "CRD",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:09"
+  },
+  {
+    "name": "CREBBP",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:10"
+  },
+  {
+    "name": "Carbohydrate Recognition Domain",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:16"
+  },
+  {
+    "name": "Cathepsin K",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:07"
+  },
+  {
+    "name": "ChAT",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:36"
+  },
+  {
+    "name": "Cyclic Peptides",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:13"
+  },
+  {
+    "name": "CytK",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:15"
+  },
+  {
+    "name": "DC-SIGN",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:52"
+  },
+  {
+    "name": "EEA1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:03"
+  },
+  {
+    "name": "EGFR",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:05"
+  },
+  {
+    "name": "EPCR",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:06"
+  },
+  {
+    "name": "EntF*",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:08"
+  },
+  {
+    "name": "Epidermal Growth Factor Receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:09"
+  },
+  {
+    "name": "EpnF",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:11"
+  },
+  {
+    "name": "F2Z4Y2",
+    "category": "Protein",
+    "curation": [
+      "Uniprot"
+    ],
+    "date": "2026-12-02T17:04:11"
+  },
+  {
+    "name": "FYVE",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:42"
+  },
+  {
+    "name": "Fibroblast Growth Factor 1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:06"
+  },
+  {
+    "name": "Fibroblast Growth Factor 2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:02"
+  },
+  {
+    "name": "GAG-HIV1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:58"
+  },
+  {
+    "name": "GLP-1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:02"
+  },
+  {
+    "name": "GLP-1R",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:03"
+  },
+  {
+    "name": "GLUTAMINE SYNTHETASE",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:04"
+  },
+  {
+    "name": "GPO",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:47"
+  },
+  {
+    "name": "GPP",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:48"
+  },
+  {
+    "name": "GR",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:50"
+  },
+  {
+    "name": "GRPNLKLLLGVLLGVLLTLLLLEYP",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:51"
+  },
+  {
+    "name": "GRPNLKLLLLLLGVLLGVLLTLLLLLLLEYP",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:53"
+  },
+  {
+    "name": "GRPNLKLLLLLLLLLGVLLGVLLTLLLLLLLLLLEYP",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:55"
+  },
+  {
+    "name": "GS",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:56"
+  },
+  {
+    "name": "GarA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:09"
+  },
+  {
+    "name": "GerA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:11"
+  },
+  {
+    "name": "GerAA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:12"
+  },
+  {
+    "name": "GerAB",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:14"
+  },
+  {
+    "name": "GerAC",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:15"
+  },
+  {
+    "name": "Glutamine Synthetase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:17"
+  },
+  {
+    "name": "Glycine Receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:18"
+  },
+  {
+    "name": "Glycophorin A",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:20"
+  },
+  {
+    "name": "GpA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:21"
+  },
+  {
+    "name": "H-NS",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:48"
+  },
+  {
+    "name": "H-Ras",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:50"
+  },
+  {
+    "name": "HIV protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:40"
+  },
+  {
+    "name": "HIV-1 Gag protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:42"
+  },
+  {
+    "name": "HIV-1 T=4 Capsids",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:43"
+  },
+  {
+    "name": "HKII",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:12"
+  },
+  {
+    "name": "HKII-N",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:45"
+  },
+  {
+    "name": "HKV1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:49"
+  },
+  {
+    "name": "Hexokinase-II",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:05"
+  },
+  {
+    "name": "ICAM-1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:07"
+  },
+  {
+    "name": "ICAM1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:09"
+  },
+  {
+    "name": "IP15",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:10"
+  },
+  {
+    "name": "Iturin C",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:30"
+  },
+  {
+    "name": "Iturin D",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:32"
+  },
+  {
+    "name": "K-Ras4B",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:45"
+  },
+  {
+    "name": "LAPTM4B",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:11"
+  },
+  {
+    "name": "LNX2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:14"
+  },
+  {
+    "name": "Late Endosomal Protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:15"
+  },
+  {
+    "name": "M2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:36"
+  },
+  {
+    "name": "MA-CA-SP",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:38"
+  },
+  {
+    "name": "MA-CA-SP1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:39"
+  },
+  {
+    "name": "MARCO",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:41"
+  },
+  {
+    "name": "MD-2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:43"
+  },
+  {
+    "name": "MRC1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:43"
+  },
+  {
+    "name": "MalDH",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:44"
+  },
+  {
+    "name": "Malate Dehydrogenase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:47"
+  },
+  {
+    "name": "Mitochondrial Anion Channel",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:48"
+  },
+  {
+    "name": "MspA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:50"
+  },
+  {
+    "name": "Myeloid Differentiation Protein 2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:52"
+  },
+  {
+    "name": "NOX4",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:12:20"
+  },
+  {
+    "name": "OCTN2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:04"
+  },
+  {
+    "name": "P01116-2",
+    "category": "Protein",
+    "curation": [
+      "Uniprot"
+    ],
+    "date": "2026-12-02T17:13:17"
+  },
+  {
+    "name": "P12497",
+    "category": "Protein",
+    "curation": [
+      "Uniprot"
+    ],
+    "date": "2026-12-02T17:13:17"
+  },
+  {
+    "name": "P7",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:22"
+  },
+  {
+    "name": "PAH",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:24"
+  },
+  {
+    "name": "PDGFR",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:55"
+  },
+  {
+    "name": "PEP-synthase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:28"
+  },
+  {
+    "name": "PPSA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:07"
+  },
+  {
+    "name": "PTE",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:18"
+  },
+  {
+    "name": "PknB",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:48"
+  },
+  {
+    "name": "PknG",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:49"
+  },
+  {
+    "name": "Protein kinase B",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:57"
+  },
+  {
+    "name": "Protein kinase G",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:58"
+  },
+  {
+    "name": "Q9NPH5",
+    "category": "Protein",
+    "curation": [
+      "Uniprot"
+    ],
+    "date": "2026-12-02T17:15:58"
+  },
+  {
+    "name": "R. chinensis Lipase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:04"
+  },
+  {
+    "name": "R0",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:08"
+  },
+  {
+    "name": "R22",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:09"
+  },
+  {
+    "name": "R6",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:10"
+  },
+  {
+    "name": "R8",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:12"
+  },
+  {
+    "name": "RAD51",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:13"
+  },
+  {
+    "name": "RBD",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:15"
+  },
+  {
+    "name": "RCL",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:16"
+  },
+  {
+    "name": "RKIRRKFKK-NH2",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:17"
+  },
+  {
+    "name": "RQWRRWWQR-NH2",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:21"
+  },
+  {
+    "name": "RecA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:22"
+  },
+  {
+    "name": "S100A8",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:24"
+  },
+  {
+    "name": "SARS-CoV Mpro",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:38"
+  },
+  {
+    "name": "SARS-CoV-2 Mpro",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:40"
+  },
+  {
+    "name": "SARS-CoV-2 Spike Protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:41"
+  },
+  {
+    "name": "SARS-CoV-2 dimeric main protease",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:45"
+  },
+  {
+    "name": "SARS-CoV-2 main protease",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:46"
+  },
+  {
+    "name": "SARS-CoV-2 s-protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:48"
+  },
+  {
+    "name": "SARS-CoV-2 s-protein receptor binding domain",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:49"
+  },
+  {
+    "name": "SD1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:51"
+  },
+  {
+    "name": "SD2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:52"
+  },
+  {
+    "name": "SP-B",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:04"
+  },
+  {
+    "name": "SP-C",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:06"
+  },
+  {
+    "name": "Serine/Threonine Kinases",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:07"
+  },
+  {
+    "name": "Spike Protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:09"
+  },
+  {
+    "name": "Syntaxin 1A",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:10"
+  },
+  {
+    "name": "T Cell Receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:12"
+  },
+  {
+    "name": "T4",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:16"
+  },
+  {
+    "name": "TARP gamma-7",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:18"
+  },
+  {
+    "name": "TCR",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:19"
+  },
+  {
+    "name": "TLR4",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:22"
+  },
+  {
+    "name": "TM-JM",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:24"
+  },
+  {
+    "name": "TMD",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:29"
+  },
+  {
+    "name": "TMJM",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:30"
+  },
+  {
+    "name": "Toll-like Receptor 4",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:34"
+  },
+  {
+    "name": "VDAC1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:37"
+  },
+  {
+    "name": "VEGF",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:39"
+  },
+  {
+    "name": "VRC01",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:51"
+  },
+  {
+    "name": "Villin Headpiece",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:52"
+  },
+  {
+    "name": "WQWWWWWQW-NH2",
+    "category": "Protein",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:54"
+  },
+  {
+    "name": "[XRGG]7",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:23"
+  },
+  {
+    "name": "abeta",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:25"
+  },
+  {
+    "name": "adenosine A2A receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:43"
+  },
+  {
+    "name": "alanine dipeptide",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:46"
+  },
+  {
+    "name": "alpha, beta-epoxyketone synthase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:19"
+  },
+  {
+    "name": "alpha-Amylase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:20"
+  },
+  {
+    "name": "alpha-amylase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:23"
+  },
+  {
+    "name": "alpha-conotoxin LsIA",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:25"
+  },
+  {
+    "name": "amyloid beta",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:49"
+  },
+  {
+    "name": "amyloid-beta",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:51"
+  },
+  {
+    "name": "angiotensin converting enzyme II",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:52"
+  },
+  {
+    "name": "apocytochrome b562RIL",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:54"
+  },
+  {
+    "name": "aβ peptides",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:23"
+  },
+  {
+    "name": "aβ40",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:24"
+  },
+  {
+    "name": "aβ42",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:26"
+  },
+  {
+    "name": "bax",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:29"
+  },
+  {
+    "name": "bcl-2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:30"
+  },
+  {
+    "name": "bok",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:07"
+  },
+  {
+    "name": "bromodomains",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:10"
+  },
+  {
+    "name": "cadherin",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:27"
+  },
+  {
+    "name": "cadherin-23",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:29"
+  },
+  {
+    "name": "chignolin",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:07"
+  },
+  {
+    "name": "choline acetyltransferase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:46"
+  },
+  {
+    "name": "collagen",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:27"
+  },
+  {
+    "name": "coronavirus 2019-nCoV protease",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:40"
+  },
+  {
+    "name": "cyclic peptides",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:52"
+  },
+  {
+    "name": "dimeric main protease",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:50"
+  },
+  {
+    "name": "dimeric protease",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:51"
+  },
+  {
+    "name": "dipeptides",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:29:22"
+  },
+  {
+    "name": "elastin",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:30:23"
+  },
+  {
+    "name": "exendin-4",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:11"
+  },
+  {
+    "name": "exendin-P5",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:13"
+  },
+  {
+    "name": "extracellular cysteine-rich domain",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:14"
+  },
+  {
+    "name": "fungal cellobiohydrolase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:56"
+  },
+  {
+    "name": "g protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:15"
+  },
+  {
+    "name": "gamma-7",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:16"
+  },
+  {
+    "name": "germinant receptors",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:18"
+  },
+  {
+    "name": "glucagon-like peptide receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:19"
+  },
+  {
+    "name": "glucosidases",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:34"
+  },
+  {
+    "name": "glutamine synthetase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:13"
+  },
+  {
+    "name": "glycine receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:48"
+  },
+  {
+    "name": "glycogen accumulation regulator",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:50"
+  },
+  {
+    "name": "glycosylated mouse Smoothened",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:52"
+  },
+  {
+    "name": "gp120",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:53"
+  },
+  {
+    "name": "gs protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:35:12"
+  },
+  {
+    "name": "hDM2",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:35:30"
+  },
+  {
+    "name": "hSMO",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:35:31"
+  },
+  {
+    "name": "human Smoothened",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:35:33"
+  },
+  {
+    "name": "human pancreatic alpha-amylase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:19"
+  },
+  {
+    "name": "intercellular adhesion molecule 1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:37:56"
+  },
+  {
+    "name": "mSMO",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:15"
+  },
+  {
+    "name": "main protease",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:17"
+  },
+  {
+    "name": "mcl-1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:26"
+  },
+  {
+    "name": "mpro",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:54"
+  },
+  {
+    "name": "n-acyl-dipeptidyl beta-ketoacid",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:39:33"
+  },
+  {
+    "name": "open-lid Rhizopus chinensis lipase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:24"
+  },
+  {
+    "name": "oxyntomodulin",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:35"
+  },
+  {
+    "name": "p-glycoprotein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:37"
+  },
+  {
+    "name": "p53",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:41"
+  },
+  {
+    "name": "pMHC",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:43"
+  },
+  {
+    "name": "patched 1",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:11"
+  },
+  {
+    "name": "peptide major histocompatibility complex",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:17"
+  },
+  {
+    "name": "peptide-major histocompatibility complex",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:21"
+  },
+  {
+    "name": "phenylalanine-4-hydroxylase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:24"
+  },
+  {
+    "name": "phosphoenolpyruvate synthase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:29"
+  },
+  {
+    "name": "phosphotriesterase",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:32"
+  },
+  {
+    "name": "plipastatin",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:37"
+  },
+  {
+    "name": "polyleucine",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:46"
+  },
+  {
+    "name": "polyleucine dimer",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:49"
+  },
+  {
+    "name": "revR12",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:10"
+  },
+  {
+    "name": "revR6",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:11"
+  },
+  {
+    "name": "s-protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:16"
+  },
+  {
+    "name": "sTeLIC",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:18"
+  },
+  {
+    "name": "serine/threonine protein kinases",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:31"
+  },
+  {
+    "name": "smoothened",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:35"
+  },
+  {
+    "name": "spike protein",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:39"
+  },
+  {
+    "name": "t cell receptor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:43"
+  },
+  {
+    "name": "t-cell receptors",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:44"
+  },
+  {
+    "name": "tetra-alanine",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:52"
+  },
+  {
+    "name": "transmembrane-juxtamembrane domain",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:02"
+  },
+  {
+    "name": "tripeptides",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:16"
+  },
+  {
+    "name": "tropocollagen",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:18"
+  },
+  {
+    "name": "ubiquitin",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:19"
+  },
+  {
+    "name": "vascular endothelial growth factor",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:24"
+  },
+  {
+    "name": "villin headpiece",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:25"
+  },
+  {
+    "name": "α3β2 nAChR",
+    "category": "Protein",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:29"
+  },
+  {
+    "name": "1,2-dimyristoyl-sn-glycero-3-phosphocholine",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:52:30",
+    "chebi_id": "CHEBI:45240"
+  },
+  {
+    "name": "1,2-dipalmitoyl-sn-glycero-3-phosphoethanolamine",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:52:42",
+    "chebi_id": "CHEBI:73127"
+  },
+  {
+    "name": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:52:57",
+    "chebi_id": "CHEBI:73001",
+    "pubchem_id": "5497103"
+  },
+  {
+    "name": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphoethanolamine",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:03",
+    "chebi_id": "CHEBI:73124"
+  },
+  {
+    "name": "20:4(n-6)",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:18"
+  },
+  {
+    "name": "20:5(n-3)",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:41",
+    "chebi_id": "CHEBI:63539",
+    "pubchem_id": "56927904"
+  },
+  {
+    "name": "CER160",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:18"
+  },
+  {
+    "name": "CHL1",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:30"
+  },
+  {
+    "name": "CHOL",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:44"
+  },
+  {
+    "name": "D-C14-PC",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:26"
+  },
+  {
+    "name": "D-C18-PC",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:47"
+  },
+  {
+    "name": "DAPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:50",
+    "chebi_id": "CHEBI:60657"
+  },
+  {
+    "name": "DEPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:01:15",
+    "chebi_id": "CHEBI:59051",
+    "pubchem_id": "3051"
+  },
+  {
+    "name": "DIPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:01:20",
+    "chebi_id": "CHEBI:53092",
+    "pubchem_id": "12734"
+  },
+  {
+    "name": "DIPS",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:01:29",
+    "pubchem_id": "30543"
+  },
+  {
+    "name": "DLPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:01:43",
+    "chebi_id": "CHEBI:42027"
+  },
+  {
+    "name": "DLiPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:02",
+    "pubchem_id": "24779171"
+  },
+  {
+    "name": "DMPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:25",
+    "chebi_id": "CHEBI:241349"
+  },
+  {
+    "name": "DMTAP",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:41",
+    "pubchem_id": "10674918"
+  },
+  {
+    "name": "DOPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:51",
+    "chebi_id": "CHEBI:52360"
+  },
+  {
+    "name": "DOPS",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:11",
+    "chebi_id": "CHEBI:60568"
+  },
+  {
+    "name": "DPPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:36",
+    "chebi_id": "CHEBI:18899"
+  },
+  {
+    "name": "DPPE",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:40",
+    "pubchem_id": "175534"
+  },
+  {
+    "name": "DPPS",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:43",
+    "chebi_id": "CHEBI:191300",
+    "pubchem_id": "3081382"
+  },
+  {
+    "name": "GM3",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:17",
+    "chebi_id": "CHEBI:15681"
+  },
+  {
+    "name": "GM3 ganglioside",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:30",
+    "pubchem_id": "134819286"
+  },
+  {
+    "name": "POP1",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:34"
+  },
+  {
+    "name": "POPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:37",
+    "chebi_id": "CHEBI:73001",
+    "pubchem_id": "5497103"
+  },
+  {
+    "name": "POPE",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:58",
+    "chebi_id": "CHEBI:60286"
+  },
+  {
+    "name": "POPG",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:00",
+    "chebi_id": "CHEBI:34080"
+  },
+  {
+    "name": "POPI",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:03",
+    "pubchem_id": "155289776"
+  },
+  {
+    "name": "POPS",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:06",
+    "chebi_id": "CHEBI:34086",
+    "pubchem_id": "5283499"
+  },
+  {
+    "name": "PSM",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:11"
+  },
+  {
+    "name": "PUFA",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:25",
+    "chebi_id": "CHEBI:26208"
+  },
+  {
+    "name": "Palmitoyl-CoA",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:36",
+    "chebi_id": "CHEBI:15525"
+  },
+  {
+    "name": "SDPC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:17:16",
+    "chebi_id": "CHEBI:84829",
+    "pubchem_id": "24778876"
+  },
+  {
+    "name": "SM",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:17:27",
+    "chebi_id": "CHEBI:17076"
+  },
+  {
+    "name": "SM16",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:17:42",
+    "pubchem_id": "10387982"
+  },
+  {
+    "name": "azelaoyl",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:21"
+  },
+  {
+    "name": "ceramide",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:24:45",
+    "chebi_id": "CHEBI:17761"
+  },
+  {
+    "name": "chol",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:17"
+  },
+  {
+    "name": "cholesterol",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:25",
+    "chebi_id": "CHEBI:16113"
+  },
+  {
+    "name": "dilinoleoyl phosphatidylserine",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:48"
+  },
+  {
+    "name": "dimyristoylphosphatidylcholine",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:29:03",
+    "chebi_id": "CHEBI:45240"
+  },
+  {
+    "name": "dimyristoyltrimethylammoniumpropane",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:29:20"
+  },
+  {
+    "name": "dodecan-1-ol",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:30:13",
+    "chebi_id": "CHEBI:28878"
+  },
+  {
+    "name": "ergo",
+    "category": "Lipid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:30:28"
+  },
+  {
+    "name": "ergosterol",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:30:51",
+    "chebi_id": "CHEBI:16933"
+  },
+  {
+    "name": "glycerol trihexanoate",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:47",
+    "chebi_id": "CHEBI:77386",
+    "pubchem_id": "12131"
+  },
+  {
+    "name": "palmitate",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:05",
+    "chebi_id": "CHEBI:7896"
+  },
+  {
+    "name": "palmitoyl-coenzyme A",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:09",
+    "chebi_id": "CHEBI:15525",
+    "pubchem_id": "644109"
+  },
+  {
+    "name": "pazePC",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:14",
+    "chebi_id": "CHEBI:61817",
+    "pubchem_id": "46907870"
+  },
+  {
+    "name": "phosphatidylcholine",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:27",
+    "chebi_id": "CHEBI:64482"
+  },
+  {
+    "name": "phospholipid",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:30",
+    "chebi_id": "CHEBI:16247"
+  },
+  {
+    "name": "polyunsaturated fatty acids",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:52",
+    "chebi_id": "CHEBI:26208"
+  },
+  {
+    "name": "sterol",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:41",
+    "chebi_id": "CHEBI:15889"
+  },
+  {
+    "name": "tricaproin",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:08",
+    "chebi_id": "CHEBI:77386"
+  },
+  {
+    "name": "triglyceride",
+    "category": "Lipid",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:15",
+    "chebi_id": "CHEBI:17855"
+  },
+  {
+    "name": "1H,1H-perfluorinated alcohols",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:53:15"
+  },
+  {
+    "name": "3,4-ethylenedioxythiophene",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:54:06",
+    "pubchem_id": "4421864"
+  },
+  {
+    "name": "4-nitrophenyl benzylcarbamate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:54:32",
+    "pubchem_id": "183685"
+  },
+  {
+    "name": "4-nitrophenyl butyrate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:54:41",
+    "chebi_id": "CHEBI:85867"
+  },
+  {
+    "name": "AMPH",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:06",
+    "pubchem_id": "93206"
+  },
+  {
+    "name": "BH4",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:22",
+    "chebi_id": "CHEBI:15372"
+  },
+  {
+    "name": "C15",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:57:34",
+    "chebi_id": "CHEBI:42504"
+  },
+  {
+    "name": "C16",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:57:38",
+    "chebi_id": "CHEBI:232603"
+  },
+  {
+    "name": "CCF0058981",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:57:51",
+    "pubchem_id": "156027237"
+  },
+  {
+    "name": "CDCl3",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:58:02",
+    "chebi_id": "CHEBI:85365"
+  },
+  {
+    "name": "DEC",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:54"
+  },
+  {
+    "name": "DMA",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:04",
+    "chebi_id": "CHEBI:16223"
+  },
+  {
+    "name": "DMC",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:07",
+    "chebi_id": "CHEBI:36596"
+  },
+  {
+    "name": "DME",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:22",
+    "chebi_id": "CHEBI:42263"
+  },
+  {
+    "name": "DOX",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:34",
+    "chebi_id": "CHEBI:28748",
+    "pubchem_id": "31703"
+  },
+  {
+    "name": "Diphenyl Diselenides",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:46"
+  },
+  {
+    "name": "Diphenyl Ditellurides",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:03:54"
+  },
+  {
+    "name": "EC",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:02",
+    "chebi_id": "CHEBI:156047"
+  },
+  {
+    "name": "FAD",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:21",
+    "chebi_id": "CHEBI:16238"
+  },
+  {
+    "name": "FADH-",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:28"
+  },
+  {
+    "name": "FADHO2-",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:41"
+  },
+  {
+    "name": "GSK3β inhibitors",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:02"
+  },
+  {
+    "name": "GTP",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:08",
+    "chebi_id": "CHEBI:15996"
+  },
+  {
+    "name": "GppNHp",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:30",
+    "chebi_id": "CHEBI:78374"
+  },
+  {
+    "name": "H2",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:08",
+    "chebi_id": "CHEBI:18276"
+  },
+  {
+    "name": "H2O",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:30",
+    "chebi_id": "CHEBI:15377"
+  },
+  {
+    "name": "H2S",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:34",
+    "chebi_id": "CHEBI:16136"
+  },
+  {
+    "name": "HIV inhibitors",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:38"
+  },
+  {
+    "name": "HNO2",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:07:57",
+    "chebi_id": "CHEBI:25567"
+  },
+  {
+    "name": "HNO3",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:04",
+    "chebi_id": "CHEBI:48107"
+  },
+  {
+    "name": "IP6",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:29",
+    "pubchem_id": "890"
+  },
+  {
+    "name": "L-Alanine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:09",
+    "chebi_id": "CHEBI:16977"
+  },
+  {
+    "name": "METH",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:58",
+    "chebi_id": "CHEBI:6809",
+    "pubchem_id": "10836"
+  },
+  {
+    "name": "MLN-4760",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:41",
+    "chebi_id": "CHEBI:166834"
+  },
+  {
+    "name": "NMS",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:11:42",
+    "pubchem_id": "4120"
+  },
+  {
+    "name": "O3",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:02",
+    "chebi_id": "CHEBI:25812"
+  },
+  {
+    "name": "PC",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:40",
+    "chebi_id": "CHEBI:55395"
+  },
+  {
+    "name": "PCBM",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:54",
+    "pubchem_id": "53384373"
+  },
+  {
+    "name": "Perfluorinated Alcohols",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:46"
+  },
+  {
+    "name": "QNB",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:03",
+    "pubchem_id": "23056"
+  },
+  {
+    "name": "SAG",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:36",
+    "chebi_id": "CHEBI:138438"
+  },
+  {
+    "name": "SOL",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:02",
+    "chebi_id": "CHEBI:13172",
+    "pubchem_id": "6904"
+  },
+  {
+    "name": "TMAO",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:27",
+    "chebi_id": "CHEBI:15724"
+  },
+  {
+    "name": "VPX",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:49",
+    "pubchem_id": "16678473"
+  },
+  {
+    "name": "XLZ85",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:06"
+  },
+  {
+    "name": "XLZ87",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:20"
+  },
+  {
+    "name": "acthylcholine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:42"
+  },
+  {
+    "name": "alcohols",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:52",
+    "chebi_id": "CHEBI:30879"
+  },
+  {
+    "name": "alkane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:03",
+    "chebi_id": "CHEBI:18310"
+  },
+  {
+    "name": "alvameline",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:46",
+    "chebi_id": "CHEBI:177648"
+  },
+  {
+    "name": "amphetamine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:48",
+    "chebi_id": "CHEBI:2679"
+  },
+  {
+    "name": "arylamide",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:11"
+  },
+  {
+    "name": "benzodiazepinedione",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:43",
+    "chebi_id": "CHEBI:192693",
+    "pubchem_id": "10017963"
+  },
+  {
+    "name": "beta-Sesquiphellandrene",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:02",
+    "chebi_id": "CHEBI:64361",
+    "pubchem_id": "12315492"
+  },
+  {
+    "name": "beta-sesquiphellandrene",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:04",
+    "chebi_id": "CHEBI:64361"
+  },
+  {
+    "name": "biocides",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:06"
+  },
+  {
+    "name": "caffeine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:45",
+    "chebi_id": "CHEBI:27732"
+  },
+  {
+    "name": "caprolactam",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:23:33",
+    "chebi_id": "CHEBI:28579"
+  },
+  {
+    "name": "cevimeline",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:05",
+    "chebi_id": "CHEBI:3568"
+  },
+  {
+    "name": "chlorobenzene",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:11",
+    "chebi_id": "CHEBI:28097"
+  },
+  {
+    "name": "chloroxylenol",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:14",
+    "chebi_id": "CHEBI:34393"
+  },
+  {
+    "name": "darunavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:09",
+    "chebi_id": "CHEBI:367163"
+  },
+  {
+    "name": "diethyl carbonate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:27",
+    "chebi_id": "CHEBI:173463"
+  },
+  {
+    "name": "dimethoxyethane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:56",
+    "chebi_id": "CHEBI:42263",
+    "pubchem_id": "8071"
+  },
+  {
+    "name": "dimethyl carbonate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:59",
+    "chebi_id": "CHEBI:36596"
+  },
+  {
+    "name": "diphenyl diselenide",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:29:45",
+    "chebi_id": "CHEBI:232541"
+  },
+  {
+    "name": "doxorubicin",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:30:19",
+    "chebi_id": "CHEBI:28748"
+  },
+  {
+    "name": "ethanol",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:31:25",
+    "chebi_id": "CHEBI:16236"
+  },
+  {
+    "name": "ethylene carbonate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:31:34",
+    "chebi_id": "CHEBI:178725",
+    "pubchem_id": "7303"
+  },
+  {
+    "name": "ethylene glycol",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:31:56",
+    "chebi_id": "CHEBI:30742"
+  },
+  {
+    "name": "etidocaine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:10",
+    "chebi_id": "CHEBI:4904"
+  },
+  {
+    "name": "glutamine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:11",
+    "chebi_id": "CHEBI:28300"
+  },
+  {
+    "name": "glycerol",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:34",
+    "chebi_id": "CHEBI:17754"
+  },
+  {
+    "name": "hydrogen peroxide",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:36:02",
+    "chebi_id": "CHEBI:16240"
+  },
+  {
+    "name": "hydrogen sulfide",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:36:21",
+    "chebi_id": "CHEBI:16136"
+  },
+  {
+    "name": "hydrogenated alcohols",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:36:36"
+  },
+  {
+    "name": "hydroperoxides",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:36:46",
+    "chebi_id": "CHEBI:35923"
+  },
+  {
+    "name": "ibuprofen",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:37:02",
+    "chebi_id": "CHEBI:5855"
+  },
+  {
+    "name": "indinavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:37:27",
+    "chebi_id": "CHEBI:44032"
+  },
+  {
+    "name": "inositol hexakisphosphate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:37:54",
+    "pubchem_id": "890"
+  },
+  {
+    "name": "iperoxo",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:03",
+    "pubchem_id": "10104167"
+  },
+  {
+    "name": "l-alanine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:06",
+    "chebi_id": "CHEBI:16977",
+    "pubchem_id": "5950"
+  },
+  {
+    "name": "lopinavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:14",
+    "chebi_id": "CHEBI:31781",
+    "pubchem_id": "92727"
+  },
+  {
+    "name": "malonic acid",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:21",
+    "chebi_id": "CHEBI:30794",
+    "pubchem_id": "867"
+  },
+  {
+    "name": "methamphetamine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:28",
+    "chebi_id": "CHEBI:6809",
+    "pubchem_id": "10836"
+  },
+  {
+    "name": "methane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:33",
+    "pubchem_id": "297"
+  },
+  {
+    "name": "methanol",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:35",
+    "chebi_id": "CHEBI:17790"
+  },
+  {
+    "name": "monoethanolamines",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:53"
+  },
+  {
+    "name": "n-C28",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:39:10"
+  },
+  {
+    "name": "n-Octacosane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:39:30",
+    "chebi_id": "CHEBI:32943",
+    "pubchem_id": "12408"
+  },
+  {
+    "name": "n-alkane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:39:55"
+  },
+  {
+    "name": "n-hexadecane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:40:42",
+    "chebi_id": "CHEBI:45296"
+  },
+  {
+    "name": "n-octacosane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:41:32",
+    "chebi_id": "CHEBI:32943"
+  },
+  {
+    "name": "n-pentadecane",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:41:57",
+    "chebi_id": "CHEBI:28897",
+    "pubchem_id": "12391"
+  },
+  {
+    "name": "nelfinavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:43:10",
+    "chebi_id": "CHEBI:7496"
+  },
+  {
+    "name": "neon",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T18:43:25",
+    "chebi_id": "CHEBI:33310"
+  },
+  {
+    "name": "nutlin-2",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:08",
+    "pubchem_id": "5288631"
+  },
+  {
+    "name": "oligophenylenes",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:19"
+  },
+  {
+    "name": "olmesartan",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:23",
+    "chebi_id": "CHEBI:48416"
+  },
+  {
+    "name": "oxyacids",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:34",
+    "chebi_id": "CHEBI:24833"
+  },
+  {
+    "name": "p-tolyl phosphate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:40"
+  },
+  {
+    "name": "pNC",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:47",
+    "chebi_id": "CHEBI:44939",
+    "pubchem_id": "449243"
+  },
+  {
+    "name": "pNPB",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:03"
+  },
+  {
+    "name": "perfluorinated alcohols",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:23"
+  },
+  {
+    "name": "phenytoin",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:26",
+    "chebi_id": "CHEBI:8107"
+  },
+  {
+    "name": "pilocarpine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:36",
+    "chebi_id": "CHEBI:39462"
+  },
+  {
+    "name": "propylene carbonate",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:57",
+    "chebi_id": "CHEBI:231185",
+    "pubchem_id": "7924"
+  },
+  {
+    "name": "pt",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:01",
+    "pubchem_id": "23939"
+  },
+  {
+    "name": "pyridinylimidazoles",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:05"
+  },
+  {
+    "name": "quaterphenylene dicarbonitriles",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:08"
+  },
+  {
+    "name": "ritonavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:15",
+    "chebi_id": "CHEBI:45409"
+  },
+  {
+    "name": "saquinavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:21",
+    "chebi_id": "CHEBI:63621"
+  },
+  {
+    "name": "smoothened agonist",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:36",
+    "chebi_id": "CHEBI:131809"
+  },
+  {
+    "name": "talsaclidine",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:46",
+    "chebi_id": "CHEBI:754678"
+  },
+  {
+    "name": "tellurium diphenyl dichalcogenides",
+    "category": "Small molecule",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:51"
+  },
+  {
+    "name": "tipranavir",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:58",
+    "chebi_id": "CHEBI:63628"
+  },
+  {
+    "name": "triclosan",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:10",
+    "chebi_id": "CHEBI:164200"
+  },
+  {
+    "name": "urea",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:21",
+    "chebi_id": "CHEBI:16199"
+  },
+  {
+    "name": "vorapaxar",
+    "category": "Small molecule",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:27",
+    "chebi_id": "CHEBI:82702"
+  },
+  {
+    "name": "BPY1,4-TFSI-Li",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:46"
+  },
+  {
+    "name": "CL",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:03",
+    "chebi_id": "CHEBI:29310",
+    "pubchem_id": "24526"
+  },
+  {
+    "name": "CaCl2",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:12",
+    "chebi_id": "CHEBI:3312"
+  },
+  {
+    "name": "CaCl_2",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:14"
+  },
+  {
+    "name": "ClW",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:02",
+    "chebi_id": "CHEBI:3655",
+    "pubchem_id": "2733"
+  },
+  {
+    "name": "Fe(II)",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:04:52",
+    "chebi_id": "CHEBI:29033"
+  },
+  {
+    "name": "K+",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:43",
+    "chebi_id": "CHEBI:29103"
+  },
+  {
+    "name": "KCl",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:08:57",
+    "chebi_id": "CHEBI:32588"
+  },
+  {
+    "name": "LiPF6",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:35",
+    "chebi_id": "CHEBI:172376"
+  },
+  {
+    "name": "MG",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:10:31",
+    "chebi_id": "CHEBI:73611"
+  },
+  {
+    "name": "NA",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:11:19",
+    "chebi_id": "CHEBI:33696"
+  },
+  {
+    "name": "NH3+",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:11:23"
+  },
+  {
+    "name": "NH4+",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:11:31",
+    "chebi_id": "CHEBI:28938"
+  },
+  {
+    "name": "NO2-",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:11:58",
+    "chebi_id": "CHEBI:16301",
+    "pubchem_id": "946"
+  },
+  {
+    "name": "NO3-",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:12:19",
+    "chebi_id": "CHEBI:17632",
+    "pubchem_id": "943"
+  },
+  {
+    "name": "NaCL",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:12:26",
+    "chebi_id": "CHEBI:26710",
+    "pubchem_id": "5234"
+  },
+  {
+    "name": "NaCl",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:12:33",
+    "chebi_id": "CHEBI:26710"
+  },
+  {
+    "name": "NaW",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:12:43"
+  },
+  {
+    "name": "Nitrogen Oxyanions",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:12:50"
+  },
+  {
+    "name": "OSDA",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:07"
+  },
+  {
+    "name": "Organic Structure-Directing Agents",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:17"
+  },
+  {
+    "name": "alkylammonium",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:17"
+  },
+  {
+    "name": "ca",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:16",
+    "pubchem_id": "5460341"
+  },
+  {
+    "name": "ca2+",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:26",
+    "chebi_id": "CHEBI:29108",
+    "pubchem_id": "271"
+  },
+  {
+    "name": "calcium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:23:04",
+    "chebi_id": "CHEBI:22984"
+  },
+  {
+    "name": "chloride",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:25:08",
+    "chebi_id": "CHEBI:17996"
+  },
+  {
+    "name": "choline chloride",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:26:03",
+    "chebi_id": "CHEBI:133341"
+  },
+  {
+    "name": "cl",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:26:30",
+    "chebi_id": "CHEBI:29310",
+    "pubchem_id": "24526"
+  },
+  {
+    "name": "cl-",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:26:55",
+    "chebi_id": "CHEBI:17996",
+    "pubchem_id": "312"
+  },
+  {
+    "name": "dihexadecylammonium",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:28:46"
+  },
+  {
+    "name": "fluoride",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:25",
+    "chebi_id": "CHEBI:17051"
+  },
+  {
+    "name": "guanidinium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:35:26",
+    "chebi_id": "CHEBI:30087"
+  },
+  {
+    "name": "li+",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:09",
+    "chebi_id": "CHEBI:49713",
+    "pubchem_id": "28486"
+  },
+  {
+    "name": "methylammonium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:37",
+    "chebi_id": "CHEBI:59338"
+  },
+  {
+    "name": "methyltriphenylphosphonium bromide",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:49",
+    "pubchem_id": "74505"
+  },
+  {
+    "name": "na",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:42:42",
+    "chebi_id": "CHEBI:26708",
+    "pubchem_id": "5360545"
+  },
+  {
+    "name": "na+",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:43:01",
+    "chebi_id": "CHEBI:29101",
+    "pubchem_id": "923"
+  },
+  {
+    "name": "nitrogen oxyanions",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:01"
+  },
+  {
+    "name": "organic structure-directing agents",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:29"
+  },
+  {
+    "name": "potassium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:54",
+    "chebi_id": "CHEBI:26216"
+  },
+  {
+    "name": "sodium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:38",
+    "chebi_id": "CHEBI:26708"
+  },
+  {
+    "name": "tetrabutylammonium halides",
+    "category": "Ion",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:55"
+  },
+  {
+    "name": "tetrapropylammonium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:57",
+    "chebi_id": "CHEBI:55319"
+  },
+  {
+    "name": "tributylammonium",
+    "category": "Ion",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:05",
+    "pubchem_id": "3724478"
+  },
+  {
+    "name": "BN",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:27",
+    "chebi_id": "CHEBI:50883",
+    "pubchem_id": "66227"
+  },
+  {
+    "name": "Boron Nitride",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:57:08",
+    "chebi_id": "CHEBI:50883",
+    "pubchem_id": "66227"
+  },
+  {
+    "name": "Carbon Nanotube",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:59:32",
+    "pubchem_id": "5462310"
+  },
+  {
+    "name": "Clathrate Hydrates",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:00:12"
+  },
+  {
+    "name": "GO",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:45",
+    "chebi_id": "CHEBI:132889"
+  },
+  {
+    "name": "Graphene Oxide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:06:46",
+    "pubchem_id": "297"
+  },
+  {
+    "name": "P3HT",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:13:21",
+    "chebi_id": "CHEBI:53386"
+  },
+  {
+    "name": "PEDOT",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:08",
+    "chebi_id": "CHEBI:53228"
+  },
+  {
+    "name": "PEG",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:24",
+    "chebi_id": "CHEBI:46793"
+  },
+  {
+    "name": "PEGGO",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:27"
+  },
+  {
+    "name": "PLA",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:14:29",
+    "chebi_id": "CHEBI:53407"
+  },
+  {
+    "name": "PSS",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:16",
+    "chebi_id": "CHEBI:53277"
+  },
+  {
+    "name": "Poly(N-isopropylacrylamide)",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:15:56"
+  },
+  {
+    "name": "TiO2",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:18:33",
+    "chebi_id": "CHEBI:32234"
+  },
+  {
+    "name": "boron nitride",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:22:08",
+    "chebi_id": "CHEBI:50883"
+  },
+  {
+    "name": "carbon nanotube",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:24:15",
+    "chebi_id": "CHEBI:50594"
+  },
+  {
+    "name": "clathrate hydrate",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:18"
+  },
+  {
+    "name": "clathrates",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:25",
+    "chebi_id": "CHEBI:39024"
+  },
+  {
+    "name": "copper",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:38",
+    "chebi_id": "CHEBI:748257"
+  },
+  {
+    "name": "cu(111)",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:27:51"
+  },
+  {
+    "name": "fullerene",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:32:54",
+    "chebi_id": "CHEBI:33416"
+  },
+  {
+    "name": "graphene",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:57",
+    "chebi_id": "CHEBI:36973"
+  },
+  {
+    "name": "graphene oxide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:35:10",
+    "chebi_id": "CHEBI:132889"
+  },
+  {
+    "name": "n-isopropylacrylamide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:41:12",
+    "pubchem_id": "16637"
+  },
+  {
+    "name": "neon clathrate",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:43:38"
+  },
+  {
+    "name": "nitrile butadiene rubber",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:44:00"
+  },
+  {
+    "name": "pNIPAAm",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:51"
+  },
+  {
+    "name": "pNIPAAm-co-acrylamide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:58"
+  },
+  {
+    "name": "pNIPAAm-co-dimethylacrylamide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:00"
+  },
+  {
+    "name": "poly(ethylene glycol)",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:41",
+    "chebi_id": "CHEBI:46793"
+  },
+  {
+    "name": "poly(lactic acid)",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:43",
+    "chebi_id": "CHEBI:60159"
+  },
+  {
+    "name": "polylactide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:44",
+    "chebi_id": "CHEBI:60159"
+  },
+  {
+    "name": "polystyrene sulfonate",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:46:50",
+    "chebi_id": "CHEBI:53277"
+  },
+  {
+    "name": "silicalite-1",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:33"
+  },
+  {
+    "name": "titanium dioxide",
+    "category": "Material, polymer",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:00",
+    "chebi_id": "CHEBI:32234"
+  },
+  {
+    "name": "N-Glycans",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:11:07"
+  },
+  {
+    "name": "carbohydrates",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:23:41",
+    "chebi_id": "CHEBI:16646"
+  },
+  {
+    "name": "cellulose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:24:20"
+  },
+  {
+    "name": "chondroitin 4-sulfate hexamer",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:09"
+  },
+  {
+    "name": "furanose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:13"
+  },
+  {
+    "name": "glucose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:33",
+    "chebi_id": "CHEBI:17234"
+  },
+  {
+    "name": "glucoside",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:33:50",
+    "chebi_id": "CHEBI:24278"
+  },
+  {
+    "name": "glycans",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:34:27",
+    "chebi_id": "CHEBI:167559"
+  },
+  {
+    "name": "heparin hexamer",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:04"
+  },
+  {
+    "name": "maltopentose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-03T16:25:23",
+    "chebi_id": "CHEBI:62006",
+    "pubchem_id": "124005"
+  },
+  {
+    "name": "mannose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:25",
+    "chebi_id": "CHEBI:4208",
+    "pubchem_id": "18950"
+  },
+  {
+    "name": "n-glycans",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:40:23"
+  },
+  {
+    "name": "octaose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:10"
+  },
+  {
+    "name": "oligosaccharide",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:45:21",
+    "chebi_id": "CHEBI:50699"
+  },
+  {
+    "name": "pyranose",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Pubchem"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:03",
+    "pubchem_id": "137184495"
+  },
+  {
+    "name": "saccharides",
+    "category": "Carbohydrate",
+    "curation": [
+      "LLM",
+      "Chebi"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:47:19",
+    "chebi_id": "CHEBI:16646"
+  },
+  {
+    "name": "5'-CGATTTTTTGGC-3'",
+    "category": "Nucleic acid",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:54:53"
+  },
+  {
+    "name": "5'-GCGGCGCGCCGC-3'",
+    "category": "Nucleic acid",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:54:54"
+  },
+  {
+    "name": "5'-GCTAAAAAACCG-3'",
+    "category": "Nucleic acid",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "Basket-type G-Quadruplex",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T16:56:49"
+  },
+  {
+    "name": "DNA aptamer",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:02:43"
+  },
+  {
+    "name": "GC-analogue Sequence",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:05:00"
+  },
+  {
+    "name": "LNA",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:09:12"
+  },
+  {
+    "name": "RNV66",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:16:19"
+  },
+  {
+    "name": "[UG]12",
+    "category": "Nucleic acid",
+    "curation": [
+      "REGEX",
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:19:22"
+  },
+  {
+    "name": "aptamer",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:20:56"
+  },
+  {
+    "name": "basket-type DNA G-quadruplex",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:21:27"
+  },
+  {
+    "name": "dsDNA",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:30:21"
+  },
+  {
+    "name": "locked nucleic acid",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:38:10"
+  },
+  {
+    "name": "v7t1",
+    "category": "Nucleic acid",
+    "curation": [
+      "LLM"
+    ],
+    "model_name": "openai/gpt-6.1-terra",
+    "date": "2026-12-02T17:48:22"
+  },
+  {
+    "name": "CAM833",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-04T00:00:00"
+  },
+  {
+    "name": "air",
+    "category": "Gas, aerosol",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-03T16:22:40"
+  },
+  {
+    "name": "atmospheric aerosols",
+    "category": "Gas, aerosol",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-03T16:22:42"
+  },
+  {
+    "name": "1AFO",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:05"
+  },
+  {
+    "name": "1BFC",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:05"
+  },
+  {
+    "name": "1FPY",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:05"
+  },
+  {
+    "name": "1Z7Z",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:15"
+  },
+  {
+    "name": "2AXM",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:44"
+  },
+  {
+    "name": "2KF7",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:44"
+  },
+  {
+    "name": "2M0B",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:44"
+  },
+  {
+    "name": "2OJW",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:44"
+  },
+  {
+    "name": "2OZ4",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:44"
+  },
+  {
+    "name": "2RJY",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:53:45"
+  },
+  {
+    "name": "3EML",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:06"
+  },
+  {
+    "name": "3EMN",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:06"
+  },
+  {
+    "name": "3G5U",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:06"
+  },
+  {
+    "name": "4EFL",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4HKR",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4KSB",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4M1M",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4N8W",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4PBE",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4PBF",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4PCN",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:41"
+  },
+  {
+    "name": "4PCP",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:42"
+  },
+  {
+    "name": "4PTC",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:42"
+  },
+  {
+    "name": "4XAG",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:51"
+  },
+  {
+    "name": "4XAY",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:51"
+  },
+  {
+    "name": "4YAY",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:51"
+  },
+  {
+    "name": "4ZUD",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:51"
+  },
+  {
+    "name": "5E11",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "5TFK",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "6AKI",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "6BBF",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "6BE6",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "6GN1",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "6LU7",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:54:56"
+  },
+  {
+    "name": "6M0J",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:07"
+  },
+  {
+    "name": "6O3C",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:07"
+  },
+  {
+    "name": "6VSB",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:24"
+  },
+  {
+    "name": "6hyc",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:24"
+  },
+  {
+    "name": "7CEL",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:24"
+  },
+  {
+    "name": "7jy9",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:24"
+  },
+  {
+    "name": "9EX6",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:24"
+  },
+  {
+    "name": "9F5N",
+    "category": "PDB ID",
+    "curation": [
+      "PDB"
+    ],
+    "date": "2026-12-02T16:55:24"
+  }
+]
