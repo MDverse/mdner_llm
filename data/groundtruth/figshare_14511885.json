@@ -45,9 +45,15 @@
         },
         {
             "category": "MOL",
-            "text": "HKII/VDAC1 complex",
+            "text": "HKII",
             "start": 1254,
-            "end": 1272
+            "end": 1258
+        },
+        {
+            "category": "MOL",
+            "text": "VDAC1",
+            "start": 1259,
+            "end": 1264
         },
         {
             "category": "MOL",

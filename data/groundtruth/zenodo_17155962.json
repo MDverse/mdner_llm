@@ -9,14 +9,8 @@
         },
         {
             "category": "MOL",
-            "text": "choline",
+            "text": "choline chloride",
             "start": 34,
-            "end": 41
-        },
-        {
-            "category": "MOL",
-            "text": "chloride",
-            "start": 42,
             "end": 50
         },
         {
@@ -27,26 +21,14 @@
         },
         {
             "category": "MOL",
-            "text": "choline",
+            "text": "choline chloride",
             "start": 163,
-            "end": 170
-        },
-        {
-            "category": "MOL",
-            "text": "chloride",
-            "start": 171,
             "end": 179
         },
         {
             "category": "MOL",
-            "text": "choline",
+            "text": "choline chloride",
             "start": 247,
-            "end": 254
-        },
-        {
-            "category": "MOL",
-            "text": "chloride",
-            "start": 255,
             "end": 263
         },
         {
