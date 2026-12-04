@@ -14,6 +14,12 @@
             "end": 63
         },
         {
+            "category": "MOL",
+            "text": "BRC-repeats",
+            "start": 64,
+            "end": 75
+        },
+        {
             "category": "SOFTNAME",
             "text": "Alphafold",
             "start": 121,
@@ -26,10 +32,22 @@
             "end": 183
         },
         {
+            "category": "MOL",
+            "text": "BRC-repeats",
+            "start": 204,
+            "end": 215
+        },
+        {
             "category": "FFM",
             "text": "Calvados",
             "start": 312,
             "end": 320
+        },
+        {
+            "category": "MOL",
+            "text": "BRC repeats",
+            "start": 340,
+            "end": 351
         },
         {
             "category": "SOFTNAME",
@@ -62,10 +80,22 @@
             "end": 472
         },
         {
+            "category": "MOL",
+            "text": "BRC4",
+            "start": 497,
+            "end": 501
+        },
+        {
             "category": "SOFTNAME",
             "text": "Desmond",
             "start": 527,
             "end": 534
+        },
+        {
+            "category": "MOL",
+            "text": "BRC4",
+            "start": 760,
+            "end": 764
         },
         {
             "category": "SOFTNAME",
