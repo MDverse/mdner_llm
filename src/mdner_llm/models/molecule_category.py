@@ -22,6 +22,7 @@ CATEGORY_DEFINITIONS = {
         "DNA, RNA, oligonucleotides, G-quadruplexes, aptamers, "
         "nucleotide sequences (e.g. 5'-GGTTGG-3') or repeated motifs (e.g. [UG]12)"
     ),
+    "Gas, aerosol": "gases and aerosols (air, atmospheric aerosols)",
     "Undefined": "not a molecule, or not enough information",
 }
 
@@ -40,5 +41,6 @@ class MoleculeCategory(BaseModel):
         "Material, polymer",
         "Carbohydrate",
         "Nucleic acid",
+        "Gas, aerosol",
         "Undefined",
     ] = Field(..., description="Category of the entity, 'Undefined' if unsure.")
