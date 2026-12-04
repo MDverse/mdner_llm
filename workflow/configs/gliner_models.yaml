@@ -1,4 +1,4 @@
-# 1. Zero-shot GLiNER Biomedical Models
+# 1.a Zero-shot GLiNER Biomedical Models
 gliner-biomed-base-v1.0:
   display_name: "ihor/gliner-biomed-base-v1.0"
   model_path: "ihor/gliner-biomed-base-v1.0"
@@ -7,6 +7,17 @@ gliner-biomed-base-v1.0:
 gliner-biomed-large-v1.0:
   display_name: "ihor/gliner-biomed-large-v1.0"
   model_path: "ihor/gliner-biomed-large-v1.0"
+  is_trainable: false
+
+# 1b. Zero-shot GLiNER bi-encoder Models (ModernBERT backbone)
+modern-gliner-bi-base-v1.0:
+  display_name: "knowledgator/modern-gliner-bi-base-v1.0"
+  model_path: "knowledgator/modern-gliner-bi-base-v1.0"
+  is_trainable: false
+
+modern-gliner-bi-large-v1.0:
+  display_name: "knowledgator/modern-gliner-bi-large-v1.0"
+  model_path: "knowledgator/modern-gliner-bi-large-v1.0"
   is_trainable: false
 
 # 2. Zero-shot GLiNER2 Models
