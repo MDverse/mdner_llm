@@ -27,12 +27,6 @@
         },
         {
             "category": "MOL",
-            "text": "methylene",
-            "start": 426,
-            "end": 435
-        },
-        {
-            "category": "MOL",
             "text": "LNA",
             "start": 448,
             "end": 451
