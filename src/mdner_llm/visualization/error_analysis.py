@@ -13,8 +13,8 @@ import pandas as pd
 # Display order for error types in the output tables and stacked bars.
 ERROR_TYPES = [
     "Missed (FN)",
-    "Wrong boundary",
-    "Wrong type",
+    "Partial match",
+    "Wrong category",
     "Wrong (FP)",
     "Hallucination (Not in text)",
 ]
@@ -99,7 +99,7 @@ def classify_text_errors(
         wrong_boundary = sum(
             1 for token in fp_tokens if matches_boundary(token, truth_map)
         )
-        wrong_type = sum(
+        wrong_category = sum(
             1
             for token in fp_tokens
             if token in truth_map and truth_map[token] != category
@@ -123,8 +123,8 @@ def classify_text_errors(
             {
                 "category": category,
                 "Missed (FN)": pure_fn,
-                "Wrong boundary": wrong_boundary,
-                "Wrong type": wrong_type,
+                "Partial match": wrong_boundary,
+                "Wrong category": wrong_category,
                 "Wrong (FP)": spurious_fp,
                 "Hallucination (Not in text)": hallucinated_fp,
             }
@@ -351,7 +351,7 @@ def extract_error_examples(
                 if matching_boundary:
                     collected_examples.append(
                         {
-                            "error_type": "Wrong boundary",
+                            "error_type": "Partial match",
                             "category": category,
                             "entity": token,
                             "document": document_id,
@@ -362,7 +362,7 @@ def extract_error_examples(
                 elif token in truth_map and truth_map[token] != category:
                     collected_examples.append(
                         {
-                            "error_type": "Wrong type",
+                            "error_type": "Wrong category",
                             "category": category,
                             "entity": token,
                             "document": document_id,
