@@ -70,6 +70,7 @@ full_eval_models:
   - "thinkingmachines/inkling-2-mini"
   - "anthropic/claude-opus-5.5"
   - "qwen/qwen4-35b-a3b"
+  - "minimax/minimax-m4"
 
 # --- Scenario 3: Determinism (repeated runs of some models) ---
 # Run 1 reuses the Scenario 2 run (with_instructor_with_guidelines, T = 1).
