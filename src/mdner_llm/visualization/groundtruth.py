@@ -16,6 +16,7 @@ from matplotlib.ticker import MaxNLocator
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
+from mdner_llm.annotations.categories import CATEGORIES
 from mdner_llm.annotations.create_embeddings import get_or_create_embeddings
 from mdner_llm.visualization.colors import COLORS
 
@@ -193,7 +194,11 @@ def plot_categories_per_text_distribution(
     # Compute the number of unique categories per text file.
     cat_per_file = unique_pairs.groupby("json_file")["category"].nunique()
     n_texts = len(cat_per_file)
-    all_categories = sorted(df["category"].unique())
+    # Keep the order defined in CATEGORIES (unknown categories appended at the end).
+    present = set(df["category"])
+    all_categories = [cat for cat in CATEGORIES if cat in present] + sorted(
+        present - CATEGORIES.keys()
+    )
     n_cats = len(all_categories)
     # Warn about texts with low category coverage.
     for fn, count in cat_per_file[cat_per_file <= 1].items():
