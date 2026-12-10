@@ -334,5 +334,269 @@
     "architecture": "MoE Decoder",
     "release_date": "2026-11-21",
     "openrouter_link": "https://openrouter.ai/thinkingmachines/inkling-2-mini"
+  },
+  {
+    "id": "urchade/gliner_base",
+    "name": "GLiNER base",
+    "size_in_B": {
+      "active": 0.198,
+      "all": 0.198
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2024-02-16",
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "urchade/gliner_large-v2.1",
+    "name": "GLiNER large v2.1",
+    "size_in_B": {
+      "active": 0.446,
+      "all": 0.446
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2024-04-10",
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "numind/NuNER_Zero-span",
+    "name": "NuNER Zero-span",
+    "size_in_B": {
+      "active": 0.449,
+      "all": 0.449
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2024-04-26",
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "numind/NuNER_Zero",
+    "name": "NuNER Zero",
+    "size_in_B": {
+      "active": 0.449,
+      "all": 0.449
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2024-04-26",
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "numind/NuNER_Zero-4k",
+    "name": "NuNER Zero-4k",
+    "size_in_B": {
+      "active": 0.45,
+      "all": 0.45
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2024-04-26",
+    "backbone": "longformer-large-4096"
+  },
+  {
+    "id": "EmergentMethods/gliner_medium_news-v2.1",
+    "name": "GLiNER medium news v2.1",
+    "size_in_B": {
+      "active": 0.195,
+      "all": 0.195
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2024-04-17",
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "ihor/gliner-biomed-base-v1.0",
+    "name": "GLiNER-BioMed base",
+    "size_in_B": {
+      "active": 0.195,
+      "all": 0.195
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2025-02-19",
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "ihor/gliner-biomed-large-v1.0",
+    "name": "GLiNER-BioMed large",
+    "size_in_B": {
+      "active": 0.478,
+      "all": 0.478
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2025-02-19",
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "ihor/gliner-biomed-large-v1.0-finetuned",
+    "name": "GLiNER-BioMed large (fine-tuned)",
+    "size_in_B": {
+      "active": 0.478,
+      "all": 0.478
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": null,
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "ihor/gliner-biomed-bi-base-v1.0",
+    "name": "GLiNER-BioMed bi base",
+    "size_in_B": {
+      "active": 0.242,
+      "all": 0.242
+    },
+    "open_weight": true,
+    "architecture": "Bi-Encoder",
+    "release_date": "2025-02-19",
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "ihor/gliner-biomed-bi-large-v1.0",
+    "name": "GLiNER-BioMed bi large",
+    "size_in_B": {
+      "active": 0.569,
+      "all": 0.569
+    },
+    "open_weight": true,
+    "architecture": "Bi-Encoder",
+    "release_date": "2025-02-19",
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "knowledgator/modern-gliner-bi-base-v1.0",
+    "name": "ModernGLiNER bi base",
+    "size_in_B": {
+      "active": 0.207,
+      "all": 0.207
+    },
+    "open_weight": true,
+    "architecture": "Bi-Encoder",
+    "release_date": "2024-12-24",
+    "backbone": "ModernBERT-base"
+  },
+  {
+    "id": "knowledgator/modern-gliner-bi-large-v1.0",
+    "name": "ModernGLiNER bi large",
+    "size_in_B": {
+      "active": 0.53,
+      "all": 0.53
+    },
+    "open_weight": true,
+    "architecture": "Bi-Encoder",
+    "release_date": "2024-12-24",
+    "backbone": "ModernBERT-large"
+  },
+  {
+    "id": "fastino/gliner2-base-v1",
+    "name": "GLiNER2 base",
+    "size_in_B": {
+      "active": 0.208,
+      "all": 0.208
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2025-07-02",
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "fastino/gliner2-base-v1-finetuned",
+    "name": "GLiNER2 base (fine-tuned)",
+    "size_in_B": {
+      "active": 0.208,
+      "all": 0.208
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": null,
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "fastino/gliner2-large-v1",
+    "name": "GLiNER2 large",
+    "size_in_B": {
+      "active": 0.486,
+      "all": 0.486
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2025-07-29",
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "fastino/gliner2-large-v1-finetuned",
+    "name": "GLiNER2 large (fine-tuned)",
+    "size_in_B": {
+      "active": 0.486,
+      "all": 0.486
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": null,
+    "backbone": "deberta-v3-large"
+  },
+  {
+    "id": "fastino/gliner2.5-base-v1",
+    "name": "GLiNER2.5 base",
+    "size_in_B": {
+      "active": 0.194,
+      "all": 0.194
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2026-08-18",
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "fastino/gliner2.5-base-v1-finetuned",
+    "name": "GLiNER2.5 base (fine-tuned)",
+    "size_in_B": {
+      "active": 0.194,
+      "all": 0.194
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": null,
+    "backbone": "deberta-v3-base"
+  },
+  {
+    "id": "ProdicusII/ZeroShotBioNER",
+    "name": "ZeroShotBioNER",
+    "size_in_B": {
+      "active": 0.108,
+      "all": 0.108
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2023-05-04",
+    "backbone": "biobert-v1.1"
+  },
+  {
+    "id": "MilosKosRad/BioNER",
+    "name": "BioNER",
+    "size_in_B": {
+      "active": 0.109,
+      "all": 0.109
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2023-05-19",
+    "backbone": "BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext"
+  },
+  {
+    "id": "disi-unibo-nlp/openbioner-base-v2",
+    "name": "OpenBioNER base v2",
+    "size_in_B": {
+      "active": 0.108,
+      "all": 0.108
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": "2026-03-09",
+    "backbone": "biobert-v1.1"
   }
 ]
