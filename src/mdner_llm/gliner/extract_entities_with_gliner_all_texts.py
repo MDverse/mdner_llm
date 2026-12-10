@@ -1,6 +1,7 @@
 """Extract structured entities from text using GLiNER / GLiNER2 models."""
 
 import json
+import operator
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -241,8 +242,40 @@ def split_text_into_chunks(text: str, max_tokens: int, words_splitter) -> list[s
     return chunks
 
 
+def merge_adjacent_entities(entities: list[dict], text: str) -> list[dict]:
+    """Merge consecutive entities of the same label separated by at most a space.
+
+    NuNER Zero predicts word by word, as recommended on its model card:
+    "protein" (0, 7) + "kinase" (8, 14), both MOL -> "protein kinase" (0, 14).
+    The merged entity keeps the lowest score of its parts.
+
+    Returns
+    -------
+        Entities with "label", "text", "start", "end" and "score" keys.
+    """
+    merged = []
+    for entity in sorted(entities, key=operator.itemgetter("start")):
+        previous = merged[-1] if merged else None
+        if (
+            previous is not None
+            and previous["label"] == entity["label"]
+            and entity["start"] - previous["end"] in (0, 1)
+        ):
+            previous["end"] = entity["end"]
+            previous["text"] = text[previous["start"] : previous["end"]]
+            previous["score"] = min(previous["score"], entity["score"])
+        else:
+            merged.append(dict(entity))
+    return merged
+
+
 def extract_entities_long_with_gliner(
-    model, text: str, entity_desc: dict, threshold: float
+    model,
+    text: str,
+    entity_desc: dict,
+    threshold: float,
+    *,
+    merge_adjacent: bool = False,
 ) -> dict[str, dict[str, list[dict]]]:
     """Extract entities from a long text with a GLiNER v1 model, chunk by chunk.
 
@@ -263,7 +296,10 @@ def extract_entities_long_with_gliner(
         text, model.config.max_len, model.data_processor.words_splitter
     )
     for chunk in chunks:
-        for entity in model.predict_entities(chunk, entity_desc, threshold=threshold):
+        entities = model.predict_entities(chunk, entity_desc, threshold=threshold)
+        if merge_adjacent:
+            entities = merge_adjacent_entities(entities, chunk)
+        for entity in entities:
             mention = {"text": entity["text"], "score": entity.get("score")}
             # Add the mention to the list of its category, created at first use.
             entities_by_category.setdefault(entity["label"], []).append(mention)
@@ -271,7 +307,12 @@ def extract_entities_long_with_gliner(
 
 
 def run_entities_extraction(
-    model, text: str, entity_desc: dict, threshold: float = 0.5
+    model,
+    text: str,
+    entity_desc: dict,
+    threshold: float = 0.5,
+    *,
+    merge_adjacent: bool = False,
 ) -> tuple[dict, float, int, int]:
     """Run extraction on a whole text, with the API of the model.
 
@@ -297,7 +338,7 @@ def run_entities_extraction(
     # GLiNER v1 API: our own sentence-based chunks, sized to the model window.
     else:
         predictions = extract_entities_long_with_gliner(
-            model, text, entity_desc, threshold
+            model, text, entity_desc, threshold, merge_adjacent=merge_adjacent
         )
     # Measure elapsed time.
     elapsed = time.perf_counter() - start
@@ -319,6 +360,8 @@ def extract_entities_with_gliner(
     url: str,
     output_dir: Path,
     threshold: float = 0.5,
+    *,
+    merge_adjacent: bool = False,
     logger: "loguru.Logger" = loguru.logger,
 ) -> None:
     """Run inference on one document and write output JSON.
@@ -334,6 +377,7 @@ def extract_entities_with_gliner(
         text,
         entity_desc,
         threshold,
+        merge_adjacent=merge_adjacent,
     )
     # Format the predictions into a structured ListOfEntities model.
     try:
@@ -397,6 +441,7 @@ def extract_entities_with_gliner_all_texts(
     threshold: float = 0.5,
     *,
     short_labels: bool = False,
+    merge_adjacent: bool = False,
     logger: "loguru.Logger" = loguru.logger,
 ) -> None:
     """Run batch entity extraction over all loaded texts.
@@ -443,6 +488,7 @@ def extract_entities_with_gliner_all_texts(
                 output_dir=output_dir,
                 url=url,
                 threshold=threshold,
+                merge_adjacent=merge_adjacent,
                 logger=logger,
             )
         except (OSError, ValueError, TypeError) as exc:
@@ -518,6 +564,11 @@ def extract_entities_with_gliner_all_texts(
     is_flag=True,
     help="Prompt with short entity type names instead of descriptions.",
 )
+@click.option(
+    "--merge-adjacent",
+    is_flag=True,
+    help="Merge adjacent entities of the same label (word-level models).",
+)
 def run_main_from_cli(
     texts_path: Path | None,
     text_path: Path | None,
@@ -530,6 +581,7 @@ def run_main_from_cli(
     threshold: float,
     *,
     short_labels: bool,
+    merge_adjacent: bool,
 ) -> None:
     """Run CLI entrypoint for batch entity extraction."""
     # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
@@ -546,6 +598,7 @@ def run_main_from_cli(
         model_name_id=model_name_id,
         threshold=threshold,
         short_labels=short_labels,
+        merge_adjacent=merge_adjacent,
         logger=logger,
     )
 
