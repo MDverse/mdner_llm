@@ -107,3 +107,64 @@ gliner-biomed-large-v1.0-finetuned:
   model_path: "results/gliner/models/gliner-biomed-large-v1.0-finetuned/seed_{seed}/fold_{fold}/best"
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true
+
+# 7. Ablation: zero-shot models prompted with short labels instead of descriptions
+gliner_base-short:
+  display_name: "gliner_base-short"
+  model_path: "urchade/gliner_base"
+  is_trainable: false
+  short_labels: true
+
+gliner_large-v2.1-short:
+  display_name: "gliner_large-v2.1-short"
+  model_path: "urchade/gliner_large-v2.1"
+  is_trainable: false
+  short_labels: true
+
+gliner_medium_news-v2.1-short:
+  display_name: "gliner_medium_news-v2.1-short"
+  model_path: "EmergentMethods/gliner_medium_news-v2.1"
+  is_trainable: false
+  short_labels: true
+
+gliner-biomed-base-v1.0-short:
+  display_name: "gliner-biomed-base-v1.0-short"
+  model_path: "ihor/gliner-biomed-base-v1.0"
+  is_trainable: false
+  short_labels: true
+
+gliner-biomed-large-v1.0-short:
+  display_name: "gliner-biomed-large-v1.0-short"
+  model_path: "ihor/gliner-biomed-large-v1.0"
+  is_trainable: false
+  short_labels: true
+
+gliner-biomed-bi-base-v1.0-short:
+  display_name: "gliner-biomed-bi-base-v1.0-short"
+  model_path: "ihor/gliner-biomed-bi-base-v1.0"
+  is_trainable: false
+  short_labels: true
+
+gliner-biomed-bi-large-v1.0-short:
+  display_name: "gliner-biomed-bi-large-v1.0-short"
+  model_path: "ihor/gliner-biomed-bi-large-v1.0"
+  is_trainable: false
+  short_labels: true
+
+gliner2-base-v1-short:
+  display_name: "fastino/gliner2-base-v1-short"
+  model_path: "fastino/gliner2-base-v1"
+  is_trainable: false
+  short_labels: true
+
+gliner2-large-v1-short:
+  display_name: "fastino/gliner2-large-v1-short"
+  model_path: "fastino/gliner2-large-v1"
+  is_trainable: false
+  short_labels: true
+
+gliner2.5-base-v1-short:
+  display_name: "fastino/gliner2.5-base-v1-short"
+  model_path: "fastino/gliner2.5-base-v1"
+  is_trainable: false
+  short_labels: true
