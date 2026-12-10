@@ -20,6 +20,17 @@ from mdner_llm.llm.extract_entities_with_llm import (
 from mdner_llm.logger import create_logger
 from mdner_llm.models.entities import ListOfEntities
 
+# Short label prompts for bi-encoder GLiNER models, whose label encoder was
+# trained on short entity type names and truncates prompts to 20 tokens.
+SHORT_LABELS = {
+    "MOL": "molecule",
+    "FFM": "force field or model",
+    "SOFTNAME": "software name",
+    "SOFTVERS": "software version",
+    "STEMP": "simulation temperature",
+    "STIME": "simulation time",
+}
+
 
 def load_model(
     model_path: str | Path,
@@ -203,8 +214,66 @@ def load_groundtruth_directory(
     return samples
 
 
-def run_gliner(model, text: str, entity_desc: dict) -> tuple[dict, float, int, int]:
-    """Run extraction using the appropriate model API.
+def split_text_into_chunks(text: str, max_tokens: int, words_splitter) -> list[str]:
+    """Split a text into chunks of at most `max_tokens` GLiNER tokens.
+
+    Tokens are counted with the model words splitter
+    (`model.data_processor.words_splitter`), where words and punctuation marks
+    count separately: "at 300 K." -> at / 300 / K / . -> 4 tokens.
+
+    Example with max_tokens=4:
+        "GROMACS was used with CHARMM36m at 300 K."
+        -> ["GROMACS was used with", "CHARMM36m at 300 K", "."]
+
+    Returns
+    -------
+        List of text chunks, in reading order.
+    """
+    words = list(words_splitter(text))
+    chunks = []
+    # Take the words max_tokens by max_tokens: words 0-3, then 4-7, ...
+    for start in range(0, len(words), max_tokens):
+        chunk_words = words[start : start + max_tokens]
+        # Cut the text from the start of the first word to the end of the last one.
+        first_char = chunk_words[0][1]
+        last_char = chunk_words[-1][2]
+        chunks.append(text[first_char:last_char])
+    return chunks
+
+
+def extract_entities_long_with_gliner(
+    model, text: str, entity_desc: dict, threshold: float
+) -> dict[str, dict[str, list[dict]]]:
+    """Extract entities from a long text with a GLiNER v1 model, chunk by chunk.
+
+    GLiNER v1 truncates texts longer than its window (`config.max_len`), so
+    long texts are first split into chunks of this size (see
+    `split_text_into_chunks`). With gliner>=0.2.29, a
+    {label: description} mapping uses descriptions as prompts and predictions
+    keep label names. Mentions are grouped by label:
+    [{"label": "MOL", "text": "water", ...}]
+    -> {"entities": {"MOL": [{"text": "water", "score": 0.9}]}}
+
+    Returns
+    -------
+        Predicted mentions grouped by category, under the "entities" key.
+    """
+    entities_by_category = {}
+    chunks = split_text_into_chunks(
+        text, model.config.max_len, model.data_processor.words_splitter
+    )
+    for chunk in chunks:
+        for entity in model.predict_entities(chunk, entity_desc, threshold=threshold):
+            mention = {"text": entity["text"], "score": entity.get("score")}
+            # Add the mention to the list of its category, created at first use.
+            entities_by_category.setdefault(entity["label"], []).append(mention)
+    return {"entities": entities_by_category}
+
+
+def run_entities_extraction(
+    model, text: str, entity_desc: dict, threshold: float = 0.5
+) -> tuple[dict, float, int, int]:
+    """Run extraction on a whole text, with the API of the model.
 
     Returns
     -------
@@ -219,21 +288,17 @@ def run_gliner(model, text: str, entity_desc: dict) -> tuple[dict, float, int, i
             If prediction inputs are malformed.
     """
     start = time.perf_counter()
-    # Extract entities with gliner2/2.5
-    if hasattr(model, "extract_entities"):
-        predictions = model.extract_entities(
-            text, entity_desc, include_confidence=True, threshold=0.50
+    # GLiNER2/2.5 API: overlapping windows of 384 words (64 shared), merged by
+    # the library. Returns {"entities": {"MOL": [{"text": ..., ...}]}}
+    if hasattr(model, "extract_entities_long"):
+        predictions = model.extract_entities_long(
+            text, entity_desc, include_confidence=True, threshold=threshold
         )
-    # or extract entities with gliner
+    # GLiNER v1 API: our own sentence-based chunks, sized to the model window.
     else:
-        labels = list(entity_desc.keys())
-        ents = model.predict_entities(text, labels)
-        entities_by_cat = {}
-        for ent in ents:
-            entities_by_cat.setdefault(ent["label"], []).append(
-                {"text": ent["text"], "score": ent.get("score")}
-            )
-        predictions = {"entities": entities_by_cat}
+        predictions = extract_entities_long_with_gliner(
+            model, text, entity_desc, threshold
+        )
     # Measure elapsed time.
     elapsed = time.perf_counter() - start
     # Count tokens using whitespace splitting.
@@ -253,6 +318,7 @@ def extract_entities_with_gliner(
     text_path: Path,
     url: str,
     output_dir: Path,
+    threshold: float = 0.5,
     logger: "loguru.Logger" = loguru.logger,
 ) -> None:
     """Run inference on one document and write output JSON.
@@ -263,10 +329,11 @@ def extract_entities_with_gliner(
             If writing the output file fails.
     """
     # Run GLiNER/GLiNER2 inference and measure performance.
-    predictions, inference_time, in_tokens, out_tokens = run_gliner(
+    predictions, inference_time, in_tokens, out_tokens = run_entities_extraction(
         model,
         text,
         entity_desc,
+        threshold,
     )
     # Format the predictions into a structured ListOfEntities model.
     try:
@@ -327,6 +394,9 @@ def extract_entities_with_gliner_all_texts(
     metadata_path: Path | None = None,
     texts_path: Path | None = None,
     model_name_id: str | None = None,
+    threshold: float = 0.5,
+    *,
+    short_labels: bool = False,
     logger: "loguru.Logger" = loguru.logger,
 ) -> None:
     """Run batch entity extraction over all loaded texts.
@@ -360,6 +430,8 @@ def extract_entities_with_gliner_all_texts(
     for idx, (text, entity_desc, groundtruth, json_path, url) in enumerate(
         test_samples, start=1
     ):
+        if short_labels:
+            entity_desc = {cat: SHORT_LABELS[cat] for cat in entity_desc}
         try:
             extract_entities_with_gliner(
                 model=model,
@@ -370,6 +442,7 @@ def extract_entities_with_gliner_all_texts(
                 text_path=json_path,
                 output_dir=output_dir,
                 url=url,
+                threshold=threshold,
                 logger=logger,
             )
         except (OSError, ValueError, TypeError) as exc:
@@ -377,7 +450,7 @@ def extract_entities_with_gliner_all_texts(
         # Log progress.
         total_files = len(test_samples)
         logger.info(
-            f"Processed {idx}/{total_files} files ({(idx / total_files) * 100:.1f}%)"
+            f"Processed {idx}/{total_files} files ({(idx / total_files) * 100:.0f}%)"
         )
     elapsed_time = int((datetime.now(UTC) - start_time).total_seconds())
     logger.success(f"Batch extraction completed in {timedelta(seconds=elapsed_time)}!")
@@ -433,6 +506,18 @@ def extract_entities_with_gliner_all_texts(
     required=True,
     help="Directory to save output JSON files.",
 )
+@click.option(
+    "--threshold",
+    type=float,
+    default=0.5,
+    show_default=True,
+    help="Minimum confidence score to keep a predicted entity.",
+)
+@click.option(
+    "--short-labels",
+    is_flag=True,
+    help="Prompt with short entity type names instead of descriptions.",
+)
 def run_main_from_cli(
     texts_path: Path | None,
     text_path: Path | None,
@@ -442,6 +527,9 @@ def run_main_from_cli(
     adapter_path: str | Path | None,
     device: str,
     model_name_id: str | None,
+    threshold: float,
+    *,
+    short_labels: bool,
 ) -> None:
     """Run CLI entrypoint for batch entity extraction."""
     # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
@@ -456,6 +544,8 @@ def run_main_from_cli(
         output_dir=output_dir,
         adapter_path=adapter_path,
         model_name_id=model_name_id,
+        threshold=threshold,
+        short_labels=short_labels,
         logger=logger,
     )
 
