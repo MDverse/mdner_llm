@@ -1,10 +1,11 @@
-"""Training GLINER2 model to fine-tune on Molecular Dynamics-specific NER tasks."""
+"""Fine-tune GLiNER2 and GLiNER v1 models on Molecular Dynamics NER tasks."""
 
 import json
 import operator
 import os
 import queue
 import random
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
@@ -26,14 +27,22 @@ import torch
 import torch.multiprocessing as mp
 import yaml
 from dotenv import load_dotenv
-from gliner2 import AutoExtractor, GLiNER2
+from gliner.model import BaseGLiNER
+from gliner.training import Trainer, TrainingArguments
+from gliner2 import GLiNER2
 from gliner2.processor import WhitespaceTokenSplitter
 from gliner2.training.data import InputExample, TrainingDataset
 from gliner2.training.trainer import ExtractorTrainer, TrainingConfig
 from matplotlib import pyplot as plt
 from pydantic import ValidationError
+from transformers import EarlyStoppingCallback, TrainerCallback
 
 from mdner_llm.core.evaluate_entities_extraction import compute_scores
+from mdner_llm.gliner.extract_entities_with_gliner_all_texts import (
+    load_model,
+    run_entities_extraction,
+    split_text_into_chunks,
+)
 from mdner_llm.gliner.training_models import GLiNERConfig
 from mdner_llm.logger import create_logger
 from mdner_llm.normalization.normalize_entities import check_hallucination
@@ -175,9 +184,7 @@ def build_example(
         # This matches inference, where all categories are always queried.
         # Exemple: {"MOL": ["protein kinase A", "PKA"], "SOFTNAME": ["GROMACS"],
         #           "SOFTVERS": [], "STEMP": [], "FFM": [], "STIME": []}.
-        chunk_entities: dict[str, list[str]] = {
-            category: [] for category in entity_descriptions
-        }
+        chunk_entities = {category: [] for category in entity_descriptions}
         for entity in raw_entities:
             category = entity["category"]
             entity_text = entity["text"]
@@ -549,7 +556,7 @@ def build_training_config(
 
 
 def compute_evaluation_metrics(
-    model: GLiNER2,
+    model: GLiNER2 | BaseGLiNER,
     eval_dataset: TrainingDataset,
     entity_descriptions: dict[str, str] | None = None,
 ) -> dict[str, float]:
@@ -579,14 +586,13 @@ def compute_evaluation_metrics(
         groundtruth_entities = set()
         for category, entities in raw_entities_dict.items():
             groundtruth_entities.update((category, entity) for entity in entities)
-        # Predict candidate entities for the input text.
-        predictions = model.extract_entities(source_text, queried_descriptions)
-        # Same (category, text) pairs for predictions.
-        # Format input: {"entities": {"SOFTNAME": ["GROMACS"]}}
-        # Format output: {("SOFTNAME", "GROMACS")}
+        # Predict entities with the model.
+        predictions, *_ = run_entities_extraction(
+            model, source_text, queried_descriptions
+        )
         predicted_entities = set()
         for category, entities in predictions.get("entities", {}).items():
-            predicted_entities.update((category, entity) for entity in entities)
+            predicted_entities.update((category, entity["text"]) for entity in entities)
         # Compute intersection and differences between ground truth and predictions.
         true_positives = groundtruth_entities & predicted_entities
         false_positives = predicted_entities - groundtruth_entities
@@ -617,8 +623,188 @@ def compute_evaluation_metrics(
     }
 
 
+def to_gliner_v1_example(example: InputExample, words_splitter) -> dict:
+    """Convert a GLiNER2 InputExample to the GLiNER training format.
+
+    Example:
+        InputExample(text="CHARMM36 with GROMACS",
+                     entities={"FFM": ["CHARMM36"], "SOFTNAME": ["GROMACS"]})
+        -> {"tokenized_text": ["CHARMM36", "with", "GROMACS"],
+            "ner": [[0, 0, "<FFM description>"], [2, 2, "<SOFTNAME description>"]],
+            "ner_labels": ["<MOL description>", ..., "<STIME description>"]}
+
+    Returns
+    -------
+    dict
+        Example with word tokens, entity word spans and all queried labels.
+    """
+    # Running example:
+    #   text = "CHARMM36 with GROMACS 2020.4"
+    #   entities = {"FFM": ["CHARMM36"], "SOFTVERS": ["2020.4"]}
+    # Split the text into words (the splitter yields (word, start, end)):
+    # -> words = ["CHARMM36", "with", "GROMACS", "2020", ".", "4"]
+    #              0           1       2          3       4    5
+    words = [word for word, _start, _end in words_splitter(example.text)]
+    spans = []
+    for category, mentions in example.entities.items():
+        label = example.entity_descriptions[category]
+        for mention in mentions:
+            # Split the mention the same way: "2020.4" -> ["2020", ".", "4"], size = 3
+            mention_words = [word for word, _start, _end in words_splitter(mention)]
+            size = len(mention_words)
+            # Test each position of the text: does the mention start here?
+            # Every occurrence is kept ("GROMACS" twice -> two spans), and only
+            # whole words match ("PKA" is not found in the word "PKAs").
+            for start in range(len(words) - size + 1):
+                end = start + size - 1
+                # start=0: words[0:3] = ["CHARMM36", "with", "GROMACS"] -> no
+                # start=3: words[3:6] = ["2020", ".", "4"] -> yes, words 3 to 5
+                if words[start : end + 1] == mention_words:
+                    spans.append([start, end, label])
+    # -> spans = [[0, 0, "<FFM description>"], [3, 5, "<SOFTVERS description>"]]
+    return {
+        "tokenized_text": words,
+        "ner": spans,
+        # Query all categories, even absent ones (negatives).
+        "ner_labels": list(example.entity_descriptions.values()),
+    }
+
+
+def chunk_and_convert(dataset: TrainingDataset, model: BaseGLiNER) -> list[dict]:
+    """Split texts into chunks of the model window and convert them to GLiNER v1.
+
+    GLiNER v1 truncates texts longer than its window (`config.max_len`), losing
+    the entities at the end: texts are split into chunks, as at inference.
+
+    Returns
+    -------
+    list[dict]
+        GLiNER v1 training examples, one per chunk (see `to_gliner_v1_example`).
+    """
+    # Same word splitter as the model, to count words and positions as it does.
+    words_splitter = model.data_processor.words_splitter
+    examples = []
+    for example in dataset:
+        # Split the text into chunks of at most `max_len` words, between sentences.
+        chunks = split_text_into_chunks(
+            example.text, model.config.max_len, words_splitter
+        )
+        for chunk in chunks:
+            # Keep only those that appear in the chunk.
+            chunk_example = replace(example, text=chunk)
+            # Convert to GLiNER v1 examples.
+            examples.append(to_gliner_v1_example(chunk_example, words_splitter))
+    return examples
+
+
+class ValidationMetricsCallback(TrainerCallback):
+    """Add eval_f1 to the Trainer metrics, which only has eval_loss."""
+
+    def __init__(self, model: BaseGLiNER, val_samples: list, entity_descriptions: dict):
+        self.model = model
+        self.val_samples = val_samples
+        self.entity_descriptions = entity_descriptions
+        self.history = []
+
+    def on_evaluate(self, args, state, control, metrics, **kwargs):
+        """Compute validation metrics and store them in the history."""
+        # Updated in place, before early stopping and best model selection read them.
+        metrics.update(
+            compute_evaluation_metrics(
+                self.model, self.val_samples, self.entity_descriptions
+            )
+        )
+        self.history.append({**metrics, "epoch": state.epoch})
+
+
+def train_gliner_v1_model(
+    model: BaseGLiNER,
+    train_dataset: TrainingDataset,
+    eval_dataset: TrainingDataset,
+    training_config: TrainingConfig,
+    entity_descriptions: dict[str, str],
+) -> dict:
+    """Train a GLiNER v1 model with the hyperparameters of the gliner2 config.
+
+    Returns
+    -------
+    dict
+        Training results, with the same keys as gliner2 ExtractorTrainer.train().
+    """
+    train_examples = chunk_and_convert(train_dataset, model)
+    eval_examples = chunk_and_convert(eval_dataset, model)
+    # Validation samples in the format of compute_evaluation_metrics.
+    # Example: ("CHARMM36 with GROMACS", {"entities": {"FFM": ["CHARMM36"]}}).
+    val_samples = [
+        (example.text, {"entities": example.entities}) for example in eval_dataset
+    ]
+    metrics_callback = ValidationMetricsCallback(
+        model, val_samples, entity_descriptions
+    )
+    # Same hyperparameters as gliner2 (see build_training_config).
+    # Not available in GLiNER v1: gradient checkpointing and LoRA.
+    args = TrainingArguments(
+        output_dir=training_config.output_dir,
+        num_train_epochs=training_config.num_epochs,
+        max_steps=training_config.max_steps,
+        per_device_train_batch_size=training_config.batch_size,
+        per_device_eval_batch_size=training_config.eval_batch_size,
+        gradient_accumulation_steps=training_config.gradient_accumulation_steps,
+        learning_rate=training_config.encoder_lr,
+        others_lr=training_config.task_lr,
+        others_weight_decay=training_config.weight_decay,
+        warmup_ratio=training_config.warmup_ratio,
+        warmup_steps=training_config.warmup_steps,
+        lr_scheduler_type=training_config.scheduler_type,
+        weight_decay=training_config.weight_decay,
+        adam_beta1=training_config.adam_beta1,
+        adam_beta2=training_config.adam_beta2,
+        max_grad_norm=training_config.max_grad_norm,
+        fp16=training_config.fp16,
+        bf16=training_config.bf16,
+        eval_strategy=training_config.eval_strategy,
+        save_strategy=training_config.eval_strategy,
+        save_total_limit=training_config.save_total_limit,
+        load_best_model_at_end=True,
+        metric_for_best_model=training_config.metric_for_best,
+        greater_is_better=training_config.greater_is_better,
+        logging_steps=training_config.logging_steps,
+        logging_first_step=training_config.logging_first_step,
+        seed=training_config.seed,
+        full_determinism=training_config.deterministic,
+        dataloader_num_workers=training_config.num_workers,
+        dataloader_pin_memory=training_config.pin_memory,
+        report_to="none",
+    )
+    callbacks = [metrics_callback]
+    if training_config.early_stopping:
+        # After metrics_callback, which adds eval_f1.
+        callbacks.append(EarlyStoppingCallback(training_config.early_stopping_patience))
+    trainer = Trainer(
+        model=model,
+        args=args,
+        train_dataset=train_examples,
+        eval_dataset=eval_examples,
+        data_collator=model._create_data_collator(),
+        processing_class=model.data_processor.transformer_tokenizer,
+        callbacks=callbacks,
+    )
+    train_output = trainer.train()
+    # Save the best model where inference expects it (fold_<n>/best).
+    model.save_pretrained(Path(training_config.output_dir) / "best")
+    # Training loss entries only: [{"loss": 812.4, "epoch": 1.0, ...}, ...].
+    train_history = [log for log in trainer.state.log_history if "loss" in log]
+    return {
+        "total_time_seconds": train_output.metrics["train_runtime"],
+        "total_steps": trainer.state.global_step,
+        "total_epochs": trainer.state.epoch,
+        "train_metrics_history": train_history,
+        "eval_metrics_history": metrics_callback.history,
+    }
+
+
 def train_gliner_model(
-    model: GLiNER2,
+    model: GLiNER2 | BaseGLiNER,
     train_dataset: TrainingDataset,
     eval_dataset: TrainingDataset,
     training_config: TrainingConfig,
@@ -626,21 +812,33 @@ def train_gliner_model(
     logger: "loguru.Logger" = loguru.logger,
 ) -> dict:
     """
-    Train the GLiNER2 model using the provided training and evaluation datasets.
+    Train the GLiNER/GLiNER2 model on the training and evaluation datasets.
 
     Returns
     -------
     dict
         Dictionary containing training results and metrics.
     """
-    trainer = ExtractorTrainer(
-        model,
-        training_config,
-        compute_metrics=partial(
-            compute_evaluation_metrics, entity_descriptions=entity_descriptions
-        ),
-    )
-    results = trainer.train(train_data=train_dataset, eval_data=eval_dataset)
+    # Use GLiNER v1 training process.
+    if isinstance(model, BaseGLiNER):
+        results = train_gliner_v1_model(
+            model, train_dataset, eval_dataset, training_config, entity_descriptions
+        )
+    # Use GLiNER2 training process.
+    else:
+        trainer = ExtractorTrainer(
+            model,
+            training_config,
+            compute_metrics=partial(
+                compute_evaluation_metrics, entity_descriptions=entity_descriptions
+            ),
+        )
+        results = trainer.train(train_data=train_dataset, eval_data=eval_dataset)
+        # Explicitly delete trainer to avoid memory leaks between folds.
+        # Without this, VRAM was not fully released between folds,
+        # causing out-of-memory errors on subsequent iterations.
+        # Docs: https://stackoverflow.com/questions/1316767/how-can-i-explicitly-free-memory-in-python
+        del trainer
     logger.success("✓ Training complete successfully!")
     # Identify best checkpoints for loss and F1 score across evaluation epochs.
     history = results.get("eval_metrics_history", [])
@@ -666,11 +864,7 @@ def train_gliner_model(
     logger.success(
         f"Best model saved to {training_config.output_dir}/best successfully!"
     )
-    # Explicitly clear GPU memory and delete trainer to avoid memory leaks.
-    # Without this, VRAM was not fully released between folds,
-    # causing out-of-memory errors on subsequent iterations.
-    # Docs: https://stackoverflow.com/questions/1316767/how-can-i-explicitly-free-memory-in-python
-    del trainer
+    # Explicitly clear GPU memory to avoid memory leaks.
     # Docs: https://docs.pytorch.org/docs/2.14/generated/torch.cuda.memory.empty_cache.html
     torch.cuda.empty_cache()
     return results
@@ -691,9 +885,8 @@ def train_single_fold_process(
     are fully discarded upon process termination, completely preventing GPU VRAM
     accumulation across cross-validation folds.
     """
-    # Deferred imports ensure child process starts with an unpolluted CUDA context.
-    # Load the model.
-    model = AutoExtractor.from_pretrained(cfg.model.name)
+    # Load the GLiNER/GLINER2 model.
+    model = load_model(cfg.model.name, adapter_path=None, device="cpu")
     # Build a fold-specific training configuration and logger.
     training_config = build_training_config(cfg, output_dir / f"fold_{fold_id}")
     training_config.output_dir = f"{output_dir}/fold_{fold_id}"
@@ -866,7 +1059,7 @@ def main(
     """
     # Initialize logger.
     logger = create_logger(level="DEBUG")
-    logger.info("Starting GLiNER2 finetuning process.")
+    logger.info("Starting GLiNER finetuning process.")
     # Load config.
     cfg = load_config(
         config_path,
@@ -914,7 +1107,6 @@ def run_main_from_cli(
 ) -> None:
     """Run the main function with config path from CLI."""
     # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
-    # Fold processes inherit these environment variables.
     load_dotenv()
     main(config_path, model_name, experiment_name, seed)
 
