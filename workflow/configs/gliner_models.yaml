@@ -1,24 +1,64 @@
-# 1.a Zero-shot GLiNER Biomedical Models
+# 1.a Zero-shot general-purpose GLiNER Models
+# See all available models at https://urchade.github.io/GLiNER/intro.html#for-english
+gliner_base:
+  display_name: "gliner_base"
+  model_path: "urchade/gliner_base"
+  is_trainable: false
+
+gliner_large-v2.1:
+  display_name: "gliner_large-v2.1"
+  model_path: "urchade/gliner_large-v2.1"
+  is_trainable: false
+
+# NuNER Zero: trained on short lower-case entity types, long descriptions
+# make it predict almost nothing (recall ~0).
+NuNER_Zero-span:
+  display_name: "NuNER_Zero-span"
+  model_path: "numind/NuNER_Zero-span"
+  is_trainable: false
+  short_labels: true
+
+gliner_medium_news-v2.1:
+  display_name: "gliner_medium_news-v2.1"
+  model_path: "EmergentMethods/gliner_medium_news-v2.1"
+  is_trainable: false
+  
+# 1.b Zero-shot GLiNER Biomedical Models
 gliner-biomed-base-v1.0:
-  display_name: "ihor/gliner-biomed-base-v1.0"
+  display_name: "gliner-biomed-base-v1.0"
   model_path: "ihor/gliner-biomed-base-v1.0"
   is_trainable: false
 
 gliner-biomed-large-v1.0:
-  display_name: "ihor/gliner-biomed-large-v1.0"
+  display_name: "gliner-biomed-large-v1.0"
   model_path: "ihor/gliner-biomed-large-v1.0"
   is_trainable: false
 
-# 1b. Zero-shot GLiNER bi-encoder Models (ModernBERT backbone)
-modern-gliner-bi-base-v1.0:
-  display_name: "knowledgator/modern-gliner-bi-base-v1.0"
-  model_path: "knowledgator/modern-gliner-bi-base-v1.0"
+gliner-biomed-bi-base-v1.0:
+  display_name: "gliner-biomed-bi-base-v1.0"
+  model_path: "ihor/gliner-biomed-bi-base-v1.0"
   is_trainable: false
 
+gliner-biomed-bi-large-v1.0:
+  display_name: "gliner-biomed-bi-large-v1.0"
+  model_path: "ihor/gliner-biomed-bi-large-v1.0"
+  is_trainable: false
+
+# 1c. Zero-shot GLiNER bi-encoder Models (ModernBERT backbone)
+# Bi-encoder: short label names and lower confidence scores
+modern-gliner-bi-base-v1.0:
+  display_name: "modern-gliner-bi-base-v1.0"
+  model_path: "knowledgator/modern-gliner-bi-base-v1.0"
+  is_trainable: false
+  short_labels: true
+  threshold: 0.3
+
 modern-gliner-bi-large-v1.0:
-  display_name: "knowledgator/modern-gliner-bi-large-v1.0"
+  display_name: "modern-gliner-bi-large-v1.0"
   model_path: "knowledgator/modern-gliner-bi-large-v1.0"
   is_trainable: false
+  short_labels: true
+  threshold: 0.3
 
 # 2. Zero-shot GLiNER2 Models
 gliner2-base-v1:
@@ -57,5 +97,13 @@ gliner2.5-base-v1-finetuned:
   display_name: "fastino/gliner2.5-base-v1-finetuned"
   base_model: "fastino/gliner2.5-base-v1"
   model_path: "results/gliner/models/gliner2.5-base-v1-finetuned/seed_{seed}/fold_{fold}/best"
+  training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
+  is_trainable: true
+
+# 6. GLiNER Fine-tuned Models
+gliner-biomed-large-v1.0-finetuned:
+  display_name: "ihor/gliner-biomed-large-v1.0-finetuned"
+  base_model: "ihor/gliner-biomed-large-v1.0"
+  model_path: "results/gliner/models/gliner-biomed-large-v1.0-finetuned/seed_{seed}/fold_{fold}/best"
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true
