@@ -40,7 +40,7 @@ from transformers import EarlyStoppingCallback, TrainerCallback
 from mdner_llm.core.evaluate_entities_extraction import compute_scores
 from mdner_llm.gliner.extract_entities_with_gliner_all_texts import (
     load_model,
-    run_entities_extraction,
+    predict_entities,
     split_text_into_chunks,
 )
 from mdner_llm.gliner.training_models import GLiNERConfig
@@ -587,12 +587,12 @@ def compute_evaluation_metrics(
         for category, entities in raw_entities_dict.items():
             groundtruth_entities.update((category, entity) for entity in entities)
         # Predict entities with the model.
-        predictions, *_ = run_entities_extraction(
-            model, source_text, queried_descriptions
-        )
-        predicted_entities = set()
-        for category, entities in predictions.get("entities", {}).items():
-            predicted_entities.update((category, entity["text"]) for entity in entities)
+        predicted_entities = {
+            (entity["category"], entity["text"])
+            for entity in predict_entities(
+                model, source_text, queried_descriptions, threshold=0.5
+            )
+        }
         # Compute intersection and differences between ground truth and predictions.
         true_positives = groundtruth_entities & predicted_entities
         false_positives = predicted_entities - groundtruth_entities
