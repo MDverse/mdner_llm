@@ -1,3 +1,32 @@
+# 0. Zero-shot BERT encoders for NER
+BioNER:
+  display_name: "BioNER"
+  model_path: "MilosKosRad/BioNER"
+  is_trainable: false
+  script: "src/mdner_llm/gliner/extract_entities_with_bioner_all_texts.py --device cuda"
+
+ZeroShotBioNER:
+  display_name: "ZeroShotBioNER"
+  model_path: "ProdicusII/ZeroShotBioNER"
+  is_trainable: false
+  script: "src/mdner_llm/gliner/extract_entities_with_bioner_all_texts.py --device cuda"
+
+openbioner-base-v2:
+  display_name: "openbioner-base-v2"
+  model_path: "disi-unibo-nlp/openbioner-base-v2"
+  is_trainable: false
+  # zshot keeps the most likely label of each word, with no score threshold.
+  threshold: 0.0
+  script: "--with zshot==0.0.11 --with gliner --with 'transformers<5' src/mdner_llm/gliner/extract_entities_with_openbioner_all_texts.py --device cuda"
+
+openbioner-base-v2-short:
+  display_name: "openbioner-base-v2-short"
+  model_path: "disi-unibo-nlp/openbioner-base-v2"
+  is_trainable: false
+  threshold: 0.0
+  short_labels: true
+  script: "--with zshot==0.0.11 --with gliner --with 'transformers<5' src/mdner_llm/gliner/extract_entities_with_openbioner_all_texts.py --device cuda"
+
 # 1.a Zero-shot general-purpose GLiNER Models
 # See all available models at https://urchade.github.io/GLiNER/intro.html#for-english
 gliner_base:
@@ -17,6 +46,22 @@ NuNER_Zero-span:
   model_path: "numind/NuNER_Zero-span"
   is_trainable: false
   short_labels: true
+
+# NuNER Zero and Zero-4k predict word by word: adjacent words of the same
+# label are merged back into one entity (see their model card).
+NuNER_Zero:
+  display_name: "NuNER_Zero"
+  model_path: "numind/NuNER_Zero"
+  is_trainable: false
+  short_labels: true
+  merge_adjacent: true
+
+NuNER_Zero-4k:
+  display_name: "NuNER_Zero-4k"
+  model_path: "numind/NuNER_Zero-4k"
+  is_trainable: false
+  short_labels: true
+  merge_adjacent: true
 
 gliner_medium_news-v2.1:
   display_name: "gliner_medium_news-v2.1"

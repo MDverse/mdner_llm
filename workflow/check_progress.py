@@ -53,14 +53,14 @@ def load_config(config_path: Path) -> dict[str, Any]:
 
 
 def count_json_files(directory: Path) -> int:
-    """Count JSON files directly inside a directory.
+    """Count JSON files inside a directory and its subdirectories.
 
     Returns
     -------
     int
         Number of JSON files.
     """
-    return sum(1 for _ in directory.glob("*.json")) if directory.is_dir() else 0
+    return sum(1 for _ in directory.rglob("*.json")) if directory.is_dir() else 0
 
 
 def get_target_count(config: Mapping[str, Any]) -> int:
@@ -237,8 +237,16 @@ def report_gliner(log: Any, config: Mapping[str, Any], target: int) -> None:
                 # Skip models that don't match the current scenario.
                 continue
             model_name = str(model_config.get("display_name", model_key))
+            # Fine-tuned models: one subdirectory per seed and fold, so each
+            # text is predicted once per seed.
+            model_target = target
+            if trainable:
+                training_config = load_config(
+                    Path(model_config["training_config_path"])
+                )
+                model_target = target * len(training_config.get("seeds", [42]))
             directory = Path("results/gliner/inferences") / str(model_key)
-            log_progress(log, "GLiNER", scenario, model_name, directory, target)
+            log_progress(log, "GLiNER", scenario, model_name, directory, model_target)
 
 
 def report_mdverse(log: Any, config: Mapping[str, Any]) -> None:
