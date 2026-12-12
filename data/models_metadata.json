@@ -591,12 +591,24 @@
     "id": "disi-unibo-nlp/openbioner-base-v2",
     "name": "OpenBioNER base v2",
     "size_in_B": {
-      "active": 0.110,
-      "all": 0.110
+      "active": 0.11,
+      "all": 0.11
     },
     "open_weight": true,
     "architecture": "Encoder",
     "release_date": "2026-03-09",
     "backbone": "biobert-v1.1"
+  },
+  {
+    "id": "jungroo-ai/redefiner-0.8b",
+    "name": "ReDefiNER 0.8B",
+    "size_in_B": {
+      "active": 0.8,
+      "all": 0.8
+    },
+    "open_weight": true,
+    "architecture": "Decoder",
+    "release_date": "2026-12-09",
+    "backbone": "Qwen3.5-0.8B"
   }
 ]
