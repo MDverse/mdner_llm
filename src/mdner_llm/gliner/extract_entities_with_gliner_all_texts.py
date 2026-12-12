@@ -9,6 +9,7 @@ from pathlib import Path
 
 import click
 import loguru
+import torch
 from dotenv import load_dotenv
 from gliner import GLiNER
 from gliner2 import AutoExtractor
@@ -294,7 +295,7 @@ def extract_entities_with_gliner(
         logger.error(f"Invalid entities for {text_path.name}: {exc}")
         response = ListOfEntities(entities=[])
         status = "format_error"
-    # Count tokens by whitespace splitting: "Hello world!" -> 2 tokens.
+    # Count tokens as GLiNER does: "Hello world!" -> hello / world / ! = 3.
     words_splitter = WhitespaceTokenSplitter()
     timestamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S")
     output_path = output_dir / f"{sanitize_filename(text_path.stem)}_{timestamp}.json"
@@ -393,7 +394,7 @@ def extract_entities_with_gliner_all_texts(
 @click.option(
     "--device",
     type=click.Choice(["cpu", "cuda"], case_sensitive=False),
-    default="cuda",
+    default="cuda" if torch.cuda.is_available() else "cpu",
     help="Device to run inference on.",
 )
 @click.option(
@@ -405,9 +406,8 @@ def extract_entities_with_gliner_all_texts(
 )
 @click.option(
     "--threshold",
-    type=float,
+    type=click.FloatRange(0.0, 1.0),
     default=0.5,
-    show_default=True,
     help="Minimum confidence score to keep a predicted entity.",
 )
 @click.option(
