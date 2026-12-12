@@ -591,8 +591,8 @@
     "id": "disi-unibo-nlp/openbioner-base-v2",
     "name": "OpenBioNER base v2",
     "size_in_B": {
-      "active": 0.108,
-      "all": 0.108
+      "active": 0.110,
+      "all": 0.110
     },
     "open_weight": true,
     "architecture": "Encoder",
