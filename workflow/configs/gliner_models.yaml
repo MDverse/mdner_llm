@@ -145,6 +145,12 @@ gliner-biomed-large-v1.0-finetuned:
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true
 
+gliner_medium_news-v2.1-finetuned:
+  base_model: "EmergentMethods/gliner_medium_news-v2.1"
+  model_path: "results/gliner/models/gliner_medium_news-v2.1-finetuned/seed_{seed}/fold_{fold}/best"
+  training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
+  is_trainable: true
+
 # 7. Ablation: zero-shot models prompted with short labels instead of descriptions
 gliner_base-short:
   model_path: "urchade/gliner_base"

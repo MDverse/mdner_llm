@@ -408,6 +408,18 @@
     "backbone": "deberta-v3-base"
   },
   {
+    "id": "EmergentMethods/gliner_medium_news-v2.1-finetuned",
+    "name": "GLiNER medium news v2.1 (fine-tuned)",
+    "size_in_B": {
+      "active": 0.195,
+      "all": 0.195
+    },
+    "open_weight": true,
+    "architecture": "Encoder",
+    "release_date": null,
+    "backbone": "deberta-v3-base"
+  },
+  {
     "id": "ihor/gliner-biomed-base-v1.0",
     "name": "GLiNER-BioMed base",
     "size_in_B": {
