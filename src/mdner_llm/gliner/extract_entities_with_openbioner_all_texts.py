@@ -1,4 +1,9 @@
-"""Extract entities with OpenBioNER-v2 through the zshot SMXM linker."""
+"""Extract entities with OpenBioNER-v2 through the zshot SMXM linker.
+
+Model card: https://huggingface.co/disi-unibo-nlp/openbioner-base-v2
+Code and docs: https://github.com/IBM/zshot
+Paper: https://aclanthology.org/2025.findings-naacl.47
+"""
 
 import json
 import re

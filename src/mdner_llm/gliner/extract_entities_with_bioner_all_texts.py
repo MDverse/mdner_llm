@@ -1,4 +1,10 @@
-"""Extract entities with zero-shot BERT cross-encoders (BioNER, ZeroShotBioNER)."""
+"""Extract entities with zero-shot BERT cross-encoders (BioNER, ZeroShotBioNER).
+
+Model cards: https://huggingface.co/MilosKosRad/BioNER
+             https://huggingface.co/ProdicusII/ZeroShotBioNER
+Code and docs: https://github.com/br-ai-ns-institute/Zero-ShotNER
+Paper: https://arxiv.org/abs/2305.04928
+"""
 
 import json
 import time

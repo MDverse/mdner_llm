@@ -1,4 +1,12 @@
-"""Extract entities with GLiNER and GLiNER2 models, one output JSON per text."""
+"""Extract entities with GLiNER and GLiNER2 models, one output JSON per text.
+
+Model cards: https://huggingface.co/urchade/gliner_base
+             https://huggingface.co/fastino/gliner2-base-v1
+Code and docs: https://github.com/urchade/GLiNER
+               https://github.com/fastino-ai/GLiNER2
+Papers: https://arxiv.org/abs/2311.08526 (GLiNER)
+        https://arxiv.org/abs/2507.18546 (GLiNER2)
+"""
 
 import itertools
 import json
