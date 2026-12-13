@@ -12,9 +12,9 @@ from dotenv import load_dotenv
 from gliner2.processor import WhitespaceTokenSplitter
 from transformers import AutoModelForTokenClassification, AutoTokenizer
 
+from mdner_llm.annotations.categories import SHORT_LABELS
 from mdner_llm.common import ensure_dir, sanitize_filename
 from mdner_llm.gliner.extract_entities_with_gliner_all_texts import (
-    SHORT_LABELS,
     find_json_paths,
     load_texts,
 )

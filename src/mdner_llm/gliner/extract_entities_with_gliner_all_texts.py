@@ -15,7 +15,7 @@ from gliner import GLiNER
 from gliner2 import AutoExtractor
 from gliner2.processor import WhitespaceTokenSplitter
 
-from mdner_llm.annotations.categories import CATEGORIES
+from mdner_llm.annotations.categories import CATEGORIES, SHORT_LABELS
 from mdner_llm.common import ensure_dir, sanitize_filename
 from mdner_llm.llm.extract_entities_with_llm import (
     save_formated_response_with_metadata_to_json,
@@ -23,25 +23,13 @@ from mdner_llm.llm.extract_entities_with_llm import (
 from mdner_llm.logger import create_logger
 from mdner_llm.models.entities import ListOfEntities
 
-# Short entity type names, used instead of the category descriptions
-# for models trained on short labels (e.g. bi-encoders, NuNER Zero).
-SHORT_LABELS = {
-    "MOL": "molecule",
-    "FFM": "force field or model",
-    "SOFTNAME": "software name",
-    "SOFTVERS": "software version",
-    "STEMP": "simulation temperature",
-    "STIME": "simulation time",
-}
-
 
 def load_model(
     model_path: str | Path,
-    adapter_path: str | Path | None,
     device: str,
     logger: "loguru.Logger" = loguru.logger,
 ):
-    """Load a GLiNER2 or GLiNER checkpoint, with an optional LoRA adapter.
+    """Load a GLiNER2 or GLiNER checkpoint.
 
     Returns
     -------
@@ -50,7 +38,7 @@ def load_model(
     Raises
     ------
     OSError
-        If the model or adapter fails to load from the specified path.
+        If the model fails to load from the specified path.
     ValueError
         If the model configuration is invalid.
     """
@@ -64,9 +52,6 @@ def load_model(
         except (OSError, ValueError) as gliner_error:
             logger.error(f"Model loading failed: {gliner_error}")
             raise gliner2_error from gliner_error
-    if adapter_path and hasattr(model, "load_adapter"):
-        logger.info(f"Loading LoRA adapter from {adapter_path}.")
-        model.load_adapter(str(adapter_path))
     logger.success(f"Model loaded from {model_path}.")
     return model
 
@@ -327,7 +312,6 @@ def extract_entities_with_gliner_all_texts(
     urls: list[str],
     model_path: str,
     output_dir: Path,
-    adapter_path: Path | None,
     device: str,
     model_name: str | None,
     threshold: float,
@@ -337,7 +321,7 @@ def extract_entities_with_gliner_all_texts(
     logger: "loguru.Logger" = loguru.logger,
 ) -> None:
     """Load the model, then extract the entities of every text."""
-    model = load_model(model_path, adapter_path, device=device, logger=logger)
+    model = load_model(model_path, device=device, logger=logger)
     # A local checkpoint path can be replaced by an explicit model name.
     model_name = model_name or model_path
     start = time.perf_counter()
@@ -386,12 +370,6 @@ def extract_entities_with_gliner_all_texts(
     help="Directory of JSON files, or file listing JSON paths (one per line).",
 )
 @click.option(
-    "--adapter-path",
-    type=click.Path(path_type=Path),
-    default=None,
-    help="LoRA adapter checkpoint, if any.",
-)
-@click.option(
     "--device",
     type=click.Choice(["cpu", "cuda"], case_sensitive=False),
     default="cuda" if torch.cuda.is_available() else "cpu",
@@ -424,7 +402,6 @@ def run_main_from_cli(
     model_path: str,
     output_dir: Path,
     texts_path: Path,
-    adapter_path: Path | None,
     device: str,
     model_name: str | None,
     threshold: float,
@@ -450,7 +427,6 @@ def run_main_from_cli(
         urls,
         str(model_path),
         output_dir,
-        adapter_path,
         device,
         model_name,
         threshold,

@@ -52,3 +52,14 @@ BLACKLIST = {
     "STIME": {"duration", "time"},
     "STEMP": {"temp", "temperature"},
 }
+
+# Short entity type names, used instead of the category descriptions
+# for models trained on short labels (e.g. bi-encoders, NuNER Zero).
+SHORT_LABELS = {
+    "MOL": "molecule",
+    "FFM": "force field or model",
+    "SOFTNAME": "software name",
+    "SOFTVERS": "software version",
+    "STEMP": "simulation temperature",
+    "STIME": "simulation time",
+}

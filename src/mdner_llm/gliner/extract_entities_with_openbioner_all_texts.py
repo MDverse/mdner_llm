@@ -19,10 +19,9 @@ from zshot.linker import LinkerSMXM
 from zshot.utils.data_models import Entity
 from zshot.utils.models.smxm.utils import get_entities_names_descriptions
 
-from mdner_llm.annotations.categories import CATEGORIES
+from mdner_llm.annotations.categories import CATEGORIES, SHORT_LABELS
 from mdner_llm.common import ensure_dir, sanitize_filename
 from mdner_llm.gliner.extract_entities_with_gliner_all_texts import (
-    SHORT_LABELS,
     find_json_paths,
     load_texts,
 )
