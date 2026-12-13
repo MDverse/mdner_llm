@@ -886,7 +886,7 @@ def train_single_fold_process(
     accumulation across cross-validation folds.
     """
     # Load the GLiNER/GLINER2 model.
-    model = load_model(cfg.model.name, adapter_path=None, device="cpu")
+    model = load_model(cfg.model.name, device="cpu")
     # Build a fold-specific training configuration and logger.
     training_config = build_training_config(cfg, output_dir / f"fold_{fold_id}")
     training_config.output_dir = f"{output_dir}/fold_{fold_id}"
