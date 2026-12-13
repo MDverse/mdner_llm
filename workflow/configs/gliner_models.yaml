@@ -1,18 +1,15 @@
 # 0. Zero-shot BERT encoders for NER
 BioNER:
-  display_name: "BioNER"
   model_path: "MilosKosRad/BioNER"
   is_trainable: false
   script: "src/mdner_llm/gliner/extract_entities_with_bioner_all_texts.py --device cuda"
 
 ZeroShotBioNER:
-  display_name: "ZeroShotBioNER"
   model_path: "ProdicusII/ZeroShotBioNER"
   is_trainable: false
   script: "src/mdner_llm/gliner/extract_entities_with_bioner_all_texts.py --device cuda"
 
 openbioner-base-v2:
-  display_name: "openbioner-base-v2"
   model_path: "disi-unibo-nlp/openbioner-base-v2"
   is_trainable: false
   # zshot keeps the most likely label of each word, with no score threshold.
@@ -20,7 +17,6 @@ openbioner-base-v2:
   script: "--with zshot==0.0.11 --with gliner --with 'transformers<5' src/mdner_llm/gliner/extract_entities_with_openbioner_all_texts.py --device cuda"
 
 openbioner-base-v2-short:
-  display_name: "openbioner-base-v2-short"
   model_path: "disi-unibo-nlp/openbioner-base-v2"
   is_trainable: false
   threshold: 0.0
@@ -32,13 +28,11 @@ openbioner-base-v2-short:
 # redefiner[gpu] adds the flash-linear-attention kernels, without which the
 # GPU path is much slower (model card, "Installing").
 redefiner-0.8b:
-  display_name: "redefiner-0.8b"
   model_path: "jungroo-ai/redefiner-0.8b"
   is_trainable: false
   script: "--with 'redefiner[gpu]' src/mdner_llm/gliner/extract_entities_with_redefiner_all_texts.py --device cuda"
 
 redefiner-0.8b-short:
-  display_name: "redefiner-0.8b-short"
   model_path: "jungroo-ai/redefiner-0.8b"
   is_trainable: false
   short_labels: true
@@ -47,19 +41,16 @@ redefiner-0.8b-short:
 # 1.a Zero-shot general-purpose GLiNER Models
 # See all available models at https://urchade.github.io/GLiNER/intro.html#for-english
 gliner_base:
-  display_name: "gliner_base"
   model_path: "urchade/gliner_base"
   is_trainable: false
 
 gliner_large-v2.1:
-  display_name: "gliner_large-v2.1"
   model_path: "urchade/gliner_large-v2.1"
   is_trainable: false
 
 # NuNER Zero: trained on short lower-case entity types, long descriptions
 # make it predict almost nothing (recall ~0).
 NuNER_Zero-span:
-  display_name: "NuNER_Zero-span"
   model_path: "numind/NuNER_Zero-span"
   is_trainable: false
   short_labels: true
@@ -67,56 +58,47 @@ NuNER_Zero-span:
 # NuNER Zero and Zero-4k predict word by word: adjacent words of the same
 # label are merged back into one entity (see their model card).
 NuNER_Zero:
-  display_name: "NuNER_Zero"
   model_path: "numind/NuNER_Zero"
   is_trainable: false
   short_labels: true
   merge_adjacent: true
 
 NuNER_Zero-4k:
-  display_name: "NuNER_Zero-4k"
   model_path: "numind/NuNER_Zero-4k"
   is_trainable: false
   short_labels: true
   merge_adjacent: true
 
 gliner_medium_news-v2.1:
-  display_name: "gliner_medium_news-v2.1"
   model_path: "EmergentMethods/gliner_medium_news-v2.1"
   is_trainable: false
   
 # 1.b Zero-shot GLiNER Biomedical Models
 gliner-biomed-base-v1.0:
-  display_name: "gliner-biomed-base-v1.0"
   model_path: "ihor/gliner-biomed-base-v1.0"
   is_trainable: false
 
 gliner-biomed-large-v1.0:
-  display_name: "gliner-biomed-large-v1.0"
   model_path: "ihor/gliner-biomed-large-v1.0"
   is_trainable: false
 
 gliner-biomed-bi-base-v1.0:
-  display_name: "gliner-biomed-bi-base-v1.0"
   model_path: "ihor/gliner-biomed-bi-base-v1.0"
   is_trainable: false
 
 gliner-biomed-bi-large-v1.0:
-  display_name: "gliner-biomed-bi-large-v1.0"
   model_path: "ihor/gliner-biomed-bi-large-v1.0"
   is_trainable: false
 
 # 1c. Zero-shot GLiNER bi-encoder Models (ModernBERT backbone)
 # Bi-encoder: short label names and lower confidence scores
 modern-gliner-bi-base-v1.0:
-  display_name: "modern-gliner-bi-base-v1.0"
   model_path: "knowledgator/modern-gliner-bi-base-v1.0"
   is_trainable: false
   short_labels: true
   threshold: 0.3
 
 modern-gliner-bi-large-v1.0:
-  display_name: "modern-gliner-bi-large-v1.0"
   model_path: "knowledgator/modern-gliner-bi-large-v1.0"
   is_trainable: false
   short_labels: true
@@ -124,31 +106,26 @@ modern-gliner-bi-large-v1.0:
 
 # 2. Zero-shot GLiNER2 Models
 gliner2-base-v1:
-  display_name: "fastino/gliner2-base-v1"
   model_path: "fastino/gliner2-base-v1"
   is_trainable: false
 
 gliner2-large-v1:
-  display_name: "fastino/gliner2-large-v1"
   model_path: "fastino/gliner2-large-v1"
   is_trainable: false
 
 # 3. Zero-shot GLiNER2.5 Models
 gliner2.5-base-v1:
-  display_name: "fastino/gliner2.5-base-v1"
   model_path: "fastino/gliner2.5-base-v1"
   is_trainable: false
 
 # 4. GLiNER2 Fine-tuned Models
 gliner2-base-v1-finetuned:
-  display_name: "fastino/gliner2-base-v1-finetuned"
   base_model: "fastino/gliner2-base-v1"
   model_path: "results/gliner/models/gliner2-base-v1-finetuned/seed_{seed}/fold_{fold}/best"
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
   is_trainable: true
 
 gliner2-large-v1-finetuned:
-  display_name: "fastino/gliner2-large-v1-finetuned"
   base_model: "fastino/gliner2-large-v1"
   model_path: "results/gliner/models/gliner2-large-v1-finetuned/seed_{seed}/fold_{fold}/best"
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
@@ -156,7 +133,6 @@ gliner2-large-v1-finetuned:
 
 # 5. GLiNER2.5 Fine-tuned Models
 gliner2.5-base-v1-finetuned:
-  display_name: "fastino/gliner2.5-base-v1-finetuned"
   base_model: "fastino/gliner2.5-base-v1"
   model_path: "results/gliner/models/gliner2.5-base-v1-finetuned/seed_{seed}/fold_{fold}/best"
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
@@ -164,7 +140,6 @@ gliner2.5-base-v1-finetuned:
 
 # 6. GLiNER Fine-tuned Models
 gliner-biomed-large-v1.0-finetuned:
-  display_name: "ihor/gliner-biomed-large-v1.0-finetuned"
   base_model: "ihor/gliner-biomed-large-v1.0"
   model_path: "results/gliner/models/gliner-biomed-large-v1.0-finetuned/seed_{seed}/fold_{fold}/best"
   training_config_path: "workflow/configs/training/training_hyperparameters.yaml"
@@ -172,61 +147,51 @@ gliner-biomed-large-v1.0-finetuned:
 
 # 7. Ablation: zero-shot models prompted with short labels instead of descriptions
 gliner_base-short:
-  display_name: "gliner_base-short"
   model_path: "urchade/gliner_base"
   is_trainable: false
   short_labels: true
 
 gliner_large-v2.1-short:
-  display_name: "gliner_large-v2.1-short"
   model_path: "urchade/gliner_large-v2.1"
   is_trainable: false
   short_labels: true
 
 gliner_medium_news-v2.1-short:
-  display_name: "gliner_medium_news-v2.1-short"
   model_path: "EmergentMethods/gliner_medium_news-v2.1"
   is_trainable: false
   short_labels: true
 
 gliner-biomed-base-v1.0-short:
-  display_name: "gliner-biomed-base-v1.0-short"
   model_path: "ihor/gliner-biomed-base-v1.0"
   is_trainable: false
   short_labels: true
 
 gliner-biomed-large-v1.0-short:
-  display_name: "gliner-biomed-large-v1.0-short"
   model_path: "ihor/gliner-biomed-large-v1.0"
   is_trainable: false
   short_labels: true
 
 gliner-biomed-bi-base-v1.0-short:
-  display_name: "gliner-biomed-bi-base-v1.0-short"
   model_path: "ihor/gliner-biomed-bi-base-v1.0"
   is_trainable: false
   short_labels: true
 
 gliner-biomed-bi-large-v1.0-short:
-  display_name: "gliner-biomed-bi-large-v1.0-short"
   model_path: "ihor/gliner-biomed-bi-large-v1.0"
   is_trainable: false
   short_labels: true
 
 gliner2-base-v1-short:
-  display_name: "fastino/gliner2-base-v1-short"
   model_path: "fastino/gliner2-base-v1"
   is_trainable: false
   short_labels: true
 
 gliner2-large-v1-short:
-  display_name: "fastino/gliner2-large-v1-short"
   model_path: "fastino/gliner2-large-v1"
   is_trainable: false
   short_labels: true
 
 gliner2.5-base-v1-short:
-  display_name: "fastino/gliner2.5-base-v1-short"
   model_path: "fastino/gliner2.5-base-v1"
   is_trainable: false
   short_labels: true
