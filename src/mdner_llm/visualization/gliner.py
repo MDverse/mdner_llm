@@ -1,8 +1,9 @@
 """Module for visualizing GLINER performance."""
 
-import ast
+import json
 import operator
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -12,19 +13,46 @@ from matplotlib import pyplot as plt
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
-from scipy import stats
+from pandas.io.formats.style import Styler
 from sklearn.metrics import roc_auc_score, roc_curve
 
+from mdner_llm.visualization.llm import load_models_metadata
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
-# Map colors per architecture family
+# Map colors per model, in chronological order of the model families (this
+# order is also the bar order of the benchmark figure). Family hues follow a
+# yellow -> green -> turquoise -> blue -> violet -> pink progression; models of
+# a family are shades of its hue, from light to dark (OKLCH lightness steps).
 FAMILY_PALETTE = {
-    "gliner-biomed-base-v1.0": "#b0bec5",
-    "gliner-biomed-large-v1.0": "#78909c",
-    "gliner2-base-v1": "#56c596",
-    "gliner2-large-v1": "#2a9d8f",
-    "gliner2.5-base-v1": "#2c5082",
-    "gliner2.5-large-v1": "#153578",
+    # BioNER (Kosprdic et al., 2023): golden yellow
+    "bioner": "#ffdc85",
+    "zeroshotbioner": "#dcb035",
+    # GLiNER (Zaratiana et al., 2023): olive
+    "gliner_base": "#d8e286",
+    "gliner_large-v2.1": "#afb93d",
+    # GLiNER News (Tornquist et al., 2024): apple green
+    "gliner_medium_news-v2.1": "#86bd58",
+    # NuNER Zero (Bogdanov et al., 2024): green
+    "nuner_zero-span": "#7dbe7e",
+    "nuner_zero": "#52a556",
+    "nuner_zero-4k": "#328638",
+    # ModernGLiNER (2024): turquoise
+    "modern-gliner-bi-base-v1.0": "#6ccad9",
+    "modern-gliner-bi-large-v1.0": "#00a3b7",
+    # GLiNER-BioMed (Yazdani et al., 2025): blue
+    "gliner-biomed-bi-base-v1.0": "#82afed",
+    "gliner-biomed-bi-large-v1.0": "#5e96e1",
+    "gliner-biomed-base-v1.0": "#467dc6",
+    "gliner-biomed-large-v1.0": "#2f65ac",
+    # GLiNER2 (Zaratiana et al., 2025): blue-violet
+    "gliner2-base-v1": "#8480d5",
+    "gliner2-large-v1": "#5f53bb",
+    # GLiNER2.5 (Fastino, 2026): violet
+    "gliner2.5-base-v1": "#a35bbf",
+    # OpenBioNER-v2 (Cocchieri et al., 2026): pink
+    "openbioner-base-v2": "#e07ba3",
+    # ReDefiNER (Kumaresan and T A, 2026): coral red
+    "redefiner-0.8b": "#e0705a",
 }
 
 
@@ -335,8 +363,57 @@ def get_base_family(name: str) -> str:
     str
         The base architecture family name, with any fine-tuning suffix removed.
     """
-    clean_name = name.split("/")[-1].lower()
+    clean_name = name.split("/")[-1].lower().removesuffix("-short")
     return clean_name.replace("-finetuned", "").replace("_finetuned", "")
+
+
+# Model family shown in the legend, keyed by checkpoint name prefix
+# (most specific prefix first: "gliner2.5-" before "gliner2-",
+# "gliner_medium_news" before "gliner_").
+FAMILY_PREFIXES = {
+    "bioner": "BioNER",
+    "zeroshotbioner": "BioNER",
+    "gliner_medium_news": "GLiNER News",
+    "nuner_": "NuNER Zero",
+    "modern-gliner-": "ModernGLiNER",
+    "gliner-biomed-": "GLiNER-BioMed",
+    "gliner2.5-": "GLiNER2.5",
+    "gliner2-": "GLiNER2",
+    "gliner_": "GLiNER",
+    "openbioner": "OpenBioNER",
+    "redefiner": "ReDefiNER",
+}
+
+
+def load_model_names(metadata_path: str | Path) -> dict[str, str]:
+    """Load the short display names of the models from the metadata file.
+
+    Returns
+    -------
+    dict[str, str]
+        Display name ("GLiNER2 base") keyed by checkpoint name, i.e. the model
+        id without its organization ("gliner2-base-v1").
+    """
+    with Path(metadata_path).open(encoding="utf-8") as file:
+        models = json.load(file)
+    return {model["id"].split("/")[-1]: model["name"] for model in models}
+
+
+def get_model_display_name(model: str, model_names: dict[str, str]) -> str:
+    """Return the short display name of a model, or its checkpoint name if unknown.
+
+    Models of the short label ablation ("gliner2-base-v1-short") take the
+    name of their base model with a "(short)" suffix.
+
+    Returns
+    -------
+    str
+        Display name shown in tables and figures.
+    """
+    checkpoint = model.split("/")[-1]
+    base = checkpoint.removesuffix("-short")
+    name = model_names.get(base, base)
+    return f"{name} (short)" if base != checkpoint else name
 
 
 def get_generation_group(family_name: str) -> str:
@@ -344,12 +421,32 @@ def get_generation_group(family_name: str) -> str:
 
     Returns
     -------
-       str
-           One of 'GLiNER-BioMed', 'GLiNER2', or 'GLiNER2.5'.
+    str
+        One of the FAMILY_PREFIXES groups, or the family name itself if none match.
     """
-    if "biomed" in family_name:
-        return "GLiNER-BioMed"
-    return "GLiNER2.5" if "gliner2.5" in family_name else "GLiNER2"
+    for prefix, group in FAMILY_PREFIXES.items():
+        if family_name.startswith(prefix):
+            return group
+    return family_name
+
+
+def get_family_legend_color(group: str, default: str) -> str:
+    """Pick the legend color of a model family: the middle-dark shade of its hue.
+
+    Taken from the whole family in FAMILY_PALETTE, so the legend color does not
+    depend on which models of the family are plotted.
+
+    Returns
+    -------
+    str
+        A hex color, or `default` if the family has no entry in FAMILY_PALETTE.
+    """
+    shades = [
+        color
+        for name, color in FAMILY_PALETTE.items()
+        if get_generation_group(name) == group
+    ]
+    return shades[len(shades) // 2] if shades else default
 
 
 def aggregate_cv_metrics(df: pd.DataFrame) -> pd.DataFrame:
@@ -427,45 +524,353 @@ def aggregate_cv_metrics(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def add_score_bar(
+    figure: go.Figure,
+    position: int,
+    value: float,
+    error: float,
+    name: str,
+    marker: dict,
+    *,
+    horizontal: bool,
+) -> None:
+    """Add one model bar, with its error bar and its score after the error bar.
+
+    Vertical: a column at x=position, of height value.
+    Horizontal: a row at y=position, of length value.
+    """
+    error_bar = {
+        "type": "data",
+        "array": [error],
+        "visible": True,
+        "thickness": 1.5,
+        "width": 5,
+        "color": "#222222",
+    }
+    score = {
+        "text": f"{value:.2f}",
+        "showarrow": False,
+        "font": {"size": 11, "color": "#111111"},
+    }
+    if horizontal:
+        figure.add_bar(
+            x=[value],
+            y=[position],
+            orientation="h",
+            error_x=error_bar,
+            name=name,
+            marker=marker,
+            showlegend=False,
+        )
+        # Score just right of the error bar cap.
+        figure.add_annotation(
+            x=value + error, y=position, xanchor="left", xshift=3, **score
+        )
+    else:
+        figure.add_bar(
+            x=[position],
+            y=[value],
+            error_y=error_bar,
+            name=name,
+            marker=marker,
+            showlegend=False,
+        )
+        # Score just above the error bar cap.
+        figure.add_annotation(
+            x=position, y=value + error, yanchor="bottom", yshift=2, **score
+        )
+
+
+def add_finetuning_bridge(
+    figure: go.Figure,
+    base: pd.Series,
+    finetuned: pd.Series,
+    metric_col: str,
+    std_col: str,
+    *,
+    horizontal: bool,
+) -> None:
+    """Draw a bridge from a base model bar to its fine-tuned bar, with the gain.
+
+    Example (vertical): base 0.50 and fine-tuned 0.80 bars, joined above
+    the highest error bar, with "+0.30" in the middle of the bridge.
+    """
+    score_base, score_ft = base[metric_col], finetuned[metric_col]
+    delta = score_ft - score_base
+    # Bridge height: 0.10 above the highest error bar of the two models.
+    bridge = max(score_base + base[std_col], score_ft + finetuned[std_col]) + 0.10
+    # Points as (model position, score): from the end of the base bar, out
+    # to the bridge, across, then back to the end of the fine-tuned bar.
+    points = [
+        (base["position"], score_base),
+        (base["position"], bridge),
+        (finetuned["position"], bridge),
+        (finetuned["position"], score_ft),
+    ]
+    # Horizontal bars: the score is on x, so swap the coordinates.
+    if horizontal:
+        points = [(score, position) for position, score in points]
+    figure.add_shape(
+        type="path",
+        path="M " + " L ".join(f"{x},{y}" for x, y in points),
+        fillcolor="rgba(0,0,0,0)",
+        line={"color": "#666666", "width": 1.1},
+    )
+    middle = (base["position"] + finetuned["position"]) / 2
+    gain = {
+        "text": f"<b>{'+' if delta >= 0 else ''}{delta:.2f}</b>",
+        "showarrow": False,
+        "font": {"size": 11, "color": "#111111"},
+    }
+    if horizontal:
+        figure.add_annotation(x=bridge, y=middle, xanchor="left", xshift=2, **gain)
+    else:
+        figure.add_annotation(
+            x=middle, y=bridge, align="center", yanchor="bottom", yshift=2, **gain
+        )
+
+
+def add_human_iaa_line(
+    figure: go.Figure, human_iaa: float, *, horizontal: bool
+) -> None:
+    """Add the human inter-annotator agreement as a dashed line across the bars."""
+    line = {"color": "#666666", "dash": "dash", "width": 1.4}
+    font = {"size": 13, "color": "#555555"}
+    if horizontal:
+        figure.add_vline(
+            x=human_iaa,
+            line=line,
+            annotation_text="Human IAA",
+            annotation_position="top",
+            annotation_font=font,
+        )
+    else:
+        figure.add_hline(
+            y=human_iaa,
+            line=line,
+            annotation_text="  Human IAA",
+            annotation_position="top left",
+            annotation_font=font,
+        )
+
+
+def apply_benchmark_layout(
+    figure: go.Figure,
+    data: pd.DataFrame,
+    metric: str,
+    metric_title: str,
+    *,
+    horizontal: bool,
+) -> None:
+    """Apply the theme, the axes and the two legends of the benchmark figure."""
+    apply_journal_theme(figure, metric)
+    # One name per base model, centered on its group of bars (short labels,
+    # base, fine-tuned). Example: bars at positions 4 (short), 5 (base) and
+    # 6 (fine-tuned) of "GLiNER2 base" -> one tick at 5, named "GLiNER2 base".
+    group_centers = data.groupby("base_family", sort=False)["position"].mean()
+    base_rows = data[~data["is_finetuned"] & ~data["is_short"]]
+    base_names = base_rows.set_index("base_family")["x_axis_label"]
+    model_axis = {
+        "tickmode": "array",
+        "tickvals": group_centers.tolist(),
+        "ticktext": base_names[group_centers.index].tolist(),
+        "showgrid": False,
+    }
+    score_axis = {
+        "range": [0, 1.16],
+        "title": {"text": metric_title},
+        "showgrid": True,
+        "gridcolor": "rgba(0,0,0,0.08)",
+    }
+    # Legend of the families (legend) and of the bar patterns (legend2).
+    # Vertical bars: families on top, patterns on the right.
+    # Horizontal bars (tall figure): the opposite, families listed on the right
+    # and patterns in one row on top.
+    on_top = {
+        "orientation": "h",
+        "yanchor": "bottom",
+        "y": 1.02,
+        "xanchor": "center",
+        "x": 0.5,
+        "font": {"size": 14},
+    }
+    on_right = {
+        "orientation": "v",
+        "yanchor": "middle",
+        "y": 0.5,
+        "xanchor": "left",
+        "x": 1.01,
+        "font": {"size": 14},
+    }
+    if horizontal:
+        # Tall figure: both legends on the right, in a larger font. Patterns
+        # first (top), then the families, below with a small gap.
+        right_large = {
+            **on_right,
+            "yanchor": "top",
+            "font": {"size": 18},
+            "itemsizing": "constant",
+        }
+        legends = {
+            "legend2": {**right_large, "y": 0.82},
+            "legend": {**right_large, "y": 0.70},
+        }
+    else:
+        # Families on top, in columns of two read top to bottom then left to
+        # right (BioNER above GLiNER, then GLiNER News above NuNER Zero...),
+        # so they follow the bar order. One small vertical legend per column:
+        # "legend3", "legend4"... (a horizontal legend fills row by row).
+        n_columns = -(-data["generation_group"].nunique() // 2)
+        legends = {
+            f"legend{3 + column}": {
+                **on_top,
+                "orientation": "v",
+                "xanchor": "left",
+                "x": column / n_columns,
+            }
+            for column in range(n_columns)
+        }
+        legends["legend2"] = on_right
+    if horizontal:
+        figure.update_layout(
+            hovermode=False,
+            barmode="overlay",
+            # Model names on the left; height grows with the number of models.
+            height=200 + 22 * len(data),
+            margin={"l": 200, "r": 230, "t": 40, "b": 80},
+            # Model axis reversed: first model (weakest family) at the top.
+            yaxis={**model_axis, "title": None, "range": [len(data) - 0.5, -0.5]},
+            xaxis={**score_axis, "tickangle": 0},
+            **legends,
+        )
+    else:
+        figure.update_layout(
+            hovermode=False,
+            barmode="overlay",
+            margin={"l": 80, "r": 140, "t": 90, "b": 150},
+            xaxis={**model_axis, "tickangle": -45, "range": [-0.5, len(data) - 0.5]},
+            yaxis=score_axis,
+            **legends,
+        )
+
+
+def add_family_legend(
+    figure: go.Figure,
+    data: pd.DataFrame,
+    family_to_color: dict[str, str],
+    proxy_position: dict,
+    *,
+    horizontal: bool,
+) -> None:
+    """Add one legend entry per model family, in bar order (empty proxy traces)."""
+    for group_index, (group, matches) in enumerate(
+        data.groupby("generation_group", sort=False)
+    ):
+        figure.add_trace(
+            go.Scatter(
+                **proxy_position,
+                mode="markers",
+                name=group,
+                marker={
+                    "size": 13,
+                    "symbol": "square",
+                    "color": get_family_legend_color(
+                        group, family_to_color[matches.iloc[-1]["base_family"]]
+                    ),
+                },
+                showlegend=True,
+                # Vertical figure: two families per legend column, see
+                # apply_benchmark_layout.
+                legend="legend" if horizontal else f"legend{3 + group_index // 2}",
+            )
+        )
+    # Odd number of families: the last column has one family; add an empty
+    # entry under it, so that it stays on the first row like the others.
+    n_groups = data["generation_group"].nunique()
+    if not horizontal and n_groups % 2 == 1:
+        figure.add_trace(
+            go.Scatter(
+                **proxy_position,
+                mode="markers",
+                name=" ",
+                marker={"size": 13, "color": "rgba(0,0,0,0)"},
+                showlegend=True,
+                legend=f"legend{3 + n_groups // 2}",
+            )
+        )
+
+
 def plot_benchmark_gliner_models(
     df: pd.DataFrame,
     human_iaa: float | None,
     metric: str = "f1",
     category: str = "OVERALL_MICRO",
+    metadata_path: str | Path | None = None,
+    orientation: str = "vertical",
 ) -> go.Figure:
     """Plot benchmark bar chart comparing base vs fine-tuned models.
+
+    Fine-tuned models are hatched, models prompted with short labels
+    ("-short" suffix) are dotted; both take the color of their base model.
+
+    With `metadata_path`, bars are labeled with the short model names of
+    the metadata file instead of the checkpoint names.
+
+    `orientation` is "vertical" (one column per model, scores on the y axis)
+    or "horizontal" (one row per model, scores on the x axis).
 
     Returns
     -------
     go.Figure
         A Plotly figure object representing the benchmark comparison of GLiNER models
+
+    Raises
+    ------
+    ValueError
+        If `orientation` is neither "vertical" nor "horizontal".
     """
+    if orientation not in ("vertical", "horizontal"):
+        msg = f"orientation must be 'vertical' or 'horizontal', not {orientation!r}."
+        raise ValueError(msg)
+    horizontal = orientation == "horizontal"
     # Resolve mean and standard deviation column names
     metric_col = (
         metric.lower() if metric.lower().endswith("_mean") else f"{metric.lower()}_mean"
     )
     std_col = metric_col.replace("_mean", "_std")
     metric_title = metric.replace("_mean", "").capitalize()
+    # Prefix the averaging mode of the F1 only, e.g. "OVERALL_MICRO" + "f1"
+    # -> "Micro F1"; Precision and Recall keep their plain name.
+    if category.startswith("OVERALL_") and metric_title == "F1":
+        averaging = category.removeprefix("OVERALL_").capitalize()
+        metric_title = f"{averaging} {metric_title}"
     # Filter category and extract model attributes
     data = df[df["category"] == category].copy()
     data["base_family"] = data["model"].apply(get_base_family)
     data["generation_group"] = data["base_family"].apply(get_generation_group)
     data["is_finetuned"] = data["model"].str.contains("finetuned", case=False, na=False)
-    data["x_axis_label"] = data["model"].apply(lambda s: s.split("/")[-1])
+    data["is_short"] = data["model"].str.endswith("-short")
+    # Dotted bars: models prompted with short labels, i.e. the "-short"
+    # variants, and the NuNER Zero models, always prompted with short labels
+    # (they were trained on short type names, see their model card).
+    data["uses_short_labels"] = data["is_short"] | data["base_family"].str.startswith(
+        "nuner_"
+    )
+    model_names = load_model_names(metadata_path) if metadata_path else {}
+    data["x_axis_label"] = data["model"].apply(
+        lambda s: get_model_display_name(s, model_names)
+    )
     data[std_col] = data[std_col].fillna(0.0)
-    # Define explicit order: BioMed first, GLiNER2 second, GLiNER2.5 last
-    family_order = [
-        "gliner-biomed-base-v1.0",
-        "gliner-biomed-large-v1.0",
-        "gliner2-base-v1",
-        "gliner2-large-v1",
-        "gliner2.5-base-v1",
-        "gliner2.5-large-v1",
-    ]
+    # Order models from weakest to strongest family, following FAMILY_PALETTE:
+    # NuNER, GLiNER v1, ModernGLiNER, GLiNER-BioMed, GLiNER2, then GLiNER2.5.
+    # Within a family: short labels, base, then fine-tuned (next to its base).
+    family_order = list(FAMILY_PALETTE)
     family_rank = {fam: i for i, fam in enumerate(family_order)}
     data = (
         data.assign(order=data["base_family"].map(lambda f: family_rank.get(f, 99)))
-        .sort_values(["order", "is_finetuned"])
+        .sort_values(
+            ["order", "is_finetuned", "is_short"], ascending=[True, True, False]
+        )
         .reset_index(drop=True)
     )
     unique_families = list(dict.fromkeys(data["base_family"]))
@@ -474,122 +879,75 @@ def plot_benchmark_gliner_models(
         fam: FAMILY_PALETTE.get(fam, default_colors[i])
         for i, fam in enumerate(unique_families)
     }
+    # Bar position of each model: 0, 1, 2... on the model axis. Numbers (not
+    # names) so that the bridge paths below can be drawn on this axis.
+    data["position"] = range(len(data))
     figure = go.Figure()
     # Add metric bars with visible error bars and refined pattern solidity
     for _, row in data.iterrows():
         val, err = row[metric_col], row[std_col]
-        figure.add_bar(
-            x=[row["x_axis_label"]],
-            y=[val],
-            error_y={
-                "type": "data",
-                "array": [err],
-                "visible": True,
-                "thickness": 1.5,
-                "width": 5,
-                "color": "#222222",
+        marker = {
+            "color": family_to_color[row["base_family"]],
+            "line": {"color": "white", "width": 1.2},
+            "pattern": {
+                "shape": "/"
+                if row["is_finetuned"]
+                else ("." if row["uses_short_labels"] else ""),
+                "solidity": 0.22,
+                "fgcolor": "white",
             },
-            name=row["model"],
-            marker={
-                "color": family_to_color[row["base_family"]],
-                "line": {"color": "white", "width": 1.2},
-                "pattern": {
-                    "shape": "/" if row["is_finetuned"] else "",
-                    "solidity": 0.22,
-                    "fgcolor": "white",
+        }
+        add_score_bar(
+            figure,
+            row["position"],
+            val,
+            err,
+            row["model"],
+            marker,
+            horizontal=horizontal,
+        )
+    # Empty legend proxies are placed on the first bar, with no value.
+    proxy_position = {"x": [None], "y": [0]} if horizontal else {"x": [0], "y": [None]}
+    add_family_legend(
+        figure, data, family_to_color, proxy_position, horizontal=horizontal
+    )
+    # One legend entry per bar pattern present (empty gray proxy bars),
+    # in a second legend, vertical on the right of the plot
+    for flag, shape, label in (
+        ("uses_short_labels", ".", "Short labels"),
+        ("is_finetuned", "/", "Fine-tuned"),
+    ):
+        if data[flag].any():
+            figure.add_bar(
+                **proxy_position,
+                orientation="h" if horizontal else "v",
+                name=label,
+                marker={
+                    "color": "#9CA3AF",
+                    "pattern": {"shape": shape, "solidity": 0.22, "fgcolor": "white"},
                 },
-            },
-            showlegend=False,
-        )
-        # Position score cleanly just above the error bar cap
-        figure.add_annotation(
-            x=row["x_axis_label"],
-            y=val + err,
-            text=f"{val:.2f}",
-            showarrow=False,
-            font={"size": 11, "color": "#111111"},
-            yanchor="bottom",
-            yshift=2,
-        )
-    # Add dummy proxy scatter traces for legend groups in logical order
-    first_x = data["x_axis_label"].iloc[0]
-    for group in ["GLiNER-BioMed", "GLiNER2", "GLiNER2.5"]:
-        matches = data[data["generation_group"] == group]
-        if not matches.empty:
-            figure.add_trace(
-                go.Scatter(
-                    x=[first_x],
-                    y=[None],
-                    mode="markers",
-                    name=group,
-                    marker={
-                        "size": 13,
-                        "symbol": "square",
-                        "color": family_to_color[matches.iloc[0]["base_family"]],
-                    },
-                    showlegend=True,
-                )
+                showlegend=True,
+                legend="legend2",
             )
-    # Draw full bridge lines touching bar tops and delta annotations
-    x_positions = {label: i for i, label in enumerate(data["x_axis_label"])}
+    # Bridge from each base model to its fine-tuned version, with the gain
     for family in unique_families:
-        subset = data[data["base_family"] == family].set_index("is_finetuned")
+        subset = data[(data["base_family"] == family) & ~data["is_short"]].set_index(
+            "is_finetuned"
+        )
         if False in subset.index and True in subset.index:
-            base, ft = subset.loc[False], subset.loc[True]
-            y_base, y_ft = base[metric_col], ft[metric_col]
-            delta = y_ft - y_base
-            top_base = y_base + base[std_col]
-            top_ft = y_ft + ft[std_col]
-            h_bridge = max(top_base, top_ft) + 0.10
-            figure.add_shape(
-                type="path",
-                path=(
-                    f"M {base['x_axis_label']},{y_base} "
-                    f"L {base['x_axis_label']},{h_bridge} "
-                    f"L {ft['x_axis_label']},{h_bridge} "
-                    f"L {ft['x_axis_label']},{y_ft}"
-                ),
-                fillcolor="rgba(0,0,0,0)",
-                line={"color": "#666666", "width": 1.1},
-            )
-            mid_x = (
-                x_positions[base["x_axis_label"]] + x_positions[ft["x_axis_label"]]
-            ) / 2
-            figure.add_annotation(
-                x=mid_x,
-                y=h_bridge,
-                text=f"<b>{'+' if delta >= 0 else ''}{delta:.2f}</b>",
-                showarrow=False,
-                font={"size": 11, "color": "#111111"},
-                align="center",
-                yanchor="bottom",
-                yshift=2,
+            add_finetuning_bridge(
+                figure,
+                subset.loc[False],
+                subset.loc[True],
+                metric_col,
+                std_col,
+                horizontal=horizontal,
             )
     # Add human inter-annotator agreement baseline line with non-overlapping label
     if human_iaa is not None:
-        figure.add_hline(
-            y=human_iaa,
-            line={"color": "#666666", "dash": "dash", "width": 1.4},
-            annotation_text="  Human IAA",
-            annotation_position="top left",
-            annotation_font={"size": 13, "color": "#555555"},
-        )
+        add_human_iaa_line(figure, human_iaa, horizontal=horizontal)
     # Configure publication-ready theme and layout dimensions
-    apply_journal_theme(figure, metric)
-    figure.update_layout(
-        hovermode=False,
-        margin={"l": 80, "r": 140, "t": 90, "b": 150},
-        xaxis={"type": "category", "tickangle": -25},
-        yaxis={"range": [0, 1.16], "title": {"text": metric_title}},
-        legend={
-            "orientation": "h",
-            "yanchor": "bottom",
-            "y": 1.02,
-            "xanchor": "center",
-            "x": 0.5,
-            "font": {"size": 14},
-        },
-    )
+    apply_benchmark_layout(figure, data, metric, metric_title, horizontal=horizontal)
     return figure
 
 
@@ -608,441 +966,275 @@ def format_mean_std(mean: pd.Series, std: pd.Series) -> pd.Series:
     return formatted
 
 
-def plot_confidence_retention_curves(
-    df: pd.DataFrame,
-    category: str | None = None,
-    model_name: str | None = None,
-    suggested_threshold: float | None = None,
-) -> go.Figure:
-    """Build Plotly retention comparison curves for TP and FP.
+def display_gliner_benchmark_table(
+    cv_summary_df: pd.DataFrame,
+    metadata_path: str | Path,
+    sort_by: str = "Micro F1",
+    *,
+    is_ascending: bool = False,
+) -> Styler:
+    """Display the GLiNER benchmark table (micro and macro metrics) with model metadata.
 
     Returns
     -------
-    go.Figure
-        A Plotly figure object representing the retention curves for true positives
-        and false positives
+    Styler
+        One row per model: size, release date, latency, mean ± std of
+        micro recall / precision / F1 and macro F1 between folds, micro F1 std
+        and micro ΔF1 vs base model, sorted on the `sort_by` column.
     """
-    filtered_data = df.copy()
-    if category is not None:
-        filtered_data = filtered_data[filtered_data["category"] == category]
-    if model_name is not None:
-        filtered_data = filtered_data[
-            filtered_data["model_name"].str.contains(model_name, case=False, na=False)
-        ]
-    threshold_grid = np.linspace(0.5, 1.0, 300)
-    figure = go.Figure()
-    distributions = [
-        ("fp_scores", "False Positives", "#e76f51"),
-        ("tp_scores", "True Positives", "#2a9d8f"),
-    ]
-    retention_at_threshold = {}
-    for column_name, label, color in distributions:
-        scores = np.array(
-            [
-                score
-                for group in filtered_data[column_name].dropna()
-                for score in group
-                if score is not None and not np.isnan(score)
-            ]
-        )
-        rates = np.array([(scores >= t).mean() * 100 for t in threshold_grid])
-        if suggested_threshold is not None:
-            retention_at_threshold[label] = (scores >= suggested_threshold).mean() * 100
-        figure.add_scatter(
-            x=threshold_grid,
-            y=rates,
-            mode="lines",
-            name=f"{label} (N={len(scores):,})",
-            line={"color": color, "width": 2.5},
-        )
-    if suggested_threshold is not None:
-        figure.add_vline(
-            x=suggested_threshold,
-            line={"color": "#333333", "dash": "dash", "width": 1.5},
-        )
-        figure.add_annotation(
-            x=suggested_threshold,
-            y=102,
-            text=f"<b>Threshold: {suggested_threshold:.2f}</b>",
-            showarrow=False,
-            font={"size": 13, "color": "#111111"},
-            xanchor="center",
-            yanchor="bottom",
-        )
-        for label, color in [
-            ("True Positives", "#2a9d8f"),
-            ("False Positives", "#e76f51"),
-        ]:
-            rate_val = retention_at_threshold.get(label, 0.0)
-            figure.add_annotation(
-                x=suggested_threshold,
-                y=rate_val,
-                text=f"<b>{rate_val:.0f}%</b>",
-                showarrow=True,
-                arrowhead=2,
-                arrowsize=1,
-                arrowwidth=1.2,
-                arrowcolor=color,
-                ax=-40,
-                ay=0,
-                font={"size": 12, "color": color},
-                bgcolor="white",
-                bordercolor=color,
-                borderwidth=1,
-            )
-    figure.update_layout(
-        hovermode=False,
-        xaxis={
-            "title": {"text": "Confidence Threshold", "font": {"size": 14}},
-            "range": [0.5, 1.0],
-            "dtick": 0.1,
-            "showgrid": True,
-            "gridcolor": "#f0f0f0",
-            "showline": True,
-            "linecolor": "#333333",
-            "linewidth": 1.2,
-            "ticks": "outside",
-        },
-        yaxis={
-            "title": {"text": "Retained Predictions (%)", "font": {"size": 14}},
-            "range": [0, 108],
-            "dtick": 20,
-            "showgrid": True,
-            "gridcolor": "#f0f0f0",
-            "showline": True,
-            "linecolor": "#333333",
-            "linewidth": 1.2,
-            "ticks": "outside",
-        },
-        plot_bgcolor="white",
-        paper_bgcolor="white",
-        margin={"l": 70, "r": 40, "t": 60, "b": 60},
-        legend={
-            "orientation": "h",
-            "yanchor": "bottom",
-            "y": 1.08,
-            "xanchor": "center",
-            "x": 0.5,
-            "font": {"size": 13},
-        },
+    df = cv_summary_df.query("category == 'OVERALL_MICRO'")
+    macro_df = cv_summary_df.query("category == 'OVERALL_MACRO'").set_index("model")
+    # Metadata ids have an organization prefix ("fastino/gliner2-base-v1").
+    meta_df = load_models_metadata(metadata_path)
+    meta_df.index = meta_df.index.str.split("/").str[-1]
+    model_names = load_model_names(metadata_path)
+    # Short label ablation models share the metadata of their base model.
+    base_model = df["model"].str.removesuffix("-short")
+    std_format = "{:.3f}".format
+    table = pd.DataFrame(
+        {
+            "Model": df["model"].map(lambda s: get_model_display_name(s, model_names)),
+            "Size (B)": base_model.map(meta_df["Size (B)"]),
+            "Release Date": base_model.map(meta_df["Release Date"]),
+            "Latency by entity (s)": df["latency_by_entity_mean"],
+            "Recall": format_mean_std(df["recall_mean"], df["recall_std"]),
+            "Precision": format_mean_std(df["precision_mean"], df["precision_std"]),
+            "Micro F1": format_mean_std(df["f1_mean"], df["f1_std"]),
+            "Macro F1": format_mean_std(
+                df["model"].map(macro_df["f1_mean"]),
+                df["model"].map(macro_df["f1_std"]),
+            ),
+            "Micro F1 std between seeds": df["f1_std_seeds"].map(
+                std_format, na_action="ignore"
+            ),
+            "Micro F1 std between folds": df["f1_std"].map(
+                std_format, na_action="ignore"
+            ),
+            "ΔF1": df["delta_f1"].map("{:+.2f}".format, na_action="ignore"),
+        }
     )
-    return figure
+
+    def sort_key(column: pd.Series) -> pd.Series:
+        # Sort "0.80 ± 0.02" on the mean; text columns (model, date) as they are.
+        numbers = pd.to_numeric(
+            column.astype(str).str.split(" ").str[0], errors="coerce"
+        )
+        return numbers if numbers.notna().any() else column
+
+    table = table.sort_values(sort_by, ascending=is_ascending, key=sort_key)
+    # Number rows from 1 in the sorted order (rank).
+    table.index = range(1, len(table) + 1)
+    return table.style.format(precision=2, na_rep="-")
 
 
 def plot_confidence_score_distributions(
     df: pd.DataFrame,
-    category: str | None = None,
-    model_name: str | None = None,
+    model_name: str,
+    seed: str | int | None = None,
+    *,
+    log_y: bool = False,
 ) -> go.Figure:
-    """Build histogram distributions for TP and FP.
+    """Plot the confidence score histograms of TP and FP for one model and seed.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Per text metrics, with "model", "seed", "tp_scores" and "fp_scores".
+    model_name : str
+        Model to plot, matched exactly on the "model" column.
+    seed : str | int | None
+        Training seed to plot. Ignored for zero-shot models, which have a
+        single "none" seed.
+    log_y : bool
+        Log scale on the density axis.
 
     Returns
     -------
     go.Figure
-        A Plotly figure object representing the histogram distributions
-        for true positives and false positives.
+        Overlaid TP and FP histograms, one bar per 0.025 bin.
     """
-    filtered_data = df.copy()
-    if category is not None:
-        filtered_data = filtered_data[filtered_data["category"] == category]
-    if model_name is not None:
-        filtered_data = filtered_data[
-            filtered_data["model_name"].str.contains(model_name, case=False, na=False)
-        ]
+    data = df[df["model"] == model_name]
+    if seed is not None and (data["seed"].astype(str) != "none").any():
+        data = data[data["seed"].astype(str) == str(seed)]
+    bin_size = 0.025
     figure = go.Figure()
-    distributions = [
+    for column, label, color in [
         ("fp_scores", "False Positives", "#e76f51"),
         ("tp_scores", "True Positives", "#2a9d8f"),
-    ]
-    for column_name, label, color in distributions:
-        scores = [
-            score
-            for group in filtered_data[column_name].dropna()
-            for score in group
-            if score is not None and not np.isnan(score)
-        ]
+    ]:
+        scores = np.array([s for group in data[column].dropna() for s in group], float)
+        scores = scores[~np.isnan(scores)]
         figure.add_trace(
             go.Histogram(
                 x=scores,
                 name=f"{label} (N={len(scores):,})",
                 histnorm="probability density",
                 opacity=0.65,
-                marker={
-                    "color": color,
-                    "line": {"color": "#1f2937", "width": 1.2},
+                marker={"color": color, "line": {"color": "#1f2937", "width": 1}},
+                # Bins centred on the ticks (0, 0.025, ..., 1).
+                xbins={
+                    "start": -bin_size / 2,
+                    "end": 1 + bin_size / 2,
+                    "size": bin_size,
                 },
-                xbins={"start": 0.0, "end": 1.0, "size": 0.035},
             )
         )
-
+    axis = {"showline": True, "mirror": True, "linecolor": "black", "ticks": "outside"}
     figure.update_layout(
+        template="simple_white",
         barmode="overlay",
         hovermode=False,
-        plot_bgcolor="white",
-        paper_bgcolor="white",
-        margin={"l": 60, "r": 30, "t": 60, "b": 60},
+        # Ticks every 0.1, in the middle of a bar.
         xaxis={
-            "title": {
-                "text": "Confidence Score",
-                "font": {"size": 13, "color": "#111111"},
-            },
-            "range": [0.0, 1.02],
+            **axis,
+            "title": "Confidence Score",
+            "range": [-bin_size / 2, 1 + bin_size / 2],
+            "tick0": 0,
             "dtick": 0.1,
-            "tick0": 0.0,
-            "showgrid": False,
-            "showline": True,
-            "mirror": True,
-            "linecolor": "#111111",
-            "linewidth": 1.3,
-            "ticks": "inside",
-            "tickfont": {"size": 11, "color": "#111111"},
         },
         yaxis={
-            "title": {"text": "Density", "font": {"size": 13, "color": "#111111"}},
-            "showgrid": False,
-            "showline": True,
-            "mirror": True,
-            "linecolor": "#111111",
-            "linewidth": 1.3,
-            "ticks": "inside",
-            "tickfont": {"size": 11, "color": "#111111"},
+            **axis,
+            "title": "Density (log scale)" if log_y else "Density",
+            "type": "log" if log_y else "linear",
         },
         legend={
             "orientation": "h",
-            "yanchor": "bottom",
-            "y": 1.02,
-            "xanchor": "center",
             "x": 0.5,
-            "font": {"size": 12, "color": "#1f2937"},
+            "xanchor": "center",
+            "y": 1.02,
+            "yanchor": "bottom",
         },
     )
     return figure
 
 
-def evaluate_confidence_separation(df: pd.DataFrame) -> pd.DataFrame:
-    """Compute correlation and separation metrics for confidence scores.
+def flatten_prediction_scores(df: pd.DataFrame) -> pd.DataFrame:
+    """Turn the TP and FP score lists into one row per prediction.
 
     Returns
     -------
     pd.DataFrame
-        A summary DataFrame containing point-biserial correlation, p-value, and ROC-AUC
-        for each model, along with counts of true positives and false positives.
+        Columns "model", "seed" ("none" for zero-shot models), "confidence"
+        and "is_tp" (1 for a true positive, 0 for a false positive).
     """
-    # 1. Flatten TP and FP score lists into prediction records
     records = []
     for _, row in df.iterrows():
-        # Parse serialized string representations of lists if necessary
-        tp_raw = (
-            ast.literal_eval(row["tp_scores"])
-            if isinstance(row["tp_scores"], str)
-            else row["tp_scores"]
-        )
-        fp_raw = (
-            ast.literal_eval(row["fp_scores"])
-            if isinstance(row["fp_scores"], str)
-            else row["fp_scores"]
-        )
         model_name = row.get("model", row.get("model_name"))
-        # Append true positives (label = 1)
-        if tp_raw is not None and len(tp_raw) > 0:
+        seed = str(row.get("seed", "none"))
+        for column_name, is_tp in (("tp_scores", 1), ("fp_scores", 0)):
+            raw = row[column_name]
+            if raw is None:
+                continue
             records.extend(
-                [
-                    {
-                        "model": model_name,
-                        "confidence": float(score),
-                        "is_tp": 1,
-                    }
-                    for score in tp_raw
-                ]
+                {
+                    "model": model_name,
+                    "seed": seed,
+                    "confidence": float(score),
+                    "is_tp": is_tp,
+                }
+                for score in raw
             )
-        # Append false positives (label = 0)
-        if fp_raw is not None and len(fp_raw) > 0:
-            records.extend(
-                [
-                    {
-                        "model": model_name,
-                        "confidence": float(score),
-                        "is_tp": 0,
-                    }
-                    for score in fp_raw
-                ]
-            )
-    preds_df = pd.DataFrame(records)
-    # 2. Compute correlation and separation metrics per model
-    table_rows = []
-    for model_name, group in preds_df.groupby("model"):
-        y_true = group["is_tp"].to_numpy()
-        conf_scores = group["confidence"].to_numpy()
-        # Point-biserial measures linear relationship
-        # between continuous score and binary label
-        r_pb, p_pb = stats.pointbiserialr(y_true, conf_scores)
-        # ROC-AUC measures probability that a random TP
-        # has a higher score than a random FP
-        auc = roc_auc_score(y_true, conf_scores)
-        table_rows.append(
-            {
-                "Model": model_name,
-                "Number of True Positives": int(np.sum(y_true == 1)),
-                "Number of False Positives": int(np.sum(y_true == 0)),
-                "Point-Biserial Correlation": r_pb,
-                "P-Value": f"{p_pb:.1e}",
-                "ROC-AUC": auc,
-            }
-        )
-    return (
-        pd.DataFrame(table_rows)
-        .sort_values(by="ROC-AUC", ascending=False)
-        .reset_index(drop=True)
-    )
+    return pd.DataFrame(records)
 
 
 def plot_paper_roc_curves(
     df: pd.DataFrame,
-    save_path: str | None = None,
+    metadata_path: str | Path | None = None,
+    models: list[str] | None = None,
+    curve_seed: str | int = 42,
 ) -> go.Figure:
-    """Plot ROC curves for multiple models with AUC metrics and reference lines.
+    """Plot the ROC curves of the confidence scores, TP against FP.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Per text and category metrics, with "tp_scores" and "fp_scores".
+    metadata_path : str | Path | None
+        Metadata file giving the short model names used in the legend.
+    models : list[str] | None
+        Keep only these models (exact names of the "model" column).
+    curve_seed : str | int
+        Seed whose ROC curve is drawn for the fine-tuned models.
 
     Returns
     -------
-    go.Figure: Plotly figure object containing the ROC curves and reference lines.
+    go.Figure
+        ROC curves sorted by AUC, with the perfect and random references.
     """
-    # 1. Flatten prediction scores into individual records
-    records = []
-    for _, row in df.iterrows():
-        tp_raw = (
-            ast.literal_eval(row["tp_scores"])
-            if isinstance(row["tp_scores"], str)
-            else row["tp_scores"]
+    preds_df = flatten_prediction_scores(df)
+    if models is not None:
+        preds_df = preds_df[preds_df["model"].isin(models)]
+    curves = []
+    for model_name, model_group in preds_df.groupby("model"):
+        seeds = dict(list(model_group.groupby("seed")))
+        auc = np.mean(
+            [roc_auc_score(g["is_tp"], g["confidence"]) for g in seeds.values()]
         )
-        fp_raw = (
-            ast.literal_eval(row["fp_scores"])
-            if isinstance(row["fp_scores"], str)
-            else row["fp_scores"]
-        )
-        model_name = row.get("model", row.get("model_name"))
-        if tp_raw is not None and len(tp_raw) > 0:
-            records.extend(
-                [
-                    {
-                        "model": model_name,
-                        "confidence": float(score),
-                        "is_tp": 1,
-                    }
-                    for score in tp_raw
-                ]
-            )
-        if fp_raw is not None and len(fp_raw) > 0:
-            records.extend(
-                [
-                    {
-                        "model": model_name,
-                        "confidence": float(score),
-                        "is_tp": 0,
-                    }
-                    for score in fp_raw
-                ]
-            )
-    preds_df = pd.DataFrame(records)
-
-    # 2. Compute ROC coordinates and AUC metrics per model
-    model_curves = []
-    for model_name, group in preds_df.groupby("model"):
-        y_true = group["is_tp"].to_numpy()
-        conf_scores = group["confidence"].to_numpy()
-        fpr, tpr, _ = roc_curve(y_true, conf_scores)
-        auc = roc_auc_score(y_true, conf_scores)
-        model_curves.append({"model": model_name, "fpr": fpr, "tpr": tpr, "auc": auc})
-    model_curves.sort(key=operator.itemgetter("auc"), reverse=True)
-
-    # 3. Build figure for publication
+        # Zero-shot models have a single "none" seed.
+        group = seeds.get(str(curve_seed), next(iter(seeds.values())))
+        fpr, tpr, _ = roc_curve(group["is_tp"], group["confidence"])
+        curves.append((auc, model_name, fpr, tpr))
     fig = go.Figure()
-
-    # Reference: Perfect Classifier
-    fig.add_trace(
-        go.Scatter(
-            x=[0, 0, 1],
-            y=[0, 1, 1],
+    # References in neutral gray: the palette colors belong to the model families.
+    for x, y in (([0, 0, 1], [0, 1, 1]), ([0, 1], [0, 1])):
+        fig.add_scatter(
+            x=x,
+            y=y,
             mode="lines",
-            line={"color": "#7E57C2", "width": 2.5},
+            line={"color": "#9E9E9E", "width": 1.5},
             showlegend=False,
-            hoverinfo="skip",
         )
-    )
-
-    # Reference: Random Classifier
-    fig.add_trace(
-        go.Scatter(
-            x=[0, 1],
-            y=[0, 1],
+    model_names = load_model_names(metadata_path) if metadata_path else {}
+    for auc, model_name, fpr, tpr in sorted(
+        curves, key=operator.itemgetter(0), reverse=True
+    ):
+        fig.add_scatter(
+            x=fpr,
+            y=tpr,
             mode="lines",
-            line={"color": "#E53935", "width": 2, "dash": "dash"},
-            showlegend=False,
-            hoverinfo="skip",
+            name=f"{get_model_display_name(model_name, model_names)} (AUC = {auc:.2f})",
+            line={
+                "color": FAMILY_PALETTE.get(get_base_family(model_name), "#424242"),
+                "width": 2.5,
+                "dash": "dash" if "-finetuned" in model_name else "solid",
+            },
         )
-    )
-
-    # Empirical curves styled using family palette
-    for item in model_curves:
-        raw_name = item["model"]
-        is_finetuned = "-finetuned" in raw_name
-        base_name = raw_name.replace("-finetuned", "")
-        color = FAMILY_PALETTE.get(base_name, "#424242")
-        dash_style = "dash" if is_finetuned else "solid"
-
-        fig.add_trace(
-            go.Scatter(
-                x=item["fpr"],
-                y=item["tpr"],
-                mode="lines",
-                line={
-                    "color": color,
-                    "width": 2.5,
-                    "dash": dash_style,
-                },
-                name=f"{raw_name} (AUC = {item['auc']:.2f})",
-            )
-        )
-
-    # In-graph reference curve annotations
+    reference_font = {"color": "#757575", "size": 10, "family": "Arial"}
     fig.add_annotation(
         x=0.02,
         y=0.97,
         text="<b>PERFECT CLASSIFIER</b>",
-        font={"color": "#7E57C2", "size": 10, "family": "Arial"},
-        showarrow=False,
         xanchor="left",
+        showarrow=False,
+        font=reference_font,
     )
     fig.add_annotation(
         x=0.52,
         y=0.48,
         text="<b>RANDOM CLASSIFIER</b>",
         textangle=-36,
-        font={"color": "#E53935", "size": 10, "family": "Arial"},
         showarrow=False,
+        font=reference_font,
     )
-
-    # Publication layout without title and minimal margins
+    axis = {
+        "showgrid": True,
+        "gridcolor": "#ECEFF1",
+        "linecolor": "#37474F",
+        "linewidth": 1,
+        "zeroline": False,
+    }
     fig.update_layout(
         hovermode=False,
-        title=None,
         margin={"l": 55, "r": 20, "t": 20, "b": 55},
         xaxis={
+            **axis,
             "title": "<b>False Positive Rate</b> (1 - Specificity)",
             "range": [-0.01, 1.01],
-            "showgrid": True,
-            "gridcolor": "#ECEFF1",
-            "linecolor": "#37474F",
-            "linewidth": 1,
-            "zeroline": False,
         },
         yaxis={
+            **axis,
             "title": "<b>True Positive Rate</b> (Sensitivity)",
             "range": [-0.01, 1.02],
-            "showgrid": True,
-            "gridcolor": "#ECEFF1",
-            "linecolor": "#37474F",
-            "linewidth": 1,
-            "zeroline": False,
         },
         plot_bgcolor="#FFFFFF",
         width=700,
@@ -1056,10 +1248,87 @@ def plot_paper_roc_curves(
             "font": {"size": 10, "family": "Arial"},
         },
     )
-
-    if save_path:
-        fig.write_image(save_path) if save_path.endswith(
-            (".svg", ".pdf", ".png")
-        ) else fig.write_html(save_path)
-
     return fig
+
+
+def plot_threshold_impact_heatmap(
+    comparison_dataframe: pd.DataFrame,
+    metric: str = "f1",
+    metadata_path: str | Path | None = None,
+) -> go.Figure:
+    """Plot the metric change due to the confidence threshold, per model and category.
+
+    Green cells: the threshold improves the metric; red cells: it lowers it.
+    The color scale is fixed from -1 to 1, centered on 0.
+
+    Parameters
+    ----------
+    comparison_dataframe : pd.DataFrame
+        Output of `benchmark_confidence_threshold_impact`.
+    metric : str
+        "f1", "precision" or "recall".
+    metadata_path : str | Path | None
+        Metadata file giving the short model names of the y-axis.
+
+    Returns
+    -------
+    go.Figure
+        Heatmap with models in rows, categories in columns and the signed
+        change written in each cell.
+    """
+    category_labels = {"OVERALL_MICRO": "Micro avg", "OVERALL_MACRO": "Macro avg"}
+    deltas = comparison_dataframe.pivot_table(
+        index="model", columns="category", values=f"delta_{metric}"
+    )
+    # Overall scores first, then the entity categories; models sorted by
+    # their micro F1 change (largest gain on top).
+    # Alphabetical order, except MOL before FFM.
+    entity_order = {"MOL": "0", "FFM": "1"}
+    columns = [c for c in category_labels if c in deltas] + sorted(
+        (c for c in deltas if c not in category_labels),
+        key=lambda c: entity_order.get(c, c),
+    )
+    # Rows always follow the micro F1 change, whatever the metric, so that the
+    # F1, precision and recall heatmaps share the same model order.
+    micro = comparison_dataframe[comparison_dataframe["category"] == "OVERALL_MICRO"]
+    deltas = deltas.loc[micro.sort_values("delta_f1")["model"], columns]
+    model_names = load_model_names(metadata_path) if metadata_path else {}
+    threshold = comparison_dataframe["threshold"].iloc[0]
+    figure = go.Figure(
+        go.Heatmap(
+            z=deltas.to_numpy(),
+            x=[category_labels.get(c, c) for c in columns],
+            y=[get_model_display_name(m, model_names) for m in deltas.index],
+            # Round before formatting so that tiny changes print "+0.00", not "-0.00".
+            text=deltas.map(
+                lambda v: "" if pd.isna(v) else f"{round(v, 2) + 0.0:+.2f}"
+            ).to_numpy(),
+            texttemplate="%{text}",
+            textfont={"size": 10},
+            colorscale=[[0.0, "#c0392b"], [0.5, "#ffffff"], [1.0, "#1e8449"]],
+            zmid=0,
+            # Fixed scale: a change of two scores in [0, 1] is always in
+            # [-1, 1], so heatmaps of any metric or threshold are comparable.
+            zmin=-1,
+            zmax=1,
+            xgap=1,
+            ygap=1,
+            colorbar={
+                "title": {
+                    "text": f"Δ {metric.capitalize()}<br>(score ≥ {threshold:.2f})"
+                },
+                "thickness": 12,
+            },
+        )
+    )
+    figure.update_layout(
+        hovermode=False,
+        plot_bgcolor="#e0e0e0",
+        paper_bgcolor="white",
+        width=900,
+        height=max(400, 22 * len(deltas) + 120),
+        margin={"l": 10, "r": 10, "t": 40, "b": 10},
+        xaxis={"side": "top", "tickangle": 0, "tickfont": {"size": 11}},
+        yaxis={"tickfont": {"size": 11}},
+    )
+    return figure
