@@ -366,3 +366,10 @@ class GLiNERConfig(BaseModel):
         default_factory=dict,
         description="Mapping of entity types to their natural language descriptions.",
     )
+    seeds: list[int] = Field(
+        default_factory=lambda: [42],
+        description=(
+            "Training seeds: the workflow trains each model once per seed, "
+            "on the same folds (used by Snakemake, not by the training itself)."
+        ),
+    )

@@ -9,7 +9,7 @@ softname_db_path: "data/normalization/software_names_registry.json"
 
 # --- Global Parameters ---
 max_samples: 160 # Maximum number of samples to process per model and strategy
-normalization_model: "deepseek/deepseek-v4.1-flash-1017" # Used for STIME normalization
+normalization_model: "openai/gpt-6.1-terra" # Used for STIME normalization
 api_sleep_delay: 5 # Seconds to wait between API calls
 
 # --- Scenario 1: Benchmark strategies with few models ---

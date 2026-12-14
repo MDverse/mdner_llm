@@ -1,9 +1,8 @@
-"""Module to benchmark the effect of confidence score thresholding across models."""
+"""Module to evaluate the effect of confidence score thresholding across models."""
 
 from pathlib import Path
 
 import pandas as pd
-from plotly import graph_objects as go
 
 from mdner_llm.core.evaluate_entities_extraction import (
     add_quality_columns,
@@ -85,18 +84,10 @@ def benchmark_confidence_threshold_impact(
     )
     # Filter out any baseline entries that are irrelevant to the models being evaluated.
     comparison_records = []
-    model_directories = []
-    for path in sorted(inferences_directory.iterdir()):
-        if not path.is_dir():
-            # Skip non-directory files in the inferences directory.
-            continue
-        if path.name == "folds":
-            # If the directory contains "folds",
-            # we assume it contains subdirectories for each fold.
-            model_directories.extend([p for p in sorted(path.iterdir()) if p.is_dir()])
-        else:
-            # Otherwise, we treat it as a single model directory.
-            model_directories.append(path)
+    # One directory per model (fine-tuned ones hold seed_*/fold_* subdirectories).
+    model_directories = [
+        path for path in sorted(inferences_directory.iterdir()) if path.is_dir()
+    ]
 
     # Evaluate each model directory and compare metrics before and after thresholding.
     for model_directory in model_directories:
@@ -106,18 +97,11 @@ def benchmark_confidence_threshold_impact(
             inferences_directory=model_directory,
             confidence_threshold=confidence_threshold,
         )
-        is_fold = model_directory.parent.name == "folds"
-        display_model_name = (
-            f"folds/{model_directory.name}" if is_fold else model_directory.name
-        )
-        # Match baseline on the specific directory name rather than a broad substring.
-        target_name = model_directory.name
+        display_model_name = model_directory.name
+        # Exact match on the run name: a substring of the checkpoint name would
+        # mix the zero-shot, short-label and fine-tuned runs of a model.
         baseline_matches = baseline_dataframe[
-            (
-                baseline_dataframe["model_name"].str.contains(
-                    target_name, case=False, na=False
-                )
-            )
+            baseline_dataframe["model"] == model_directory.name
         ]
         # Aggregate across folds for each category.
         for current_category, group in filtered_statistics.groupby("category"):
@@ -153,123 +137,3 @@ def benchmark_confidence_threshold_impact(
         .sort_values(by=["category", "f1_after"], ascending=[True, False])
         .reset_index(drop=True)
     )
-
-
-def plot_benchmark_models_with_threshold(
-    comparison_dataframe: pd.DataFrame, metric: str, category: str
-) -> go.Figure:
-    """Plot paired horizontal bar comparison for a category.
-
-    Returns
-    -------
-    go.Figure
-        A Plotly figure object visualizing the before and after metrics for each model.
-    """
-    # Filter dataset for target evaluation category
-    plot_data = comparison_dataframe[
-        comparison_dataframe["category"] == category
-    ].copy()
-    metric_before = f"{metric}_before"
-    metric_after = f"{metric}_after"
-    delta_metric = f"delta_{metric}"
-    # Sort models ascending by post-threshold score
-    plot_data = plot_data.sort_values(by=metric_after, ascending=True).reset_index(
-        drop=True
-    )
-    threshold_value = (
-        plot_data["threshold"].iloc[0] if "threshold" in plot_data else 0.0
-    )
-    figure = go.Figure()
-    # Filtered score (turquoise green)
-    figure.add_trace(
-        go.Bar(
-            y=plot_data["model"],
-            x=plot_data[metric_after],
-            orientation="h",
-            name=f"After Filtering (Score ≥ {threshold_value:.2f})",
-            marker={
-                "color": "#62c5a5",
-                "line": {"color": "#222222", "width": 1.2},
-            },
-            hoverinfo="skip",
-        )
-    )
-    # Baseline score (salmon red)
-    figure.add_trace(
-        go.Bar(
-            y=plot_data["model"],
-            x=plot_data[metric_before],
-            orientation="h",
-            name="Before Filtering",
-            marker={
-                "color": "#fa796b",
-                "line": {"color": "#222222", "width": 1.2},
-            },
-            hoverinfo="skip",
-        )
-    )
-    # Numeric delta annotation placed at the end of the longer bar
-    for _, row in plot_data.iterrows():
-        max_x = max(row[metric_before], row[metric_after])
-        delta = row[delta_metric]
-        symbol = "+" if delta > 0 else ""
-        figure.add_annotation(
-            x=max_x + 0.015,
-            y=row["model"],
-            text=f"{symbol}{delta:.2f}",
-            showarrow=False,
-            font={
-                "size": 11,
-                "color": "#1ca347" if delta >= 0 else "#d90429",
-            },
-            xanchor="left",
-            yanchor="middle",
-        )
-    max_limit = (
-        max(plot_data[metric_before].max(), plot_data[metric_after].max())
-        if not plot_data.empty
-        else 1.0
-    )
-    # Styling and layout adjustments
-    figure.update_layout(
-        barmode="group",
-        bargap=0.25,
-        bargroupgap=0.08,
-        hovermode=False,
-        plot_bgcolor="white",
-        paper_bgcolor="white",
-        margin={"l": 200, "r": 60, "t": 60, "b": 60},
-        legend={
-            "orientation": "h",
-            "yanchor": "bottom",
-            "y": 1.03,
-            "xanchor": "center",
-            "x": 0.5,
-            "font": {"size": 12},
-        },
-        xaxis={
-            "title": {
-                "text": metric.capitalize(),
-                "font": {"size": 13, "color": "#111111"},
-            },
-            "range": [0, min(1.05, max_limit + 0.08)],
-            "dtick": 0.1,
-            "showgrid": False,
-            "showline": True,
-            "mirror": True,
-            "linecolor": "#111111",
-            "linewidth": 1.2,
-            "ticks": "inside",
-            "tickfont": {"size": 11, "color": "#111111"},
-        },
-        yaxis={
-            "showgrid": False,
-            "showline": True,
-            "mirror": True,
-            "linecolor": "#111111",
-            "linewidth": 1.2,
-            "ticks": "inside",
-            "tickfont": {"size": 11, "color": "#111111"},
-        },
-    )
-    return figure
