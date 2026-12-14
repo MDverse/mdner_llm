@@ -179,6 +179,90 @@ def get_sequence_category(name: str) -> str | None:
     return None
 
 
+def read_dataset_texts(files: list) -> list[str]:
+    """Read the text of the datasets mentioning a molecule (context of the model).
+
+    Only the first 5 datasets are read, to keep the request short.
+
+    Returns
+    -------
+    list[str]
+        Raw text of each dataset (e.g. ["MD simulation of a POPC bilayer..."]).
+    """
+    return [
+        json.loads(Path(file).read_text(encoding="utf-8")).get("raw_text", "")
+        for file in files[:5]
+    ]
+
+
+def ask_jev(
+    name: str,
+    files: list,
+    model: str,
+    logger: "loguru.Logger" = loguru.logger,
+) -> str | None:
+    """Ask a Jev decision model (e.g. typesafe/jev-1.14) for the category of a molecule.
+
+    Jev is not a chat model: it answers a `choice` question through the OpenRouter
+    Decisions API, with the probability of each category.
+    Docs: https://openrouter.ai/docs/guides/features/decisions
+
+    Example of answer (`answers.category`):
+        {"type": "choice", "choice": "Lipid", "confidence": 1,
+         "probabilities": {"Protein": 0, "Lipid": 1, "Ion": 0, ...}}
+
+    Returns
+    -------
+    str | None
+        Category with the highest probability, None if the call fails or Jev refuses.
+    """
+    load_dotenv()
+    request = {
+        "model": model,
+        "state": {"entity": name, "dataset_descriptions": read_dataset_texts(files)},
+        "questions": {
+            "category": {
+                "type": "choice",
+                "instructions": (
+                    "Category of the molecular entity, as mentioned in these "
+                    "molecular dynamics datasets. Choose 'Undefined' if it is not a "
+                    "molecule, if the context is not enough, or if it is an acronym "
+                    "with several meanings."
+                ),
+                # Option keys are the category names, values their definitions.
+                "criteria": CATEGORY_DEFINITIONS,
+            }
+        },
+    }
+    try:
+        response = HTTP_CLIENT.post(
+            "https://openrouter.ai/api/alpha/decisions",
+            headers={"Authorization": f"Bearer {os.getenv('OPENROUTER_API_KEY')}"},
+            json=request,
+        )
+        response.raise_for_status()
+    except httpx.HTTPError as exc:
+        logger.error(f"Jev failed for '{name}': {exc}")
+        # Return None: the molecule is not saved and is classified again next time.
+        return None
+    answer = response.json().get("answers", {}).get("category", {})
+    # A refusal (or a missing answer) has no "choice": not answered, not a verdict.
+    if answer.get("type") != "choice":
+        logger.error(f"Jev did not answer for '{name}': {answer}")
+        return None
+    # The probabilities are only kept in the logs, like the LLM justification.
+    logger.debug(f"Probabilities: {answer['probabilities']}")
+    # Jev hesitates between categories (e.g. lipopolysaccharide: Lipid 0.63,
+    # Small molecule 0.13, Carbohydrate 0.10): the choice is saved but checked by hand.
+    # `confidence` is optional in the API: no warning if it is missing.
+    if answer.get("confidence", 1) < 0.6:
+        logger.warning(
+            f"'{name}' -> {answer['choice']} with low confidence "
+            f"({answer['confidence']}): requires manual review."
+        )
+    return answer["choice"]
+
+
 def ask_llm(
     name: str,
     files: list,
@@ -200,11 +284,7 @@ def ask_llm(
         for category, definition in CATEGORY_DEFINITIONS.items()
     )
     # Retrieve the text of the datasets mentioning the molecule.
-    # Only the first 5 datasets are used, to keep the prompt short.
-    dataset_descriptions = "\n\n---\n\n".join(
-        json.loads(Path(file).read_text(encoding="utf-8")).get("raw_text", "")
-        for file in files[:5]
-    )
+    dataset_descriptions = "\n\n---\n\n".join(read_dataset_texts(files))
     # Fill the prompt template with the categories, the molecule name and the datasets.
     prompt = Template(prompt_path.read_text(encoding="utf-8")).render(
         categories=categories,
@@ -260,10 +340,11 @@ def classify_molecule(
     dataset_paths : list
         Dataset JSON file paths mentioning the molecule (read only for the LLM).
     model : str
-        OpenRouter model identifier (e.g. google/gemma-4-31b-it).
+        OpenRouter model identifier: an LLM (e.g. google/gemma-4-31b-it)
+        or a Jev decision model (e.g. typesafe/jev-1.14).
         Docs: https://openrouter.ai/models
     prompt_path : Path
-        Prompt markdown template of the LLM.
+        Prompt markdown template of the LLM (not used by Jev).
     logger : loguru.Logger
         Loguru logger to log the classification process.
 
@@ -287,11 +368,17 @@ def classify_molecule(
         category, source = "PDB ID", "PDB"
     elif is_uniprot_id(name_normalized, logger):
         category, source = "Protein", "Uniprot"
-    # Else, ask the LLM with the datasets mentioning the molecule.
+    # Else, ask Jev (decision model) or the LLM with the datasets mentioning it.
     else:
-        category = ask_llm(name_normalized, dataset_paths, model, prompt_path, logger)
-        source = "LLM"
-        # LLM call failed: not saved, so that it is classified again next time.
+        if model.startswith("typesafe/jev"):
+            category = ask_jev(name_normalized, dataset_paths, model, logger)
+            source = "Jev"
+        else:
+            category = ask_llm(
+                name_normalized, dataset_paths, model, prompt_path, logger
+            )
+            source = "LLM"
+        # Model call failed: not saved, so that it is classified again next time.
         if category is None:
             return "Undefined"
         # A sequence must keep the category found by its regex.
@@ -303,7 +390,7 @@ def classify_molecule(
             logger.log(
                 level,
                 f"{name_normalized}: {sequence_category} sequence classified as "
-                f"{category} by the LLM (requires manual review)",
+                f"{category} by {source} (requires manual review)",
             )
     # Undefined molecules are saved too, but require manual review.
     if category == "Undefined":
@@ -401,7 +488,7 @@ def make_molecule(
 ) -> dict:
     """Build the database entry of a new molecule, and identify it.
 
-    `source` is "PDB", "Uniprot" or "LLM".
+    `source` is "PDB", "Uniprot", "LLM" or "Jev".
 
     Returns
     -------
@@ -417,10 +504,10 @@ def make_molecule(
         molecule["curation"] = [source]
     # Add the sequences categorized as "Protein" or "Nucleic acid".
     elif get_sequence_category(name_normalized):
-        molecule["curation"] = ["REGEX", "LLM"]
+        molecule["curation"] = ["REGEX", source]
         molecule["model_name"] = model
     else:
-        molecule["curation"] = ["LLM"]
+        molecule["curation"] = [source]
         molecule["model_name"] = model
         # Identification: ChEBI first, else PubChem.
         # Not for the proteins/nucleic acid sequences or undefined molecules,
@@ -467,7 +554,7 @@ def log_database_stats(
     categories = database["category"].value_counts(dropna=False)
     logger.info(f"Molecules per category:\n{categories.to_string()}")
     # Number of molecules per classification source (first curation step):
-    # LLM, PDB, Uniprot or REGEX.
+    # LLM, Jev, PDB, Uniprot or REGEX.
     sources = database["curation"].str[0].value_counts(dropna=False)
     logger.info(f"Molecules per source:\n{sources.to_string()}")
     # Number of molecules per LLM used to classify them.
@@ -492,7 +579,7 @@ def create_molecules_database(
         Database, one row per molecule.
     """
     start_time = time.perf_counter()
-    # Number of unique molecules already classified (0 if the database does not exist).
+    # Number of unique molecules already classified.
     names_before = set(load_database(db_path)["name"])
     logger.info(f"Loaded molecules database from {db_path}.")
     logger.info(f"{len(names_before)} molecules already classified.")
@@ -544,13 +631,17 @@ def create_molecules_database(
 @click.option(
     "--model",
     required=True,
-    help="OpenRouter model (e.g. google/gemma-4-31b-it).",
+    help=(
+        "OpenRouter model: an LLM (e.g. google/gemma-4-31b-it) "
+        "or a Jev decision model (e.g. typesafe/jev-1.14). "
+        "Available models: https://openrouter.ai/models"
+    ),
 )
 @click.option(
     "--prompt-path",
     type=click.Path(exists=True, dir_okay=False, path_type=Path),
-    required=True,
-    help="Prompt template of the LLM.",
+    default=None,
+    help="Prompt template of the LLM (not used by Jev).",
 )
 def run_main_from_cli(
     annotations_path: Path, db_path: Path, model: str, prompt_path: Path
