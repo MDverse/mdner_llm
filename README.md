@@ -1,4 +1,4 @@
-# LLM Prompting for Molecular Dynamics Named Entity Recognition (MDNER)
+# Molecular Dynamics Named Entity Recognition (MDNER)
 
 ## Introduction
 
@@ -6,7 +6,7 @@ This project explores methods for automatically annotating dataset descriptions 
 
 ## Annotation dataset
 
-A dataset of about 374 annotated texts is available in the `annotations` folder.
+A dataset of about 160 annotated texts is available in the `data/groundtruth` folder.
 These texts are build from the title and description of molecular dynamics simulation datasets scraped from Zenodo and Figshare.
 
 These texts have been manually annotated with [annotation rules](docs/annotation_rules.md).
@@ -96,40 +96,81 @@ OPENROUTER_API_KEY=<your-openrouter-api-key>
 
 ## Perform quality control and explore annotation dataset
 
-Perform quality control on manually annotated entities:
+### Perform quality control on manually annotated entities:
 
 ```sh
-$ uv run validate-annotations --inferences-dir data/groundtruth
-2026-07-08 17:05:29 | INFO     | Validating all annotations in directory: data/groundtruth.
-2026-07-08 17:05:29 | INFO     | Found 160 JSON files to validate.
-2026-07-08 17:05:29 | INFO     | Total text mismatches: 0
-2026-07-08 17:05:29 | INFO     | Total span mismatches: 0
-2026-07-08 17:05:29 | INFO     | Total overlapping entities: 0
-2026-07-08 17:05:29 | INFO     | Total removed entities: 0
-2026-07-08 17:05:29 | INFO     | Total entities with invalid boundaries: 0
-2026-07-08 17:05:29 | INFO     | Total unknown categories: 0
-2026-07-08 17:05:29 | SUCCESS  | Validation completed successfully!
+$ uv run validate-annotations --annotations-path data/groundtruth
+2026-12-14 11:50:07 | INFO     | Validating all annotations in directory: data/groundtruth.
+2026-12-14 11:50:07 | INFO     | Found 160 JSON files to validate.
+2026-12-14 11:50:07 | INFO     | Total text mismatches: 0
+2026-12-14 11:50:07 | INFO     | Total span mismatches: 0
+2026-12-14 11:50:07 | INFO     | Total overlapping entities: 0
+2026-12-14 11:50:07 | INFO     | Total removed entities: 0
+2026-12-14 11:50:07 | INFO     | Total entities with invalid boundaries: 0
+2026-12-14 11:50:07 | INFO     | Total unknown categories: 0
+2026-12-14 11:50:07 | SUCCESS  | Validation completed successfully!
 ```
 
-Make the inventory of all entities:
+### Make the inventory of all entities:
 
 ```sh
 $ uv run build-entity-inventory --annotations-path data/groundtruth --out-path data/entities.tsv
-2026-07-08 17:05:51 | INFO     | Starting entity inventory.
-2026-07-08 17:05:51 | INFO     | Collecting entities.
-2026-07-08 17:05:51 | SUCCESS  | Found 160 JSON files successfully.
-2026-07-08 17:05:51 | SUCCESS  | Collected 2519 entities.
-2026-07-08 17:05:51 | INFO     | Writing entity inventory TSV file.
-2026-07-08 17:05:51 | SUCCESS  | Saved entity inventory in: data/entities.tsv
-2026-07-08 17:05:51 | SUCCESS  | Saved entity distribution plot in 'plots/annotations/entity_distribution.png'.
-2026-07-08 17:05:51 | SUCCESS  | Saved entity distribution by category plot in 'plots/annotations/entity_distribution_by_category.png'.
-2026-07-08 17:05:51 | SUCCESS  | Saved unique entity distribution by category plot in 'plots/annotations/unique_entity_distribution_by_category.png'.
-2026-07-08 17:05:52 | SUCCESS  | Saved categories per text distribution plot in 'plots/annotations/categories_per_text_distribution.png'.
-2026-07-08 17:05:52 | SUCCESS  | Saved text length distribution plot in 'plots/annotations/text_length_distribution.png'.
-2026-07-08 17:05:52 | SUCCESS  | Entity inventory completed successfully!
+2026-12-14 11:49:36 | INFO     | Starting entity inventory.
+2026-12-14 11:49:36 | INFO     | Collecting entities from data/groundtruth.
+2026-12-14 11:49:36 | INFO     | Found 160 JSON files.
+2026-12-14 11:49:36 | SUCCESS  | Collected 2536 entities successfully.
+2026-12-14 11:49:36 | SUCCESS  | Saved entity inventory in: data/entities.tsv
+2026-12-14 11:49:36 | SUCCESS  | Entity inventory completed successfully!
 ```
 
 A list of entities per category can be found in [notebooks/explore_entities_from_inventory.ipynb](notebooks/explore_entities_from_inventory.ipynb).
+
+### Classify and identify the molecule entities (`MOL`)
+
+```sh
+$ uv run classify-molecules --annotations-path data/groundtruth --db data/normalization/molecule_names_registry.json --model typesafe/jev-1.14
+2026-12-14 12:16:36 | INFO     | Loaded molecules database from data/normalization/molecule_names_registry_jev_new.json.
+2026-12-14 12:16:36 | INFO     | 0 molecules already classified.
+2026-12-14 12:16:36 | INFO     | Collecting entities from data/groundtruth.
+2026-12-14 12:16:36 | INFO     | Found 160 JSON files.
+2026-12-14 12:16:36 | SUCCESS  | Collected 2536 entities successfully.
+2026-12-14 12:16:36 | INFO     | Found 576 unique MOL entities.
+2026-12-14 12:21:10 | SUCCESS  | Added 565/576 molecules to data/normalization/molecule_names_registry.json.
+2026-12-14 12:21:10 | INFO     | Molecules in database: 565
+2026-12-14 12:21:10 | INFO     | Missing values per column:
+2026-12-14 12:21:10 | INFO     | name            0
+2026-12-14 12:21:10 | INFO     | category        0
+2026-12-14 12:21:10 | INFO     | curation        0
+2026-12-14 12:21:10 | INFO     | model_name     46
+2026-12-14 12:21:10 | INFO     | date            0
+2026-12-14 12:21:10 | INFO     | chebi_id      389
+2026-12-14 12:21:10 | INFO     | pubchem_id    501
+2026-12-14 12:21:10 | INFO     | Molecules per category:
+2026-12-14 12:21:10 | INFO     | category
+2026-12-14 12:21:10 | INFO     | Protein              234
+2026-12-14 12:21:10 | INFO     | Small molecule       116
+2026-12-14 12:21:10 | INFO     | Lipid                 56
+2026-12-14 12:21:10 | INFO     | Ion                   42
+2026-12-14 12:21:10 | INFO     | PDB ID                42
+2026-12-14 12:21:10 | INFO     | Material, polymer     35
+2026-12-14 12:21:10 | INFO     | Carbohydrate          16
+2026-12-14 12:21:10 | INFO     | Nucleic acid          14
+2026-12-14 12:21:10 | INFO     | Gas, aerosol           8
+2026-12-14 12:21:10 | INFO     | Undefined              2
+2026-12-14 12:21:10 | INFO     | Molecules per source:
+2026-12-14 12:21:10 | INFO     | curation
+2026-12-14 12:21:10 | INFO     | Jev        507
+2026-12-14 12:21:10 | INFO     | PDB         42
+2026-12-14 12:21:10 | INFO     | REGEX       12
+2026-12-14 12:21:10 | INFO     | Uniprot      4
+2026-12-14 12:21:10 | INFO     | Molecules per model:
+2026-12-14 12:21:10 | INFO     | model_name
+2026-12-14 12:21:10 | INFO     | typesafe/jev-1.14    519
+2026-12-14 12:21:10 | INFO     | NaN                   46
+2026-12-14 12:21:10 | SUCCESS  | Classification duration: 0:04:34
+```
+
+More details in [docs/how_molecules_are_classified.md](docs/how_molecules_are_classified.md).
 
 ## Usage
 
@@ -370,6 +411,17 @@ uv run snakemake all --cores all --resources gpu=1                              
 >     --llm-config workflow/configs/llm_models.yaml \
 >     --gliner-config workflow/configs/gliner_models.yaml \
 >     --mdverse-config workflow/configs/mdverse_annotation.yaml
+> ```
+>
+> Each option is optional: give only the workflows to track. For example, for the LLM benchmark only:
+> ```sh
+> $ uv run workflow/check_progress.py --llm-config workflow/configs/llm_models.yaml
+> INFO     | Engine | Scenario                         | Model                    |      Done | Progress | Status
+> INFO     | --------------------------------------------------------------------------------------------------------
+> INFO     | LLM    | no_instructor_no_guidelines      | claude-fable-5.1         | 160 / 160 |     100% | ✅ Completed
+> INFO     | LLM    | no_instructor_no_guidelines      | gpt-6.1-sol              | 160 / 160 |     100% | ✅ Completed
+> ...
+> INFO     | LLM    | with_instructor_with_guidelines  | mistral-large-4-0        | 160 / 160 |     100% | ✅ Completed
 > ```
 
 All evaluation metrics, comparison plots, and performance charts across models and architectures can be analyzed and plotted using [notebooks/paper_tables_and_figures.ipynb](notebooks/paper_tables_and_figures.ipynb).

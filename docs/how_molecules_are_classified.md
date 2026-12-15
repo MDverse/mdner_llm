@@ -20,12 +20,11 @@ flowchart TD
     E -- "No match:<br/> 'cholesterol'" --> F
     E -- "Sequence:<br/> 'GIG…QQ'" --> F
 
-    F["<b>5. Ask an LLM</b><br/>classifies sequences + unmatched names with context (dataset descriptions)"]
+    F["<b>5. Ask an LLM or Jev</b><br/>classifies sequences + unmatched names with context (dataset descriptions)"]
     F --> G
 
     G{"<b>6. Category?</b><br/>Protein, Nucleic acid<br/>Lipid, Small molecule, Ion<br/>Carbohydrate, Material and polymer,<br/>Gas, aerosol, Undefined"}
-    G -- "Protein / sequence" --> G1["Save to DB"]
-    G -- Undefined --> G2["Left as is"]
+    G -- "Protein / Nucleic Acid / Undefined" --> G1["Save to DB"]
     G -- "Lipid, Small molecule, Ion,<br/>Carbohydrate, Material and polymer,<br/>Gas, aerosol" --> H
     G -. "Sequence classified as<br/>neither Protein nor Nucleic acid" .- W1["⚠ Warning: inconsistent category"]
     W1 --> M["Manual curation"]
@@ -50,26 +49,42 @@ flowchart TD
     classDef json fill:#f6f8fa,stroke:#8c959f,stroke-dasharray:4 3,color:#24292f,font-family:monospace,font-size:12px
     class A,B,C,F,H step
     class D,E,G dec
-    class D1,E1,E2,G1,G2 out
+    class D1,E1,E2,G1 out
     class W1,M warn
     class J1,J2,J3,J4 json
 ```
 
 ## Usage
 
-To characterize the molecules in our groundtruth annotations, run:
+To characterize the molecules in our groundtruth annotations, two kinds of classifiers are available, chosen with `--model` (see [4. LLM or Jev](#4-llm-or-jev)):
 
-```bash
+| Classifier | `--model` | Answer | Speed |
+|---|---|---|---|
+| LLM | Any chat model of [OpenRouter](https://openrouter.ai/models) | One category, and a justification (written in the log) | Depends on the model |
+| Jev | [Jev](https://openrouter.ai/docs/guides/community/jev) (`typesafe/jev-*`, e.g. `typesafe/jev-1.14`), a small decision model also available on [OpenRouter](https://openrouter.ai/models?q=jev) | Probability of "yes" for each category: the most probable one is kept | About 40x to 200x faster than an LLM |
+
+With an LLM, run:
+
+```sh
 uv run classify-molecules \
     --annotations-path data/groundtruth \
-    --db data/normalization/molecule_names_registry.json \
-    --model openai/gpt-6.1-terra
+    --db data/normalization/molecule_names_registry_llm.json \
+    --model openai/gpt-6.1-terra \
     --prompt-path docs/mol_classification_prompt.md
+```
+
+With Jev, run:
+
+```sh
+uv run classify-molecules \
+    --annotations-path data/groundtruth \
+    --db data/normalization/molecule_names_registry_jev.json \
+    --model typesafe/jev-1.14
 ```
 
 > [!NOTE]
 > - `OPENROUTER_API_KEY` must be in the `.env` file.
-> - `--prompt-path` changes the [prompt template](mol_classification_prompt.md).
+> - `--prompt-path` changes the [prompt template](mol_classification_prompt.md) (LLM only, Jev does not use it).
 > - The log is written in `logs/molecule_classification/<annotations-path>_<timestamp>` (e.g. `logs/molecule_classification/groundtruth_2026-12-02.log`).
 
 ### Output
@@ -113,8 +128,9 @@ A field is only written when it is known. `curation` tells how the molecule was 
 |---|---|---|
 | `PDB` | The name is a PDB ID found in the [RCSB PDB](https://www.rcsb.org/) | |
 | `Uniprot` | The name is a UniProt ID found in [UniProt](https://www.uniprot.org/) | |
-| `REGEX` | The name is a sequence (always with `LLM`) | `model_name` |
+| `REGEX` | The name is a sequence (always with `LLM` or `Jev`) | `model_name` |
 | `LLM` | Category given by the LLM | `model_name` |
+| `Jev` | Category given by Jev | `model_name` |
 | `Chebi` | Name found in [ChEBI](https://www.ebi.ac.uk/chebi/) | `chebi_id` |
 | `Pubchem` | Name found in [PubChem](https://pubchem.ncbi.nlm.nih.gov/) | `pubchem_id`, and `chebi_id` if PubChem links one |
 | `manual` | Corrected by hand | |
@@ -184,13 +200,30 @@ A molecule is found if its name is a name of the database, or that name + `s` (`
 
 A name can have the right shape by chance, so the ID must also exist in the PDB or UniProt API. If the API is unreachable, the molecule is **skipped** and classified at the next run: an ID must not be sent to the LLM.
 
-### 4. LLM
+### 4. LLM or Jev
 
-All the other molecule names go to the LLM, with the text of at most 5 datasets that mention them as a **context** (to keep the prompt short). The answer must follow the schema [`MoleculeCategory`](../src/mdner_llm/models/molecule_category.py): a `justification` first (so the LLM reasons before choosing), then a `category`. [Instructor](https://python.useinstructor.com/) asks again up to 3 times if the answer is invalid. If the LLM or the API still fails, the molecule is `Undefined`.
+All the other molecule names go to the model given by `--model`. Any `typesafe/jev*` model is Jev, any other is an LLM.
+
+#### LLM
+
+All the other molecule names go to the LLM, with the text of at most 5 datasets that mention them as a **context** (to keep the prompt short). The answer must follow the schema [`MoleculeCategory`](../src/mdner_llm/models/molecule_category.py): a `justification` first (so the LLM reasons before choosing), then a `category`. [Instructor](https://python.useinstructor.com/) asks again up to 3 times if the answer is invalid. If the LLM or the API still fails, the molecule is not saved and is classified again at the next run.
 
 The prompt asks for `Undefined` when the entity is not a molecule, when the descriptions are not enough, or when it is an **acronym with several meanings** (`PC`: phosphatidylcholine or polycarbonate). The database keeps one category per name for all the datasets, so the LLM must not choose from one context only.
 
-### 5. Regex for Sequences (checked also by the LLM)
+#### Jev
+
+[Jev](https://openrouter.ai/typesafe/jev-1.14) is a **decision model**, not a chat model: it does not write text, it gives a probability to each category and returns the most probable one. It is called with the [OpenRouter Decisions API](https://openrouter.ai/docs/guides/features/decisions) (one `choice` question). The options are the categories of [`CATEGORY_DEFINITIONS`](../src/mdner_llm/models/molecule_category.py) with their definitions, and the context is the same as for the LLM (at most 5 dataset descriptions).
+
+Example of answer for `POPC`:
+
+```json
+{"type": "choice", "choice": "Lipid", "confidence": 1,
+ "probabilities": {"Protein": 0, "Lipid": 1, "Small molecule": 0, "Ion": 0, "...": 0}}
+```
+
+The probabilities are written in the log (`DEBUG`), like the justification of the LLM. As for the LLM, if the API fails or Jev refuses to answer, the molecule is not saved and is classified again at the next run. Jev is faster and cheaper than an LLM (8 molecules: 4 s instead of 13 s with `google/gemma-4-31b-it`, $0.042 per million input tokens), but gives no justification.
+
+### 5. Regex for Sequences (checked also by the model)
 
 Sequences are recognized by regex, but their category is still given by the LLM. The regex is only used to check it.
 
@@ -199,7 +232,7 @@ Sequences are recognized by regex, but their category is still given by the LLM.
 - **Nucleic acid or protein?** `A`, `C`, `G`, `T` are both nucleotides and amino acids. `GCATGCATG` matches the nucleic acid regex, but it can be a peptide (Gly-Cys-Ala-Thr…). Only the dataset text tells which one it is.
 - **Not a sequence at all:** a long name in upper case can match by chance (a code, an acronym).
 
-The LLM reads the descriptions of the datasets, so it decides. The regex is still a useful safety net: a sequence can only be `Protein` or `Nucleic acid`, so an LLM answer like `Small molecule` for `RKIRRKFKK-NH2` is surely wrong.
+The model has the descriptions of the datasets, so it decides. The regex is still a useful safety net: a sequence can only be `Protein` or `Nucleic acid`, so an LLM answer like `Small molecule` for `RKIRRKFKK-NH2` is surely wrong.
 
 The regexes:
 
@@ -224,7 +257,8 @@ Only for the categories other than `Protein` and `Nucleic acid`: a protein name 
 ### 7. Save
 
 - **After each new molecule**, so nothing is lost if the script stops.
-- **`Undefined` molecules are not saved:** they are classified again at the next run.
+- **`Undefined` molecules are saved too**, with a warning for manual review.
+- **Failed model calls are not saved** (API error, or Jev refuses to answer): the molecule is classified again at the next run.
 
 ## Manual review
 
@@ -232,8 +266,8 @@ The log gives what to check:
 
 - `WARNING`: `Undefined` molecules (with the dataset URL in `DEBUG`), and sequences classified differently from their regex.
 - `ERROR`: sequences classified in a non-sequence category and for unreachable PDB/Uniprot APIs.
-- `DEBUG`: the justification of the LLM for each molecule.
-- At the end: number of molecules added, per source (`LLM`, `PDB`, `Uniprot`, `REGEX`) and per category.
+- `DEBUG`: the justification of the LLM, or the probabilities of Jev, for each molecule.
+- At the end: number of molecules added, per source (`LLM`, `Jev`, `PDB`, `Uniprot`, `REGEX`) and per category.
 
 To fix a molecule, edit the JSON and add `"manual"` to its `curation`.
 
