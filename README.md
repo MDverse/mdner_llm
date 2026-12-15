@@ -371,6 +371,31 @@ uv run snakemake all --cores all --resources gpu=1                              
 >     --gliner-config workflow/configs/gliner_models.yaml \
 >     --mdverse-config workflow/configs/mdverse_annotation.yaml
 > ```
+>
+> Example output:
+> ```text
+> ===============================================================================================================================
+> Check Pipeline Progress
+> 2026-12-16_00h29m:38s
+> ===============================================================================================================================
+> Engine | Scenario                         | Model                               |            Done | Progress | Status
+> -------------------------------------------------------------------------------------------------------------------------------
+> LLM    | no_instructor_no_guidelines      | anthropic/claude-fable-5.2          |       160 / 160 |     100% | ✅ Completed
+> LLM    | with_instructor_with_guidelines  | anthropic/claude-fable-5.           |       160 / 160 |     100% | ✅ Completed
+> -------------------------------------------------------------------------------------------------------------------------------
+> LLM    | with_instructor_with_guidelines  | anthropic/claude-opus-5.5           |       160 / 160 |     100% | ✅ Completed
+> LLM    | with_instructor_with_guidelines  | openai/gpt-6.1-sol                  |        80 / 160 |      50% | ⏳ In progress
+> -------------------------------------------------------------------------------------------------------------------------------
+> GLiNER | zero-shot                        | ihor/gliner-biomed-large-v1.0       |       160 / 160 |     100% | ✅ Completed
+> GLiNER | zero-shot                        | fastino/gliner2-large-v1            |       160 / 160 |     100% | ✅ Completed
+> -------------------------------------------------------------------------------------------------------------------------------
+> GLiNER | fine-tuned                       | fastino/gliner2-large-v1-finetuned  |         0 / 160 |       0% | ❌ Not started
+> -------------------------------------------------------------------------------------------------------------------------------
+> GLiNER | MDverse annotation (CPU)         | gliner2.5-base-finetuned            |   3,742 / 3,742 |     100% | ✅ Completed
+> LLM    | MDverse annotation (API)         | qwen/qwen4-35b-a3b                  |       0 / 3,742 |       0% | ❌ Not started
+> ===============================================================================================================================
+> ```
+
 
 All evaluation metrics, comparison plots, and performance charts across models and architectures can be analyzed and plotted using [notebooks/paper_tables_and_figures.ipynb](notebooks/paper_tables_and_figures.ipynb).
 
