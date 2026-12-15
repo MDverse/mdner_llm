@@ -140,7 +140,7 @@ def extraction_settings(wildcards) -> dict:
 
 rule extract_entities:
     input:
-        texts_files=TEXT_FILES,
+        texts_files=ancient(TEXT_FILES),
         prompt=config["prompt_path"],
         examples=config["examples_path"],
     output:
