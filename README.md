@@ -129,7 +129,7 @@ A list of entities per category can be found in [notebooks/explore_entities_from
 
 ```sh
 $ uv run classify-molecules --annotations-path data/groundtruth --db data/normalization/molecule_names_registry.json --model typesafe/jev-1.14
-2026-12-14 12:16:36 | INFO     | Loaded molecules database from data/normalization/molecule_names_registry_jev_new.json.
+2026-12-14 12:16:36 | INFO     | Loaded molecules database from data/normalization/molecule_names_registry.json.
 2026-12-14 12:16:36 | INFO     | 0 molecules already classified.
 2026-12-14 12:16:36 | INFO     | Collecting entities from data/groundtruth.
 2026-12-14 12:16:36 | INFO     | Found 160 JSON files.
