@@ -336,6 +336,30 @@
     "openrouter_link": "https://openrouter.ai/thinkingmachines/inkling-2-mini"
   },
   {
+    "id": "openai/gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "size_in_B": {
+      "active": null,
+      "all": null
+    },
+    "open_weight": false,
+    "architecture": "Decoder",
+    "release_date": "2026-12-11",
+    "openrouter_link": "https://openrouter.ai/openai/gpt-6.3-astra"
+  },
+  {
+    "id": "deepseek/deepseek-v4.1-flash-1214",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "size_in_B": {
+      "active": 16,
+      "all": 552
+    },
+    "open_weight": true,
+    "architecture": "MoE encoder-Decoder",
+    "release_date": "2026-12-14",
+    "openrouter_link": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+  },
+  {
     "id": "urchade/gliner_base",
     "name": "GLiNER base",
     "size_in_B": {
