@@ -2171,8 +2171,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:28364",
-    "date": "2026-12-14T12:16:43"
+    "date": "2026-12-14T12:16:43",
+    "chebi_id": "CHEBI:28364"
   },
   {
     "name": "CER160",
@@ -2265,8 +2265,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:65211",
-    "date": "2026-12-14T12:17:24"
+    "date": "2026-12-14T12:17:24",
+    "chebi_id": "CHEBI:65211"
   },
   {
     "name": "DLiPC",
@@ -2342,8 +2342,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:73127",
-    "date": "2026-12-14T12:17:33"
+    "date": "2026-12-14T12:17:33",
+    "chebi_id": "CHEBI:73127"
   },
   {
     "name": "DPPS",
@@ -2496,8 +2496,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:64583",
-    "date": "2026-12-14T12:18:39"
+    "date": "2026-12-14T12:18:39",
+    "chebi_id": "CHEBI:64583"
   },
   {
     "name": "SM16",
@@ -2507,8 +2507,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:78646",
-    "date": "2026-12-14T12:18:40"
+    "date": "2026-12-14T12:18:40",
+    "chebi_id": "CHEBI:78646"
   },
   {
     "name": "azelaoyl",
@@ -2762,8 +2762,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:2679",
-    "date": "2026-12-14T12:16:54"
+    "date": "2026-12-14T12:16:54",
+    "chebi_id": "CHEBI:2679"
   },
   {
     "name": "BH4",
@@ -2887,8 +2887,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:178725",
-    "date": "2026-12-14T12:17:36"
+    "date": "2026-12-14T12:17:36",
+    "chebi_id": "CHEBI:178725"
   },
   {
     "name": "FAD",
@@ -3107,8 +3107,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:15377",
-    "date": "2026-12-14T12:18:42"
+    "date": "2026-12-14T12:18:42",
+    "chebi_id": "CHEBI:15377"
   },
   {
     "name": "TMAO",
@@ -3647,6 +3647,15 @@
     "chebi_id": "CHEBI:45296"
   },
   {
+    "name": "n-isopropylacrylamide",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-14T23:51:17",
+    "pubchem_id": "16637"
+  },
+  {
     "name": "n-octacosane",
     "category": "Small molecule",
     "curation": [
@@ -3965,8 +3974,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:17996",
-    "date": "2026-12-14T12:17:14"
+    "date": "2026-12-14T12:17:14",
+    "chebi_id": "CHEBI:17996"
   },
   {
     "name": "Fe(II)",
@@ -4020,8 +4029,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:18420",
-    "date": "2026-12-14T12:18:02"
+    "date": "2026-12-14T12:18:02",
+    "chebi_id": "CHEBI:18420"
   },
   {
     "name": "NA",
@@ -4031,8 +4040,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:29101",
-    "date": "2026-12-14T12:18:04"
+    "date": "2026-12-14T12:18:04",
+    "chebi_id": "CHEBI:29101"
   },
   {
     "name": "NH3+",
@@ -4127,6 +4136,15 @@
     ],
     "model_name": "typesafe/jev-1.14",
     "date": "2026-12-14T12:18:14"
+  },
+  {
+    "name": "Organic Structure-Directing Agents",
+    "category": "Ion",
+    "curation": [
+      "Jev"
+    ],
+    "model_name": "typesafe/jev-1.14",
+    "date": "2026-12-16T00:08:43"
   },
   {
     "name": "alkylammonium",
@@ -4449,8 +4467,8 @@
       "Chebi"
     ],
     "model_name": "typesafe/jev-1.14",
-    "chebi_id": "CHEBI:132889",
-    "date": "2026-12-14T12:17:51"
+    "date": "2026-12-14T12:17:51",
+    "chebi_id": "CHEBI:132889"
   },
   {
     "name": "P3HT",
@@ -4579,6 +4597,14 @@
     "chebi_id": "CHEBI:39024"
   },
   {
+    "name": "copper",
+    "category": "Material, polymer",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-15T23:51:29"
+  },
+  {
     "name": "cu(111)",
     "category": "Material, polymer",
     "curation": [
@@ -4619,15 +4645,6 @@
     "model_name": "typesafe/jev-1.14",
     "date": "2026-12-14T12:19:49",
     "chebi_id": "CHEBI:132889"
-  },
-  {
-    "name": "n-isopropylacrylamide",
-    "category": "Small molecule",
-    "curation": [
-      "Manual"
-    ],
-    "date": "2026-12-14T23:51:17",
-    "pubchem_id": "16637"
   },
   {
     "name": "neon clathrate",
@@ -5114,14 +5131,6 @@
     "model_name": "typesafe/jev-1.14",
     "date": "2026-12-14T12:20:32",
     "chebi_id": "CHEBI:33310"
-  },
-  {
-    "name": "copper",
-    "category": "Material, polymer",
-    "curation": [
-      "Manual"
-    ],
-    "date": "2026-12-15T23:51:29"
   },
   {
     "name": "1AFO",
