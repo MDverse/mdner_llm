@@ -419,14 +419,12 @@ def load_models_metadata(metadata_path: str | Path) -> pd.DataFrame:
         One row per model id with "Size (B)", "Release Date" and
         "Architecture" columns.
     """
-    with Path(metadata_path).open(encoding="utf-8") as file:
-        models = json.load(file)
+    models = json.loads(Path(metadata_path).read_text(encoding="utf-8"))
 
     def format_size(size: dict | None) -> str:
-        # Unknown size (e.g. proprietary models).
         if not size or size.get("all") is None:
-            return "-"
-        # Show active parameters for mixture-of-experts models.
+            return "-"  # Unknown size (e.g. proprietary models)
+        # Show active parameters for mixture-of-experts models
         if size.get("active") not in (None, size["all"]):
             return f"{size['all']:g} ({size['active']:g} active)"
         return f"{size['all']:g}"
@@ -451,25 +449,22 @@ def format_mean_std(mean: float, std: float, mean_format: str = "{:.2f}") -> str
     """
     if pd.isna(mean):
         return "-"
-    if pd.isna(std):
-        return mean_format.format(mean)
-    return f"{mean_format.format(mean)} ± {std:.3f}"
+    text = mean_format.format(mean)
+    return text if pd.isna(std) else f"{text} ± {std:.3f}"
 
 
-def size_sort_key(column: pd.Series) -> pd.Series:
-    """Sort "Size (B)" on the total size, e.g. "816 (42 active)" -> 816.
-
-    Other columns are sorted as they are. Unknown sizes ("-") become NaN
-    and are placed last.
+def format_hhmmss(seconds: float) -> str:
+    """Format a duration in seconds as "hh:mm:ss".
 
     Returns
     -------
-    pd.Series
-        Values used for sorting.
+    str
+        Formatted duration, "-" when missing.
     """
-    if column.name != "Size (B)":
-        return column
-    return pd.to_numeric(column.str.split(" ").str[0], errors="coerce")
+    if pd.isna(seconds):
+        return "-"
+    hours, minutes = int(seconds // 3600), int(seconds % 3600 // 60)
+    return f"{hours:02d}:{minutes:02d}:{int(seconds % 60):02d}"
 
 
 def display_benchmark_table(
@@ -490,81 +485,29 @@ def display_benchmark_table(
     Styler
         A pandas Styler object representing the formatted benchmark table.
     """
-    # Read CSV path or copy DataFrame input.
     raw_df = (
         pd.read_csv(file_path_or_df)
         if isinstance(file_path_or_df, str)
         else file_path_or_df.copy()
     )
-    # Filter consensus models
     if without_consensus:
-        # Remove models starting with consensus.
+        # Keep single runs at T = 1 only, without the "(T = 1)" suffix
         raw_df = raw_df[~raw_df["name"].str.startswith("consensus_", na=False)]
-        # Strip (T = 1) label from model names.
         raw_df["name"] = raw_df["name"].str.replace(" (T = 1)", "", regex=False)
-        # Exclude all remaining models containing any temperature tag.
-        raw_df = raw_df[~raw_df["name"].str.contains(r"\(T\s*=", regex=True, na=False)]
-    # Filter category rows and drop duplicate evaluations keeping last record.
-    cat_df = (
-        raw_df[raw_df["category"] == category]
-        .drop_duplicates(subset=["name"], keep="last")
-        .copy()
-    )
-    # Add macro F1 (mean and std over runs) to the rows of each model.
-    macro_df = (
-        raw_df[raw_df["category"] == "OVERALL_MACRO"]
-        .drop_duplicates(subset=["name"], keep="last")
-        .set_index("name")
-    )
+        raw_df = raw_df[~raw_df["name"].str.contains(r"\(T\s*=", na=False)]
+    last_rows = raw_df.drop_duplicates(subset=["name", "category"], keep="last")
+    cat_df = last_rows[last_rows["category"] == category].copy()
+    macro_df = last_rows[last_rows["category"] == "OVERALL_MACRO"].set_index("name")
     cat_df["macro_f1"] = cat_df["name"].map(macro_df["f1"])
     cat_df["macro_f1_std"] = cat_df["name"].map(macro_df["f1_std"])
-    # Scale inference time and reformat into total hours, minutes, and seconds.
-    sec = pd.to_timedelta(
+
+    # Extrapolate time and cost from the benchmark texts to the MDverse corpus
+    scale = target_nb_texts / base_nb_texts
+    time_s = pd.to_timedelta(
         cat_df["inference_time_total_(hh:mm:ss)"]
-    ).dt.total_seconds() * (target_nb_texts / base_nb_texts)
-    # Build consolidated display DataFrame with direct estimates.
-    table_df = pd.DataFrame(
-        {
-            "Model": cat_df["name"],
-            "Number of Runs": cat_df["number_of_runs"],
-            "Valid Format (%)": cat_df["correct_format_(%)"],
-            "Hallucinations (%)": cat_df["hallucinations_(%)"],
-            "Precision": cat_df["precision"],
-            "Recall": cat_df["recall"],
-            "Micro F1": cat_df["f1"],
-            "Macro F1": cat_df["macro_f1"],
-            "Inference Time (hh:mm:ss)": cat_df["inference_time_total_(hh:mm:ss)"],
-            "Inference Cost ($)": cat_df["cost_total_($)"],
-            f"MDverse Inference Time Estimation (n = {target_nb_texts})": sec.apply(
-                lambda s: (
-                    (
-                        f"{int(s // 3600):02d}:{int((s % 3600) // 60):02d}:"
-                        f"{int(s % 60):02d}"
-                    )
-                    if pd.notna(s)
-                    else "-"
-                )
-            ),
-            f"MDverse Inference Cost Estimation (n = {target_nb_texts})": cat_df[
-                "cost_total_($)"
-            ]
-            * (target_nb_texts / base_nb_texts),
-        }
-    )
-    # Insert model metadata columns right after the model name.
-    if metadata_path is not None:
-        meta_df = load_models_metadata(metadata_path)
-        for position, column in enumerate(meta_df.columns, start=1):
-            table_df.insert(
-                position, column, table_df["Model"].map(meta_df[column]).fillna("-")
-            )
-    # Sort on numeric means, before the "mean ± std" columns become strings.
-    table_df = table_df.sort_values(
-        by=sort_by, ascending=is_ascending, key=size_sort_key
-    )
-    # table_df keeps the index of cat_df, so .loc gives the rows in table order.
-    sorted_cat_df = cat_df.loc[table_df.index]
-    # Display column: (column in cat_df, mean format).
+    ).dt.total_seconds()
+    estimation = f"MDverse Inference {{}} Estimation (n = {target_nb_texts})"
+    # Display column: (column in cat_df, mean format), shown as "mean ± std"
     mean_std_columns = {
         "Valid Format (%)": ("correct_format_(%)", "{:.0f}"),
         "Hallucinations (%)": ("hallucinations_(%)", "{:.0f}"),
@@ -573,24 +516,47 @@ def display_benchmark_table(
         "Micro F1": ("f1", "{:.2f}"),
         "Macro F1": ("macro_f1", "{:.2f}"),
     }
-    # Replace each mean by "mean ± std" (or the mean alone without std).
-    for column, (source_column, mean_format) in mean_std_columns.items():
-        table_df[column] = [
-            format_mean_std(mean, std, mean_format)
-            for mean, std in zip(
-                sorted_cat_df[source_column],
-                sorted_cat_df[f"{source_column}_std"],
-                strict=True,
+    table_df = pd.DataFrame(
+        {
+            "Model": cat_df["name"],
+            "Number of Runs": cat_df["number_of_runs"],
+            **{col: cat_df[src] for col, (src, _) in mean_std_columns.items()},
+            "Inference Time (hh:mm:ss)": cat_df["inference_time_total_(hh:mm:ss)"],
+            "Inference Cost ($)": cat_df["cost_total_($)"],
+            estimation.format("Time"): (time_s * scale).map(format_hhmmss),
+            estimation.format("Cost"): cat_df["cost_total_($)"] * scale,
+        }
+    )
+    if metadata_path is not None:
+        # Metadata columns right after the model name
+        meta_df = load_models_metadata(metadata_path)
+        for position, column in enumerate(meta_df.columns, start=1):
+            table_df.insert(
+                position, column, table_df["Model"].map(meta_df[column]).fillna("-")
             )
-        ]
-    # Center alignment and style table.
+    # Sort on numeric values ("816 (42 active)" -> 816), then format mean ± std
+    table_df = table_df.sort_values(
+        by=sort_by,
+        ascending=is_ascending,
+        key=lambda col: (
+            pd.to_numeric(col.str.split(" ").str[0], errors="coerce")
+            if col.name == "Size (B)"
+            else col
+        ),
+    )
+    for col, (src, mean_format) in mean_std_columns.items():
+        # Series indexed like cat_df, so values align with the sorted rows
+        table_df[col] = pd.Series(
+            [
+                format_mean_std(mean, std, mean_format)
+                for mean, std in zip(cat_df[src], cat_df[f"{src}_std"], strict=True)
+            ],
+            index=cat_df.index,
+        )
     return (
         table_df.reset_index(drop=True)
         .style.format(
-            {
-                "Inference Cost ($)": "{:.2f}",
-                f"MDverse Inference Cost Estimation (n = {target_nb_texts})": "{:.2f}",
-            },
+            {"Inference Cost ($)": "{:.2f}", estimation.format("Cost"): "{:.2f}"},
             na_rep="-",
         )
         .set_properties(**{"text-align": "center"})

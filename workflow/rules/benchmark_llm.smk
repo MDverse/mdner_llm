@@ -23,12 +23,10 @@ from mdner_llm.common import sanitize_filename
 # CONFIGURATION
 # ==============================================================================
 configfile: "workflow/configs/llm_models.yaml"
-# List of texts to extract entities from, in JSON format (one text per file).
-ALL_TEXT_FILES = [
+# Texts to extract entities from (one JSON file per text), limited to max_samples.
+TEXT_FILES = [
     str(path) for path in sorted(Path(config["texts_path"]).glob("*.json"))
-]
-# Limit the number of texts to extract. 
-TEXT_FILES = ALL_TEXT_FILES[: config.get("max_samples", len(ALL_TEXT_FILES))]
+][: config.get("max_samples")]
 # Sleep time between API calls, in seconds.
 # This is to avoid hitting the rate limit of the LLM API.
 API_SLEEP = config.get("api_sleep_delay", 5)
@@ -122,20 +120,13 @@ def extraction_settings(wildcards) -> dict:
       for the determinism runs. Temperature 1.
     - consensus_raw/temp_{T}: best strategy at temperature T.
     """
+    settings = {"framework": "instructor", "guidelines": config["guidelines_path"]}
     if wildcards.raw_dir == "consensus_raw":
-        return {
-            "framework": "instructor",
-            "guidelines": config["guidelines_path"],
-            "temperature": wildcards.combo.removeprefix("temp_"),
-        }
-    # Remove the "_run{N}" suffix to get the strategy name, 
+        return {**settings, "temperature": wildcards.combo.removeprefix("temp_")}
+    # Strategy name without the "_run{N}" suffix,
     # e.g. "with_instructor_with_guidelines_run2" -> "with_instructor_with_guidelines".
-    strategy = config["benchmark_strategies"].get(re.sub(r"_run\d+$", "", wildcards.combo), {})
-    return {
-        "framework": strategy.get("framework", "instructor"),
-        "guidelines": strategy.get("guidelines", config["guidelines_path"]),
-        "temperature": "1",
-    }
+    strategy = re.sub(r"_run\d+$", "", wildcards.combo)
+    return {**settings, **config["benchmark_strategies"].get(strategy, {}), "temperature": "1"}
 
 
 rule extract_entities:
@@ -148,9 +139,7 @@ rule extract_entities:
     params:
         out_dir="results/llm/inferences/{raw_dir}/{combo}/{model_safe}",
         model=lambda wildcards: ALL_MODELS[wildcards.model_safe],
-        framework=lambda wildcards: extraction_settings(wildcards)["framework"],
-        guidelines=lambda wildcards: extraction_settings(wildcards)["guidelines"],
-        temperature=lambda wildcards: extraction_settings(wildcards)["temperature"],
+        settings=extraction_settings,
         sleep_time=API_SLEEP,
     shell:
         """
@@ -166,10 +155,10 @@ rule extract_entities:
                 --text-path "$file" \
                 --model "{params.model}" \
                 --prompt-path {input.prompt} \
-                --guidelines-path {params.guidelines} \
+                --guidelines-path {params.settings[guidelines]} \
                 --examples-path {input.examples} \
-                --framework {params.framework} \
-                --temperature {params.temperature} \
+                --framework {params.settings[framework]} \
+                --temperature {params.settings[temperature]} \
                 --output-dir {params.out_dir}
         done
         sleep {params.sleep_time}
@@ -277,7 +266,7 @@ rule normalize_consensus:
     output:
         norm_dir=directory("results/llm/inferences_normalized/consensus/{group}/{setup}/th_{threshold}"),
     params:
-        inferences_dir="results/llm/inferences/consensus_aggregated/{group}/{setup}/th_{threshold}",
+        inferences_dir=lambda wildcards, input: input.inferences_dir,
         norm_model=config["normalization_model"],
         sleep_time=API_SLEEP,
     resources:
@@ -421,26 +410,20 @@ def format_seconds_to_hhmmss(seconds: float | int | None) -> str | None:
     """Format total seconds into HH:MM:SS without truncating days."""
     if pd.isna(seconds):
         return pd.NA
-    total_sec = int(seconds)
-    return f"{total_sec // 3600:02d}:{total_sec % 3600 // 60:02d}:{total_sec % 60:02d}"
+    hours, rest = divmod(int(seconds), 3600)
+    return f"{hours:02d}:{rest // 60:02d}:{rest % 60:02d}"
 
 
 def upsert(path: Path, new_df: pd.DataFrame, scenario: str, combo: str, model_safe: str) -> pd.DataFrame:
     """Replace the rows of one evaluation in a CSV or Parquet table, and save it."""
-    new_df = new_df.assign(scenario=scenario, combo=combo, model_safe=model_safe)
+    keys = {"scenario": scenario, "combo": combo, "model_safe": model_safe}
+    new_df = new_df.assign(**keys)
     is_csv = path.suffix == ".csv"
     if path.exists():
         old_df = pd.read_csv(path) if is_csv else pd.read_parquet(path)
-        is_same_evaluation = (
-            (old_df["scenario"] == scenario)
-            & (old_df["combo"] == combo)
-            & (old_df["model_safe"] == model_safe)
-        )
+        is_same_evaluation = (old_df[list(keys)] == pd.Series(keys)).all(axis=1)
         new_df = pd.concat([old_df[~is_same_evaluation], new_df], ignore_index=True)
-    if is_csv:
-        new_df.to_csv(path, index=False)
-    else:
-        new_df.to_parquet(path, index=False)
+    (new_df.to_csv if is_csv else new_df.to_parquet)(path, index=False)
     return new_df
 
 
@@ -475,9 +458,7 @@ def average_repeated_runs(models_df: pd.DataFrame, summary_df: pd.DataFrame) -> 
         stats_df.reset_index(), on=["model_safe", "category"], how="left"
     )
     base_df.index = models_df.index[is_base]  # merge resets the index
-    base_df["inference_time_total_(hh:mm:ss)"] = base_df["inference_time_total_(s)"].apply(
-        format_seconds_to_hhmmss
-    )
+    base_df["inference_time_total_(hh:mm:ss)"] = base_df["inference_time_total_(s)"].map(format_seconds_to_hhmmss)
     other_df = models_df[~is_base].assign(number_of_runs=1)
     # Keep the original row order (display functions keep the last duplicate).
     return pd.concat([base_df, other_df]).sort_index()
