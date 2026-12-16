@@ -91,7 +91,7 @@
       "all": 552
     },
     "open_weight": true,
-    "architecture": "MoE encoder-Decoder",
+    "architecture": "MoE Decoder",
     "release_date": "2026-10-17",
     "openrouter_link": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
   },
@@ -355,7 +355,7 @@
       "all": 552
     },
     "open_weight": true,
-    "architecture": "MoE encoder-Decoder",
+    "architecture": "MoE Decoder",
     "release_date": "2026-12-14",
     "openrouter_link": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
   },
