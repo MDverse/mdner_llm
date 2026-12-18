@@ -37,6 +37,14 @@ benchmark_models:
   - "deepseek/deepseek-v4.1-flash-1017"
   - "minimax/minimax-m3.1-flash"
   - "mistralai/mistral-large-4-0"
+  - "qwen/qwen4-35b-a3b"
+  - "google/gemini-4-neon"
+  - "anthropic/claude-fable-5.2"
+  - "openai/gpt-6.3-astra"
+  - "amazon/ergo-1.0"
+  - "deepseek/deepseek-v4.1-flash-1214"
+  - "z-ai/glm-5.4"
+  
 
 # --- Scenario 2: Benchmark SoT LLM models ---
 full_eval_models:
@@ -81,6 +89,18 @@ determinism_models:
   - "google/gemini-3.8-flash"
   - "openai/gpt-6.1-terra"
   - "deepseek/deepseek-v4.1-flash-1017"
+  - "qwen/qwen4-35b-a3b"
+  - "google/gemini-4-neon"
+  - "anthropic/claude-fable-5.2"
+  - "openai/gpt-6.3-astra"
+  - "moonshotai/kimi-k3.1-pro"
+  - "amazon/ergo-1.0"
+  - "deepseek/deepseek-v4.1-flash-1214"
+  - "z-ai/glm-5.4"
+  - "meta-llama/llama-3.1-8b-instruct"
+  - "mistralai/mistral-large-4-0"
+  - "nvidia/nemotron-3-ultra-550b-a55b"
+
 # Total number of runs (including the Scenario 2 run)
 determinism_nb_runs: 5
 
