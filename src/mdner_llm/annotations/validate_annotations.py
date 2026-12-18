@@ -286,20 +286,23 @@ def validate_all_annotations_from_dir(
 
 
 @click.command()
-@click.option("--json-path", type=click.Path(exists=True))
-@click.option("--inferences-dir", type=click.Path(exists=True))
-def run_main_from_cli(json_path: str | None, inferences_dir: str | None):
+@click.option(
+    "--annotations-path",
+    type=click.Path(exists=True),
+    required=True,
+    help="JSON annotation file, or directory of JSON annotation files.",
+)
+def run_main_from_cli(annotations_path: str):
     """Run the annotation validation from the command line."""
-    if json_path:
-        # Initialize logger
-        logger = create_logger()
-        logger.info(f"Validating annotations in {json_path}...")
-        validate_annotations(json_path, logger)
-        logger.success(f"Sorted entities saved to {json_path} successfully.")
-    if inferences_dir:
+    if Path(annotations_path).is_dir():
         timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
         log_path = f"logs/validate_annotations_{timestamp}.log"
-        validate_all_annotations_from_dir(inferences_dir, log_path=log_path)
+        validate_all_annotations_from_dir(annotations_path, log_path=log_path)
+    else:
+        logger = create_logger()
+        logger.info(f"Validating annotations in {annotations_path}...")
+        validate_annotations(annotations_path, logger)
+        logger.success(f"Sorted entities saved to {annotations_path} successfully.")
 
 
 if __name__ == "__main__":

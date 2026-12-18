@@ -216,3 +216,4 @@ data/mdverse/
 
 # Keep tracking data directory files
 !data/
+data/normalization/molecule_names_registry_llm.json
