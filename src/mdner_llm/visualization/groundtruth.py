@@ -20,6 +20,26 @@ from mdner_llm.annotations.categories import CATEGORIES
 from mdner_llm.annotations.create_embeddings import get_or_create_embeddings
 from mdner_llm.visualization.colors import COLORS
 
+# Compact panels with large fonts, readable once three are placed side by side.
+PANEL_FIGSIZE = (5, 4)
+PANEL_RC = {
+    "font.size": 12,
+    "axes.titlesize": 13,
+    "axes.labelsize": 12,
+    "xtick.labelsize": 11,
+    "ytick.labelsize": 11,
+    "legend.fontsize": 10,
+}
+# Fixed axes box (fractions of the figure) so that every panel has the same
+# plot area and the same image size; save these panels without bbox="tight".
+PANEL_MARGINS = {"left": 0.16, "right": 0.97, "bottom": 0.16, "top": 0.84}
+STATS_BOX = {
+    "boxstyle": "round,pad=0.4",
+    "facecolor": "whitesmoke",
+    "edgecolor": "lightgrey",
+    "alpha": 0.8,
+}
+
 
 def plot_entity_counts_by_category(
     df: pd.DataFrame,
@@ -176,6 +196,7 @@ def plot_per_doc_entity_counts(
     return fig
 
 
+@plt.rc_context(PANEL_RC)
 def plot_categories_per_text_distribution(
     df: pd.DataFrame,
     output_path: Path | None = None,
@@ -224,7 +245,8 @@ def plot_categories_per_text_distribution(
         .fillna(0)
     )
     # Render stacked bar chart showing category compositions per text diversity tier.
-    fig, ax = plt.subplots(figsize=(10, 5))
+    fig, ax = plt.subplots(figsize=PANEL_FIGSIZE)
+    fig.subplots_adjust(**PANEL_MARGINS)
     pivot.plot(
         kind="bar",
         stacked=True,
@@ -240,22 +262,27 @@ def plot_categories_per_text_distribution(
             ax.text(idx, total + 0.2, str(total), ha="center", va="bottom")
     # Configure plot labels and layout attributes.
     ax.set(
-        title=f"Category diversity per document ({n_texts} texts / "
-        f"{n_cats} total categories)",
-        xlabel="Number of distinct categories per document",
+        title=f"Category diversity per document\n({n_texts} texts / "
+        f"{n_cats} categories)",
+        xlabel="Distinct categories per document",
         ylabel="Number of documents",
     )
     ax.tick_params(axis="x", rotation=0)
-    ax.legend(title="Categories", loc="upper left")
+    # Two-column legend, short enough to stay above the bars.
+    ax.legend(loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.2)
+    ax.set_ylim(top=ax.get_ylim()[1] * 1.25)
     # Save the plot.
     if output_path:
-        fig.savefig(output_path, bbox_inches="tight", dpi=500)
+        fig.savefig(output_path, dpi=350)
         logger.success(
             f"Saved categories per text distribution plot in '{output_path}'."
         )
+    # Closed so that Jupyter only shows the returned figure, once.
+    plt.close(fig)
     return fig
 
 
+@plt.rc_context(PANEL_RC)
 def plot_text_length_distribution(
     texts_dict: dict[str, str],
     output_path: Path | None = None,
@@ -279,10 +306,11 @@ def plot_text_length_distribution(
     for doc_name, word_count in counts[(counts < 10) | (counts > 500)].items():
         logger.warning(f"Outlier text length in '{doc_name}': {word_count} words")
     # Initialize and populate histogram plot.
-    fig, axis = plt.subplots(figsize=(10, 5))
+    fig, axis = plt.subplots(figsize=PANEL_FIGSIZE)
+    fig.subplots_adjust(**PANEL_MARGINS)
     axis.hist(counts, bins=20, color="#4C6EF5", edgecolor="black")
     axis.set(
-        title=f"Text length distribution in words ({len(counts)} texts / "
+        title=f"Text length distribution\n({len(counts)} texts / "
         f"{counts.sum():,} words)",
         xlabel="Word count",
         ylabel="Number of documents",
@@ -290,26 +318,24 @@ def plot_text_length_distribution(
     # Add summary statistics box.
     stats = f"Median: {int(counts.median())}\nMin: {counts.min()}\nMax: {counts.max()}"
     axis.text(
-        0.85,
+        0.96,
         0.95,
         stats,
         transform=axis.transAxes,
+        ha="right",
         va="top",
-        bbox={
-            "boxstyle": "round,pad=0.5",
-            "facecolor": "whitesmoke",
-            "edgecolor": "lightgrey",
-            "alpha": 0.8,
-        },
+        fontsize=PANEL_RC["legend.fontsize"],
+        bbox=STATS_BOX,
     )
     # Save the plot.
     if output_path:
-        output_path = Path("plots/annotations/text_length_distribution.png")
-        fig.savefig(output_path, bbox_inches="tight", dpi=200)
+        fig.savefig(output_path, dpi=350)
         logger.success(f"Saved text length distribution plot in '{output_path}'.")
+    plt.close(fig)
     return fig
 
 
+@plt.rc_context(PANEL_RC)
 def plot_text_similarity_distribution(
     texts_dict: dict[str, str],
     embedding_model: str,
@@ -357,35 +383,34 @@ def plot_text_similarity_distribution(
                 f"and '{filenames[col_idx]}'"
             )
     # Initialize and populate histogram.
-    fig, axis = plt.subplots(figsize=(10, 5))
+    fig, axis = plt.subplots(figsize=PANEL_FIGSIZE)
+    fig.subplots_adjust(**PANEL_MARGINS)
     axis.hist(similarities, bins=25, color="#7048E8", edgecolor="black")
     axis.set(
         xlim=(0, 1),
-        title=f"Text similarity distribution ({len(filenames)} texts / "
+        title=f"Text similarity distribution\n({len(filenames)} texts / "
         f"{len(similarities):,} pairs)",
-        xlabel="Cosine similarity (0 = dissimilar, 1 = identical)",
+        xlabel="Cosine similarity",
         ylabel="Number of document pairs",
     )
     # Add summary statistics text box.
     stats = f"Median: {np.median(similarities):.2f}\nMin: {similarities.min():.2f}"
     stats += f"\nMax: {similarities.max():.2f}"
     axis.text(
-        0.85,
+        0.96,
         0.95,
         stats,
         transform=axis.transAxes,
+        ha="right",
         va="top",
-        bbox={
-            "boxstyle": "round,pad=0.5",
-            "facecolor": "whitesmoke",
-            "edgecolor": "lightgrey",
-            "alpha": 0.8,
-        },
+        fontsize=PANEL_RC["legend.fontsize"],
+        bbox=STATS_BOX,
     )
     # Save the plot.
     if output_path:
-        fig.savefig(output_path, bbox_inches="tight", dpi=200)
+        fig.savefig(output_path, dpi=350)
         logger.success(f"Saved text similarity distribution plot in '{output_path}'.")
+    plt.close(fig)
     return fig
 
 
