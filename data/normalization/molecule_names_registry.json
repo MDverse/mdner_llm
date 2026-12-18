@@ -6,8 +6,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:36"
+    "date": "2026-12-18T15:54:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "17L",
@@ -15,8 +15,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:40"
+    "date": "2026-12-18T15:54:43",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "23L",
@@ -24,8 +24,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:43"
+    "date": "2026-12-18T15:54:46",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "29L",
@@ -33,8 +33,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:43"
+    "date": "2026-12-18T15:54:46",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "AAAQAAQAQWAQRQATWQA",
@@ -43,8 +43,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:52"
+    "date": "2026-12-18T15:54:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "AB40",
@@ -52,8 +52,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:52"
+    "date": "2026-12-18T15:54:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "AB42",
@@ -61,8 +61,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:52"
+    "date": "2026-12-18T15:54:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ACE2",
@@ -70,8 +70,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:52"
+    "date": "2026-12-18T15:54:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ADAM10",
@@ -79,8 +79,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:52"
+    "date": "2026-12-18T15:54:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ADGRG1",
@@ -88,8 +88,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:53"
+    "date": "2026-12-18T15:54:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ADGRG2",
@@ -97,8 +97,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:53"
+    "date": "2026-12-18T15:54:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "AT1R",
@@ -106,8 +106,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:55"
+    "date": "2026-12-18T15:54:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ATAD2",
@@ -115,8 +115,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:55"
+    "date": "2026-12-18T15:54:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Alanine Dipeptide",
@@ -124,8 +124,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:55"
+    "date": "2026-12-18T15:54:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "BAZ2B",
@@ -133,8 +133,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:55"
+    "date": "2026-12-18T15:54:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "BRC repeats",
@@ -142,8 +142,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:58"
+    "date": "2026-12-18T15:54:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "BRC-repeats",
@@ -151,8 +151,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:58"
+    "date": "2026-12-18T15:54:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "BRC4",
@@ -160,8 +160,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:59"
+    "date": "2026-12-18T15:54:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "BRD2",
@@ -169,17 +169,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:59"
-  },
-  {
-    "name": "CAM833",
-    "category": "Protein",
-    "curation": [
-      "Jev"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:02"
+    "date": "2026-12-18T15:54:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CD-NBD",
@@ -187,8 +178,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:03"
+    "date": "2026-12-18T15:55:01",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CDH23",
@@ -196,8 +187,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:04"
+    "date": "2026-12-18T15:55:02",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CEACAM-Ig1",
@@ -205,8 +196,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:04"
+    "date": "2026-12-18T15:55:02",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CEACAM1-Ig1",
@@ -214,8 +205,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:04"
+    "date": "2026-12-18T15:55:02",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CPs",
@@ -223,8 +214,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:08"
+    "date": "2026-12-18T15:55:05",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CRAC channel",
@@ -232,8 +223,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:08"
+    "date": "2026-12-18T15:55:05",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CRAC ion channel",
@@ -241,8 +232,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:08"
+    "date": "2026-12-18T15:55:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CRD",
@@ -250,8 +241,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:09"
+    "date": "2026-12-18T15:55:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CREBBP",
@@ -259,8 +250,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:09"
+    "date": "2026-12-18T15:55:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Carbohydrate Recognition Domain",
@@ -268,8 +259,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:10"
+    "date": "2026-12-18T15:55:07",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Cathepsin K",
@@ -277,8 +268,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:12"
+    "date": "2026-12-18T15:55:08",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ChAT",
@@ -286,8 +277,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:12"
+    "date": "2026-12-18T15:55:09",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Cyclic Peptides",
@@ -295,8 +286,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:15"
+    "date": "2026-12-18T15:55:11",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CytK",
@@ -304,8 +295,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:15"
+    "date": "2026-12-18T15:55:11",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "DC-SIGN",
@@ -313,8 +304,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:17"
+    "date": "2026-12-18T15:55:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "EEA1",
@@ -322,8 +313,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:36"
+    "date": "2026-12-18T15:55:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "EGFR",
@@ -331,8 +322,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:36"
+    "date": "2026-12-18T15:55:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "EPCR",
@@ -340,8 +331,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:37"
+    "date": "2026-12-18T15:55:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "EntF*",
@@ -349,8 +340,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:37"
+    "date": "2026-12-18T15:55:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Epidermal Growth Factor Receptor",
@@ -358,8 +349,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:37"
+    "date": "2026-12-18T15:55:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "EpnF",
@@ -367,8 +358,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:37"
+    "date": "2026-12-18T15:55:32",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "F2Z4Y2",
@@ -376,7 +367,7 @@
     "curation": [
       "Uniprot"
     ],
-    "date": "2026-12-14T12:17:37"
+    "date": "2026-12-18T15:53:17"
   },
   {
     "name": "FYVE",
@@ -384,8 +375,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:40"
+    "date": "2026-12-18T15:55:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Fibroblast Growth Factor 1",
@@ -393,8 +384,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:40"
+    "date": "2026-12-18T15:55:34",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Fibroblast Growth Factor 2",
@@ -402,8 +393,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:40"
+    "date": "2026-12-18T15:55:34",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GAG-HIV1",
@@ -411,8 +402,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:40"
+    "date": "2026-12-18T15:55:34",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GLP-1",
@@ -420,8 +411,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:41"
+    "date": "2026-12-18T15:55:34",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GLP-1R",
@@ -429,8 +420,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:41"
+    "date": "2026-12-18T15:55:35",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GLUTAMINE SYNTHETASE",
@@ -438,8 +429,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:41"
+    "date": "2026-12-18T15:55:35",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GPO",
@@ -447,8 +438,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:43"
+    "date": "2026-12-18T15:55:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GPP",
@@ -456,8 +447,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:44"
+    "date": "2026-12-18T15:55:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GR",
@@ -465,8 +456,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:44"
+    "date": "2026-12-18T15:55:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GRPNLKLLLGVLLGVLLTLLLLEYP",
@@ -475,8 +466,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:44"
+    "date": "2026-12-18T15:55:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GRPNLKLLLLLLGVLLGVLLTLLLLLLLEYP",
@@ -485,8 +476,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:44"
+    "date": "2026-12-18T15:55:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GRPNLKLLLLLLLLLGVLLGVLLTLLLLLLLLLLEYP",
@@ -495,8 +486,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:44"
+    "date": "2026-12-18T15:55:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GS",
@@ -504,8 +495,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:45"
+    "date": "2026-12-18T15:55:38",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GarA",
@@ -513,8 +504,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:46"
+    "date": "2026-12-18T15:55:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GerA",
@@ -522,8 +513,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:46"
+    "date": "2026-12-18T15:55:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GerAA",
@@ -531,8 +522,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:46"
+    "date": "2026-12-18T15:55:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GerAB",
@@ -540,8 +531,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:46"
+    "date": "2026-12-18T15:55:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GerAC",
@@ -549,8 +540,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:46"
+    "date": "2026-12-18T15:55:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Glutamine Synthetase",
@@ -558,8 +549,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:47"
+    "date": "2026-12-18T15:55:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Glycine Receptor",
@@ -567,8 +558,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:47"
+    "date": "2026-12-18T15:55:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Glycophorin A",
@@ -576,8 +567,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:47"
+    "date": "2026-12-18T15:55:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GpA",
@@ -585,8 +576,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:47"
+    "date": "2026-12-18T15:55:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "H-NS",
@@ -594,8 +585,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:51"
+    "date": "2026-12-18T15:55:43",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "H-Ras",
@@ -603,8 +594,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:52"
+    "date": "2026-12-18T15:55:43",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HIV protein",
@@ -612,8 +603,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:53"
+    "date": "2026-12-18T15:55:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HIV-1 Gag protein",
@@ -621,8 +612,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:54"
+    "date": "2026-12-18T15:55:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HIV-1 T=4 Capsids",
@@ -630,8 +621,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:54"
+    "date": "2026-12-18T15:55:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HKII",
@@ -639,8 +630,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:54"
+    "date": "2026-12-18T15:55:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HKII-N",
@@ -648,8 +639,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:54"
+    "date": "2026-12-18T15:55:46",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HKV1",
@@ -657,8 +648,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:54"
+    "date": "2026-12-18T15:55:46",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Hexokinase-II",
@@ -666,8 +657,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:55"
+    "date": "2026-12-18T15:55:47",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ICAM-1",
@@ -675,8 +666,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:55"
+    "date": "2026-12-18T15:55:47",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ICAM1",
@@ -684,8 +675,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:55"
+    "date": "2026-12-18T15:55:47",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "IP15",
@@ -693,8 +684,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:55"
+    "date": "2026-12-18T15:55:47",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Iturin C",
@@ -702,8 +693,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:57"
+    "date": "2026-12-18T15:55:49",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Iturin D",
@@ -711,8 +702,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:57"
+    "date": "2026-12-18T15:55:49",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "K-Ras4B",
@@ -720,8 +711,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:58"
+    "date": "2026-12-18T15:55:50",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "LAPTM4B",
@@ -729,8 +720,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:58"
+    "date": "2026-12-18T15:55:50",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "LNX2",
@@ -738,8 +729,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:59"
+    "date": "2026-12-18T15:55:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Late Endosomal Protein",
@@ -747,8 +738,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:59"
+    "date": "2026-12-18T15:55:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "M2",
@@ -756,8 +747,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:59"
+    "date": "2026-12-18T15:55:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MA-CA-SP",
@@ -765,8 +756,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:59"
+    "date": "2026-12-18T15:55:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MA-CA-SP1",
@@ -774,8 +765,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:00"
+    "date": "2026-12-18T15:55:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MARCO",
@@ -783,8 +774,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:00"
+    "date": "2026-12-18T15:55:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MD-2",
@@ -792,8 +783,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:00"
+    "date": "2026-12-18T15:55:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MRC1",
@@ -801,8 +792,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:02"
+    "date": "2026-12-18T15:55:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MalDH",
@@ -810,8 +801,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:03"
+    "date": "2026-12-18T15:55:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Malate Dehydrogenase",
@@ -819,8 +810,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:03"
+    "date": "2026-12-18T15:55:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Mitochondrial Anion Channel",
@@ -828,8 +819,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:03"
+    "date": "2026-12-18T15:55:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "MspA",
@@ -837,8 +828,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:03"
+    "date": "2026-12-18T15:55:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Myeloid Differentiation Protein 2",
@@ -846,8 +837,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:03"
+    "date": "2026-12-18T15:55:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "NOX4",
@@ -855,8 +846,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:10"
+    "date": "2026-12-18T15:56:01",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "OCTN2",
@@ -864,8 +855,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:13"
+    "date": "2026-12-18T15:56:05",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "P01116-2",
@@ -873,7 +864,7 @@
     "curation": [
       "Uniprot"
     ],
-    "date": "2026-12-14T12:18:14"
+    "date": "2026-12-18T15:53:19"
   },
   {
     "name": "P12497",
@@ -881,7 +872,7 @@
     "curation": [
       "Uniprot"
     ],
-    "date": "2026-12-14T12:18:15"
+    "date": "2026-12-18T15:53:19"
   },
   {
     "name": "P7",
@@ -889,8 +880,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:15"
+    "date": "2026-12-18T15:56:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PAH",
@@ -898,8 +889,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:15"
+    "date": "2026-12-18T15:56:07",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PDGFR",
@@ -907,8 +898,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:17"
+    "date": "2026-12-18T15:56:09",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PEP-synthase",
@@ -916,8 +907,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:19"
+    "date": "2026-12-18T15:56:10",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PPSA",
@@ -925,8 +916,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:26"
+    "date": "2026-12-18T15:56:17",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PTE",
@@ -934,8 +925,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:28"
+    "date": "2026-12-18T15:56:18",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PknB",
@@ -943,8 +934,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:29"
+    "date": "2026-12-18T15:56:19",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PknG",
@@ -952,8 +943,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:29"
+    "date": "2026-12-18T15:56:19",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Protein kinase B",
@@ -961,8 +952,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:30"
+    "date": "2026-12-18T15:56:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Protein kinase G",
@@ -970,8 +961,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:30"
+    "date": "2026-12-18T15:56:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Q9NPH5",
@@ -979,7 +970,7 @@
     "curation": [
       "Uniprot"
     ],
-    "date": "2026-12-14T12:18:30"
+    "date": "2026-12-18T15:53:20"
   },
   {
     "name": "R. chinensis Lipase",
@@ -987,8 +978,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:32"
+    "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "R0",
@@ -996,8 +987,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:32"
+    "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "R22",
@@ -1005,8 +996,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:33"
+    "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "R6",
@@ -1014,8 +1005,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:33"
+    "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "R8",
@@ -1023,8 +1014,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:33"
+    "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RAD51",
@@ -1032,8 +1023,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:33"
+    "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RBD",
@@ -1041,8 +1032,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:34"
+    "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RCL",
@@ -1050,8 +1041,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:34"
+    "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RKIRRKFKK-NH2",
@@ -1060,8 +1051,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:34"
+    "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RQWRRWWQR-NH2",
@@ -1070,8 +1061,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:34"
+    "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RecA",
@@ -1079,8 +1070,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:35"
+    "date": "2026-12-18T15:56:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "S100A8",
@@ -1088,8 +1079,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:35"
+    "date": "2026-12-18T15:56:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV Mpro",
@@ -1097,8 +1088,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:35"
+    "date": "2026-12-18T15:56:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV-2 Mpro",
@@ -1106,8 +1097,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:35"
+    "date": "2026-12-18T15:56:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV-2 Spike Protein",
@@ -1115,8 +1106,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:36"
+    "date": "2026-12-18T15:56:25",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV-2 dimeric main protease",
@@ -1124,8 +1115,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:36"
+    "date": "2026-12-18T15:56:25",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV-2 main protease",
@@ -1133,8 +1124,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:36"
+    "date": "2026-12-18T15:56:25",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV-2 s-protein",
@@ -1142,8 +1133,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:36"
+    "date": "2026-12-18T15:56:25",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SARS-CoV-2 s-protein receptor binding domain",
@@ -1151,8 +1142,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:36"
+    "date": "2026-12-18T15:56:25",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SD1",
@@ -1160,8 +1151,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:37"
+    "date": "2026-12-18T15:56:26",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SD2",
@@ -1169,8 +1160,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:37"
+    "date": "2026-12-18T15:56:26",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SP-B",
@@ -1178,8 +1169,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:43"
+    "date": "2026-12-18T15:56:30",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SP-C",
@@ -1187,8 +1178,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:43"
+    "date": "2026-12-18T15:56:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Serine/Threonine Kinases",
@@ -1196,8 +1187,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:43"
+    "date": "2026-12-18T15:56:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Spike Protein",
@@ -1205,8 +1196,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:43"
+    "date": "2026-12-18T15:56:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Syntaxin 1A",
@@ -1214,8 +1205,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:43"
+    "date": "2026-12-18T15:56:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "T Cell Receptor",
@@ -1223,8 +1214,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:44"
+    "date": "2026-12-18T15:56:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "T4",
@@ -1232,8 +1223,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:44"
+    "date": "2026-12-18T15:56:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "TARP gamma-7",
@@ -1241,8 +1232,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:44"
+    "date": "2026-12-18T15:56:32",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "TCR",
@@ -1250,8 +1241,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:44"
+    "date": "2026-12-18T15:56:32",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "TLR4",
@@ -1259,8 +1250,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:44"
+    "date": "2026-12-18T15:56:32",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "TM-JM",
@@ -1268,17 +1259,16 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:45"
+    "date": "2026-12-18T15:56:32",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "TMD",
     "category": "Protein",
     "curation": [
-      "Jev"
+      "Manual"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:45"
+    "date": "2026-12-18T15:56:32"
   },
   {
     "name": "TMJM",
@@ -1286,8 +1276,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:45"
+    "date": "2026-12-18T15:56:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Toll-like Receptor 4",
@@ -1295,8 +1285,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:46"
+    "date": "2026-12-18T15:56:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "VDAC1",
@@ -1304,8 +1294,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:46"
+    "date": "2026-12-18T15:56:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "VEGF",
@@ -1313,8 +1303,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:46"
+    "date": "2026-12-18T15:56:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "VRC01",
@@ -1322,8 +1312,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:48"
+    "date": "2026-12-18T15:56:35",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Villin Headpiece",
@@ -1331,8 +1321,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:48"
+    "date": "2026-12-18T15:56:35",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "WQWWWWWQW-NH2",
@@ -1341,8 +1331,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:48"
+    "date": "2026-12-18T15:56:35",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "[XRGG]7",
@@ -1350,8 +1340,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:50"
+    "date": "2026-12-18T15:56:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "abeta",
@@ -1359,8 +1349,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:50"
+    "date": "2026-12-18T15:56:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "adenosine A2A receptor",
@@ -1368,8 +1358,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:51"
+    "date": "2026-12-18T15:56:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alanine dipeptide",
@@ -1377,8 +1367,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:51"
+    "date": "2026-12-18T15:56:38",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alpha, beta-epoxyketone synthase",
@@ -1386,8 +1376,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:53"
+    "date": "2026-12-18T15:56:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alpha-Amylase",
@@ -1395,8 +1385,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:53"
+    "date": "2026-12-18T15:56:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alpha-amylase",
@@ -1404,8 +1394,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:53"
+    "date": "2026-12-18T15:56:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alpha-conotoxin LsIA",
@@ -1413,8 +1403,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:53"
+    "date": "2026-12-18T15:56:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "amyloid beta",
@@ -1422,8 +1412,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:54"
+    "date": "2026-12-18T15:56:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "amyloid-beta",
@@ -1431,8 +1421,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:54"
+    "date": "2026-12-18T15:56:41",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "angiotensin converting enzyme II",
@@ -1440,8 +1430,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:54"
+    "date": "2026-12-18T15:56:41",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "apocytochrome b562RIL",
@@ -1449,8 +1439,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:54"
+    "date": "2026-12-18T15:56:41",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "aβ peptides",
@@ -1458,8 +1448,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:57"
+    "date": "2026-12-18T15:56:43",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "aβ40",
@@ -1467,8 +1457,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:57"
+    "date": "2026-12-18T15:56:43",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "aβ42",
@@ -1476,8 +1466,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:57"
+    "date": "2026-12-18T15:56:44",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "bax",
@@ -1485,8 +1475,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:58"
+    "date": "2026-12-18T15:56:44",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "bcl-2",
@@ -1494,8 +1484,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:58"
+    "date": "2026-12-18T15:56:44",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "bok",
@@ -1503,8 +1493,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:02"
+    "date": "2026-12-18T15:56:48",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "bromodomains",
@@ -1512,8 +1502,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:02"
+    "date": "2026-12-18T15:56:48",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "cadherin",
@@ -1521,8 +1511,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:12"
+    "date": "2026-12-18T15:56:53",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "cadherin-23",
@@ -1530,8 +1520,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:12"
+    "date": "2026-12-18T15:56:53",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "chignolin",
@@ -1539,8 +1529,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:14"
+    "date": "2026-12-18T15:56:56",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "choline acetyltransferase",
@@ -1548,8 +1538,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:17"
+    "date": "2026-12-18T15:56:58",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "collagen",
@@ -1557,8 +1547,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:29"
+    "date": "2026-12-18T15:57:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "coronavirus 2019-nCoV protease",
@@ -1566,8 +1556,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:29"
+    "date": "2026-12-18T15:57:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "cyclic peptides",
@@ -1575,8 +1565,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:30"
+    "date": "2026-12-18T15:57:04",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "dimeric main protease",
@@ -1584,8 +1574,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:32"
+    "date": "2026-12-18T15:57:07",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "dimeric protease",
@@ -1593,8 +1583,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:32"
+    "date": "2026-12-18T15:57:07",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "dipeptides",
@@ -1602,8 +1592,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:36"
+    "date": "2026-12-18T15:57:10",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "elastin",
@@ -1611,8 +1601,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:37"
+    "date": "2026-12-18T15:57:11",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "exendin-4",
@@ -1620,8 +1610,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:41"
+    "date": "2026-12-18T15:57:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "exendin-P5",
@@ -1629,8 +1619,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:41"
+    "date": "2026-12-18T15:57:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "extracellular cysteine-rich domain",
@@ -1638,8 +1628,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:41"
+    "date": "2026-12-18T15:57:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "fungal cellobiohydrolase",
@@ -1647,8 +1637,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:42"
+    "date": "2026-12-18T15:57:15",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "g protein",
@@ -1656,8 +1646,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:43"
+    "date": "2026-12-18T15:57:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "gamma-7",
@@ -1665,8 +1655,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:43"
+    "date": "2026-12-18T15:57:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "germinant receptors",
@@ -1674,8 +1664,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:43"
+    "date": "2026-12-18T15:57:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glucagon-like peptide receptor",
@@ -1683,8 +1673,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:43"
+    "date": "2026-12-18T15:57:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glucosidases",
@@ -1692,8 +1682,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:44"
+    "date": "2026-12-18T15:57:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glutamine synthetase",
@@ -1701,8 +1691,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:45"
+    "date": "2026-12-18T15:57:17",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glycine receptor",
@@ -1710,8 +1700,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:48"
+    "date": "2026-12-18T15:57:19",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glycogen accumulation regulator",
@@ -1719,8 +1709,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:48"
+    "date": "2026-12-18T15:57:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glycosylated mouse Smoothened",
@@ -1728,8 +1718,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:48"
+    "date": "2026-12-18T15:57:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "gp120",
@@ -1737,8 +1727,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:48"
+    "date": "2026-12-18T15:57:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "gs protein",
@@ -1746,8 +1736,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:49"
+    "date": "2026-12-18T15:57:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "hDM2",
@@ -1755,8 +1745,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:49"
+    "date": "2026-12-18T15:57:21",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "hSMO",
@@ -1764,8 +1754,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:50"
+    "date": "2026-12-18T15:57:21",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "human Smoothened",
@@ -1773,8 +1763,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:51"
+    "date": "2026-12-18T15:57:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "human pancreatic alpha-amylase",
@@ -1782,8 +1772,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:51"
+    "date": "2026-12-18T15:57:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "intercellular adhesion molecule 1",
@@ -1791,8 +1781,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:56"
+    "date": "2026-12-18T15:57:26",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "mSMO",
@@ -1800,8 +1790,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:02"
+    "date": "2026-12-18T15:57:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "main protease",
@@ -1809,8 +1799,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:02"
+    "date": "2026-12-18T15:57:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "mcl-1",
@@ -1818,8 +1808,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:04"
+    "date": "2026-12-18T15:57:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "mpro",
@@ -1827,8 +1817,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:09"
+    "date": "2026-12-18T15:57:36",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "open-lid Rhizopus chinensis lipase",
@@ -1836,8 +1826,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:38"
+    "date": "2026-12-18T15:57:53",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "oxyntomodulin",
@@ -1845,8 +1835,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:39"
+    "date": "2026-12-18T15:57:54",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "p-glycoprotein",
@@ -1854,8 +1844,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:39"
+    "date": "2026-12-18T15:57:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "p53",
@@ -1863,8 +1853,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:40"
+    "date": "2026-12-18T15:57:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "pMHC",
@@ -1872,8 +1862,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:40"
+    "date": "2026-12-18T15:57:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "patched 1",
@@ -1881,8 +1871,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:46"
+    "date": "2026-12-18T15:58:01",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "peptide major histocompatibility complex",
@@ -1890,8 +1880,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:48"
+    "date": "2026-12-18T15:58:02",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "peptide-major histocompatibility complex",
@@ -1899,8 +1889,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:48"
+    "date": "2026-12-18T15:58:02",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "phenylalanine-4-hydroxylase",
@@ -1908,8 +1898,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:49"
+    "date": "2026-12-18T15:58:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "phosphoenolpyruvate synthase",
@@ -1917,8 +1907,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:50"
+    "date": "2026-12-18T15:58:04",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "phosphotriesterase",
@@ -1926,8 +1916,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:50"
+    "date": "2026-12-18T15:58:04",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "plipastatin",
@@ -1935,8 +1925,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:50"
+    "date": "2026-12-18T15:58:05",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "polyleucine",
@@ -1944,8 +1934,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:51"
+    "date": "2026-12-18T15:58:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "polyleucine dimer",
@@ -1953,8 +1943,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:51"
+    "date": "2026-12-18T15:58:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "revR12",
@@ -1962,8 +1952,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:00"
+    "date": "2026-12-18T15:58:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "revR6",
@@ -1971,8 +1961,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:00"
+    "date": "2026-12-18T15:58:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "s-protein",
@@ -1980,8 +1970,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:01"
+    "date": "2026-12-18T15:58:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "sTeLIC",
@@ -1989,8 +1979,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:01"
+    "date": "2026-12-18T15:58:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "serine/threonine protein kinases",
@@ -1998,8 +1988,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:02"
+    "date": "2026-12-18T15:58:15",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "smoothened",
@@ -2007,8 +1997,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:02"
+    "date": "2026-12-18T15:58:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "spike protein",
@@ -2016,8 +2006,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:03"
+    "date": "2026-12-18T15:58:17",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "t cell receptor",
@@ -2025,8 +2015,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:03"
+    "date": "2026-12-18T15:58:17",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "t-cell receptors",
@@ -2034,8 +2024,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:04"
+    "date": "2026-12-18T15:58:17",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "tetra-alanine",
@@ -2043,8 +2033,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:05"
+    "date": "2026-12-18T15:58:19",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "transmembrane-juxtamembrane domain",
@@ -2052,8 +2042,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:06"
+    "date": "2026-12-18T15:58:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "tripeptides",
@@ -2061,8 +2051,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:08"
+    "date": "2026-12-18T15:58:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "tropocollagen",
@@ -2070,8 +2060,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:09"
+    "date": "2026-12-18T15:58:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ubiquitin",
@@ -2079,8 +2069,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:09"
+    "date": "2026-12-18T15:58:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "vascular endothelial growth factor",
@@ -2088,8 +2078,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:09"
+    "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "villin headpiece",
@@ -2097,8 +2087,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:10"
+    "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "α3β2 nAChR",
@@ -2106,8 +2096,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:10"
+    "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "1,2-dimyristoyl-sn-glycero-3-phosphocholine",
@@ -2116,8 +2106,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:37",
+    "date": "2026-12-18T15:54:40",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:45240"
   },
   {
@@ -2127,8 +2117,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:37",
+    "date": "2026-12-18T15:54:41",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:73127"
   },
   {
@@ -2138,8 +2128,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:39",
+    "date": "2026-12-18T15:54:43",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:73001",
     "pubchem_id": "5497103"
   },
@@ -2150,8 +2140,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:39",
+    "date": "2026-12-18T15:54:43",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:73124"
   },
   {
@@ -2160,19 +2150,21 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:42"
+    "date": "2026-12-18T15:54:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "20:5(n-3)",
     "category": "Lipid",
     "curation": [
       "Jev",
-      "Chebi"
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:43",
-    "chebi_id": "CHEBI:28364"
+    "date": "2026-12-18T15:54:46",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:28364",
+    "pubchem_id": "5282847"
   },
   {
     "name": "CER160",
@@ -2180,8 +2172,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:05"
+    "date": "2026-12-18T15:55:02",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CHL1",
@@ -2189,8 +2181,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:05"
+    "date": "2026-12-18T15:55:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CHOL",
@@ -2198,8 +2190,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:06"
+    "date": "2026-12-18T15:55:04",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "D-C14-PC",
@@ -2207,8 +2199,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:16"
+    "date": "2026-12-18T15:55:12",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "D-C18-PC",
@@ -2216,8 +2208,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:16"
+    "date": "2026-12-18T15:55:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "DAPC",
@@ -2226,8 +2218,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:17",
+    "date": "2026-12-18T15:55:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:60657"
   },
   {
@@ -2236,48 +2228,60 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:20"
+    "date": "2026-12-18T15:55:17",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "DIPC",
     "category": "Lipid",
     "curation": [
-      "Jev"
+      "Jev",
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:22"
+    "date": "2026-12-18T15:55:18",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:42027",
+    "pubchem_id": "5288075"
   },
   {
     "name": "DIPS",
     "category": "Lipid",
     "curation": [
-      "Jev"
+      "Jev",
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:24"
+    "date": "2026-12-18T15:55:20",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:88488",
+    "pubchem_id": "9547086"
   },
   {
     "name": "DLPC",
     "category": "Lipid",
     "curation": [
       "Jev",
-      "Chebi"
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:24",
-    "chebi_id": "CHEBI:65211"
+    "date": "2026-12-18T15:55:20",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:65211",
+    "pubchem_id": "512874"
   },
   {
     "name": "DLiPC",
     "category": "Lipid",
     "curation": [
       "Jev",
+      "Chebi",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:26",
-    "pubchem_id": "24779171"
+    "date": "2026-12-18T15:55:22",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:42027",
+    "pubchem_id": "5288075"
   },
   {
     "name": "DMPC",
@@ -2286,8 +2290,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:27",
+    "date": "2026-12-18T15:55:23",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:241349"
   },
   {
@@ -2297,8 +2301,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:29",
+    "date": "2026-12-18T15:55:24",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "10674918"
   },
   {
@@ -2308,8 +2312,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:29",
+    "date": "2026-12-18T15:55:24",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:52360"
   },
   {
@@ -2319,8 +2323,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:29",
+    "date": "2026-12-18T15:55:25",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:60568"
   },
   {
@@ -2330,8 +2334,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:31",
+    "date": "2026-12-18T15:55:26",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:18899"
   },
   {
@@ -2339,11 +2343,13 @@
     "category": "Lipid",
     "curation": [
       "Jev",
-      "Chebi"
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:33",
-    "chebi_id": "CHEBI:73127"
+    "date": "2026-12-18T15:55:27",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:73127",
+    "pubchem_id": "445468"
   },
   {
     "name": "DPPS",
@@ -2352,8 +2358,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:34",
+    "date": "2026-12-18T15:55:29",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:191300",
     "pubchem_id": "3081382"
   },
@@ -2364,8 +2370,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:41",
+    "date": "2026-12-18T15:55:35",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15681"
   },
   {
@@ -2375,8 +2381,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:43",
+    "date": "2026-12-18T15:55:36",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "134819286"
   },
   {
@@ -2385,8 +2391,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:20"
+    "date": "2026-12-18T15:56:12",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "POPC",
@@ -2395,8 +2401,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:22",
+    "date": "2026-12-18T15:56:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:73001",
     "pubchem_id": "5497103"
   },
@@ -2407,8 +2413,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:22",
+    "date": "2026-12-18T15:56:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:60286"
   },
   {
@@ -2418,8 +2424,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:22",
+    "date": "2026-12-18T15:56:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:34080"
   },
   {
@@ -2427,11 +2433,13 @@
     "category": "Lipid",
     "curation": [
       "Jev",
+      "Chebi",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:24",
-    "pubchem_id": "155289776"
+    "date": "2026-12-18T15:56:15",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:73215",
+    "pubchem_id": "71296232"
   },
   {
     "name": "POPS",
@@ -2440,8 +2448,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:26",
+    "date": "2026-12-18T15:56:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:34086",
     "pubchem_id": "5283499"
   },
@@ -2449,10 +2457,14 @@
     "name": "PSM",
     "category": "Lipid",
     "curation": [
-      "Jev"
+      "Jev",
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:27"
+    "date": "2026-12-18T15:56:17",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:78646",
+    "pubchem_id": "9939941"
   },
   {
     "name": "PUFA",
@@ -2461,8 +2473,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:28",
+    "date": "2026-12-18T15:56:18",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:26208"
   },
   {
@@ -2472,8 +2484,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:28",
+    "date": "2026-12-18T15:56:18",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15525"
   },
   {
@@ -2483,8 +2495,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:38",
+    "date": "2026-12-18T15:56:27",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:84829",
     "pubchem_id": "24778876"
   },
@@ -2493,22 +2505,26 @@
     "category": "Lipid",
     "curation": [
       "Jev",
-      "Chebi"
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:39",
-    "chebi_id": "CHEBI:64583"
+    "date": "2026-12-18T15:56:27",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:64583",
+    "pubchem_id": "44176376"
   },
   {
     "name": "SM16",
     "category": "Lipid",
     "curation": [
       "Jev",
-      "Chebi"
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:40",
-    "chebi_id": "CHEBI:78646"
+    "date": "2026-12-18T15:56:29",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:78646",
+    "pubchem_id": "9939941"
   },
   {
     "name": "azelaoyl",
@@ -2516,8 +2532,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:57"
+    "date": "2026-12-18T15:56:43",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ceramide",
@@ -2526,8 +2542,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:14",
+    "date": "2026-12-18T15:56:55",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17761"
   },
   {
@@ -2536,8 +2552,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:16"
+    "date": "2026-12-18T15:56:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "cholesterol",
@@ -2546,18 +2562,22 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:16",
+    "date": "2026-12-18T15:56:58",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16113"
   },
   {
     "name": "dilinoleoyl phosphatidylserine",
     "category": "Lipid",
     "curation": [
-      "Jev"
+      "Jev",
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:32"
+    "date": "2026-12-18T15:57:06",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:88488",
+    "pubchem_id": "9547086"
   },
   {
     "name": "dimyristoylphosphatidylcholine",
@@ -2566,9 +2586,9 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:35",
-    "chebi_id": "CHEBI:45240"
+    "date": "2026-12-18T15:57:09",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:241349"
   },
   {
     "name": "dimyristoyltrimethylammoniumpropane",
@@ -2576,8 +2596,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:36"
+    "date": "2026-12-18T15:57:09",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ergo",
@@ -2585,8 +2605,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:38"
+    "date": "2026-12-18T15:57:11",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ergosterol",
@@ -2595,8 +2615,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:38",
+    "date": "2026-12-18T15:57:11",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16933"
   },
   {
@@ -2606,8 +2626,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:48",
+    "date": "2026-12-18T15:57:19",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:77386",
     "pubchem_id": "12131"
   },
@@ -2618,19 +2638,19 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:44",
+    "date": "2026-12-18T15:57:59",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:7896"
   },
   {
     "name": "palmitoyl-coenzyme A",
     "category": "Lipid",
     "curation": [
-      "Manual",
+      "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:46",
+    "date": "2026-12-18T15:58:01",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15525",
     "pubchem_id": "644109"
   },
@@ -2641,8 +2661,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:48",
+    "date": "2026-12-18T15:58:02",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:61817",
     "pubchem_id": "46907870"
   },
@@ -2653,8 +2673,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:49",
+    "date": "2026-12-18T15:58:04",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:64482"
   },
   {
@@ -2664,8 +2684,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:50",
+    "date": "2026-12-18T15:58:04",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16247"
   },
   {
@@ -2675,8 +2695,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:52",
+    "date": "2026-12-18T15:58:06",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:26208"
   },
   {
@@ -2686,8 +2706,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:03",
+    "date": "2026-12-18T15:58:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15889"
   },
   {
@@ -2697,8 +2717,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:08",
+    "date": "2026-12-18T15:58:22",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:77386"
   },
   {
@@ -2708,8 +2728,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:08",
+    "date": "2026-12-18T15:58:23",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17855"
   },
   {
@@ -2718,8 +2738,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:41"
+    "date": "2026-12-18T15:54:44",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "3,4-ethylenedioxythiophene",
@@ -2728,8 +2748,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:46",
+    "date": "2026-12-18T15:54:48",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "4421864"
   },
   {
@@ -2739,8 +2759,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:48",
+    "date": "2026-12-18T15:54:50",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "183685"
   },
   {
@@ -2750,8 +2770,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:48",
+    "date": "2026-12-18T15:54:50",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:85867"
   },
   {
@@ -2761,8 +2781,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:54",
+    "date": "2026-12-18T15:54:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:2679"
   },
   {
@@ -2772,18 +2792,22 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:55",
+    "date": "2026-12-18T15:54:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15372"
   },
   {
     "name": "C15",
     "category": "Small molecule",
     "curation": [
-      "Jev"
+      "Jev",
+      "Chebi",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:01"
+    "date": "2026-12-18T15:54:59",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:28897",
+    "pubchem_id": "12391"
   },
   {
     "name": "C16",
@@ -2792,9 +2816,17 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:01",
-    "chebi_id": "CHEBI:232603"
+    "date": "2026-12-18T15:54:59",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:45296"
+  },
+  {
+    "name": "CAM833",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-18T15:55:00"
   },
   {
     "name": "CCF0058981",
@@ -2803,8 +2835,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:03",
+    "date": "2026-12-18T15:55:01",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "156027237"
   },
   {
@@ -2814,8 +2846,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:04",
+    "date": "2026-12-18T15:55:01",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:85365"
   },
   {
@@ -2824,8 +2856,18 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:18"
+    "date": "2026-12-18T15:55:15",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "DMA",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Pubchem"
+    ],
+    "date": "2026-12-18T15:55:22",
+    "pubchem_id": "17587"
   },
   {
     "name": "DMC",
@@ -2834,8 +2876,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:27",
+    "date": "2026-12-18T15:55:22",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:36596"
   },
   {
@@ -2845,8 +2887,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:27",
+    "date": "2026-12-18T15:55:22",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:42263"
   },
   {
@@ -2856,8 +2898,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:31",
+    "date": "2026-12-18T15:55:26",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28748",
     "pubchem_id": "31703"
   },
@@ -2867,8 +2909,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:35"
+    "date": "2026-12-18T15:55:29",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Diphenyl Ditellurides",
@@ -2876,19 +2918,17 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:36"
+    "date": "2026-12-18T15:55:30",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "EC",
     "category": "Small molecule",
     "curation": [
-      "Jev",
-      "Chebi"
+      "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:36",
-    "chebi_id": "CHEBI:178725"
+    "date": "2026-12-18T15:55:31",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "FAD",
@@ -2897,8 +2937,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:38",
+    "date": "2026-12-18T15:55:32",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16238"
   },
   {
@@ -2907,8 +2947,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:39"
+    "date": "2026-12-18T15:55:32",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "FADHO2-",
@@ -2916,8 +2956,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:40"
+    "date": "2026-12-18T15:55:33",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GSK3β inhibitors",
@@ -2925,8 +2965,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:45"
+    "date": "2026-12-18T15:55:38",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GTP",
@@ -2935,8 +2975,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:45",
+    "date": "2026-12-18T15:55:38",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15996"
   },
   {
@@ -2946,8 +2986,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:47",
+    "date": "2026-12-18T15:55:41",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:78374"
   },
   {
@@ -2957,8 +2997,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:52",
+    "date": "2026-12-18T15:55:44",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15377"
   },
   {
@@ -2967,8 +3007,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:53"
+    "date": "2026-12-18T15:55:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "HNO2",
@@ -2977,8 +3017,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:54",
+    "date": "2026-12-18T15:55:46",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:25567"
   },
   {
@@ -2988,8 +3028,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:55",
+    "date": "2026-12-18T15:55:46",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:48107"
   },
   {
@@ -2999,8 +3039,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:57",
+    "date": "2026-12-18T15:55:49",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "890"
   },
   {
@@ -3010,8 +3050,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:58",
+    "date": "2026-12-18T15:55:50",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16977"
   },
   {
@@ -3021,8 +3061,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:02",
+    "date": "2026-12-18T15:55:53",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:6809",
     "pubchem_id": "10836"
   },
@@ -3033,8 +3073,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:02",
+    "date": "2026-12-18T15:55:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:166834"
   },
   {
@@ -3044,9 +3084,17 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:07",
+    "date": "2026-12-18T15:55:58",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "4120"
+  },
+  {
+    "name": "OSDA",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-18T15:56:05"
   },
   {
     "name": "PC",
@@ -3054,8 +3102,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:15"
+    "date": "2026-12-18T15:56:07",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PCBM",
@@ -3064,8 +3112,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:17",
+    "date": "2026-12-18T15:56:08",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "53384373"
   },
   {
@@ -3074,8 +3122,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:29"
+    "date": "2026-12-18T15:56:19",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "QNB",
@@ -3084,8 +3132,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:32",
+    "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "23056"
   },
   {
@@ -3095,8 +3143,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:35",
+    "date": "2026-12-18T15:56:24",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:138438"
   },
   {
@@ -3106,8 +3154,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:42",
+    "date": "2026-12-18T15:56:30",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15377"
   },
   {
@@ -3117,8 +3165,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:45",
+    "date": "2026-12-18T15:56:32",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15724"
   },
   {
@@ -3128,8 +3176,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:47",
+    "date": "2026-12-18T15:56:35",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "16678473"
   },
   {
@@ -3138,8 +3186,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:49"
+    "date": "2026-12-18T15:56:36",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "XLZ87",
@@ -3147,8 +3195,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:49"
+    "date": "2026-12-18T15:56:36",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "acthylcholine",
@@ -3156,8 +3204,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:50"
+    "date": "2026-12-18T15:56:37",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alcohols",
@@ -3166,8 +3214,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:52",
+    "date": "2026-12-18T15:56:38",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:30879"
   },
   {
@@ -3177,8 +3225,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:52",
+    "date": "2026-12-18T15:56:39",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:18310"
   },
   {
@@ -3188,8 +3236,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:53",
+    "date": "2026-12-18T15:56:40",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:177648"
   },
   {
@@ -3199,8 +3247,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:54",
+    "date": "2026-12-18T15:56:40",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:2679"
   },
   {
@@ -3209,20 +3257,17 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:55"
+    "date": "2026-12-18T15:56:42",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "benzodiazepinedione",
     "category": "Small molecule",
     "curation": [
-      "Jev",
-      "Pubchem"
+      "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:59",
-    "chebi_id": "CHEBI:192693",
-    "pubchem_id": "10017963"
+    "date": "2026-12-18T15:56:45",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "beta-Sesquiphellandrene",
@@ -3231,8 +3276,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:01",
+    "date": "2026-12-18T15:56:47",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:64361",
     "pubchem_id": "12315492"
   },
@@ -3243,8 +3288,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:01",
+    "date": "2026-12-18T15:56:47",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:64361"
   },
   {
@@ -3253,8 +3298,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:01"
+    "date": "2026-12-18T15:56:48",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "caffeine",
@@ -3263,8 +3308,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:12",
+    "date": "2026-12-18T15:56:53",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:27732"
   },
   {
@@ -3274,8 +3319,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:13",
+    "date": "2026-12-18T15:56:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28579"
   },
   {
@@ -3285,8 +3330,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:14",
+    "date": "2026-12-18T15:56:56",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:3568"
   },
   {
@@ -3296,8 +3341,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:15",
+    "date": "2026-12-18T15:56:56",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28097"
   },
   {
@@ -3307,8 +3352,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:15",
+    "date": "2026-12-18T15:56:57",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:34393"
   },
   {
@@ -3318,8 +3363,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:30",
+    "date": "2026-12-18T15:57:05",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:367163"
   },
   {
@@ -3329,8 +3374,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:30",
+    "date": "2026-12-18T15:57:05",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:173463"
   },
   {
@@ -3340,8 +3385,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:35",
+    "date": "2026-12-18T15:57:08",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:42263",
     "pubchem_id": "8071"
   },
@@ -3352,8 +3397,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:35",
+    "date": "2026-12-18T15:57:08",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:36596"
   },
   {
@@ -3363,19 +3408,18 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:36",
+    "date": "2026-12-18T15:57:10",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:232541"
   },
   {
     "name": "dodecan-1-ol",
     "category": "Small molecule",
     "curation": [
-      "Jev",
+      "Manual",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:36",
+    "date": "2026-12-18T15:57:10",
     "chebi_id": "CHEBI:28878"
   },
   {
@@ -3385,8 +3429,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:37",
+    "date": "2026-12-18T15:57:10",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28748"
   },
   {
@@ -3396,8 +3440,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:38",
+    "date": "2026-12-18T15:57:12",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16236"
   },
   {
@@ -3407,8 +3451,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:40",
+    "date": "2026-12-18T15:57:13",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:178725",
     "pubchem_id": "7303"
   },
@@ -3419,8 +3463,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:40",
+    "date": "2026-12-18T15:57:13",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:30742"
   },
   {
@@ -3430,8 +3474,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:41",
+    "date": "2026-12-18T15:57:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:4904"
   },
   {
@@ -3441,8 +3485,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:45",
+    "date": "2026-12-18T15:57:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28300"
   },
   {
@@ -3452,8 +3496,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:45",
+    "date": "2026-12-18T15:57:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17754"
   },
   {
@@ -3463,8 +3507,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:51",
+    "date": "2026-12-18T15:57:22",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16240"
   },
   {
@@ -3473,8 +3517,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:52"
+    "date": "2026-12-18T15:57:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "hydroperoxides",
@@ -3483,8 +3527,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:52",
+    "date": "2026-12-18T15:57:23",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:35923"
   },
   {
@@ -3494,8 +3538,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:52",
+    "date": "2026-12-18T15:57:24",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:5855"
   },
   {
@@ -3505,8 +3549,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:53",
+    "date": "2026-12-18T15:57:24",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:44032"
   },
   {
@@ -3516,8 +3560,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:56",
+    "date": "2026-12-18T15:57:26",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "890"
   },
   {
@@ -3527,8 +3571,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:58",
+    "date": "2026-12-18T15:57:27",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "10104167"
   },
   {
@@ -3538,8 +3582,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:59",
+    "date": "2026-12-18T15:57:28",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16977",
     "pubchem_id": "5950"
   },
@@ -3550,8 +3594,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:02",
+    "date": "2026-12-18T15:57:30",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:31781"
   },
   {
@@ -3561,8 +3605,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:02",
+    "date": "2026-12-18T15:57:31",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:30794"
   },
   {
@@ -3572,8 +3616,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:05",
+    "date": "2026-12-18T15:57:33",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:6809"
   },
   {
@@ -3583,8 +3627,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:05",
+    "date": "2026-12-18T15:57:33",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17790"
   },
   {
@@ -3593,8 +3637,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:09"
+    "date": "2026-12-18T15:57:35",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "n-C28",
@@ -3602,8 +3646,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:09"
+    "date": "2026-12-18T15:57:36",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "n-Octacosane",
@@ -3612,8 +3656,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:12",
+    "date": "2026-12-18T15:57:38",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:32943",
     "pubchem_id": "12408"
   },
@@ -3623,8 +3667,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:13"
+    "date": "2026-12-18T15:57:38",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "n-alkane",
@@ -3632,8 +3676,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:14"
+    "date": "2026-12-18T15:57:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "n-hexadecane",
@@ -3642,17 +3686,19 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:15",
+    "date": "2026-12-18T15:57:40",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:45296"
   },
   {
     "name": "n-isopropylacrylamide",
     "category": "Small molecule",
     "curation": [
-      "Manual"
+      "Jev",
+      "Pubchem"
     ],
-    "date": "2026-12-14T23:51:17",
+    "date": "2026-12-18T15:57:42",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "16637"
   },
   {
@@ -3662,8 +3708,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:18",
+    "date": "2026-12-18T15:57:42",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:32943"
   },
   {
@@ -3673,8 +3719,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:21",
+    "date": "2026-12-18T15:57:44",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28897",
     "pubchem_id": "12391"
   },
@@ -3685,8 +3731,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:32",
+    "date": "2026-12-18T15:57:48",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:7496"
   },
   {
@@ -3696,8 +3742,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:36",
+    "date": "2026-12-18T15:57:51",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "5288631"
   },
   {
@@ -3706,8 +3752,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:37"
+    "date": "2026-12-18T15:57:53",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "olmesartan",
@@ -3716,9 +3762,17 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:37",
+    "date": "2026-12-18T15:57:53",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:48416"
+  },
+  {
+    "name": "organic structure-directing agents",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-18T15:57:54"
   },
   {
     "name": "oxyacids",
@@ -3727,8 +3781,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:38",
+    "date": "2026-12-18T15:57:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:24833"
   },
   {
@@ -3737,17 +3791,19 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:39"
+    "date": "2026-12-18T15:57:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "pNC",
     "category": "Small molecule",
     "curation": [
-      "Jev"
+      "Jev",
+      "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:41"
+    "date": "2026-12-18T15:57:57",
+    "model_name": "typesafe/jev-1.16",
+    "pubchem_id": "183685"
   },
   {
     "name": "pNPB",
@@ -3755,8 +3811,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:44"
+    "date": "2026-12-18T15:57:59",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "perfluorinated alcohols",
@@ -3764,8 +3820,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:49"
+    "date": "2026-12-18T15:58:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "phenytoin",
@@ -3774,8 +3830,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:49",
+    "date": "2026-12-18T15:58:04",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:8107"
   },
   {
@@ -3785,8 +3841,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:50",
+    "date": "2026-12-18T15:58:05",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:39462"
   },
   {
@@ -3796,8 +3852,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:55",
+    "date": "2026-12-18T15:58:09",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:231185",
     "pubchem_id": "7924"
   },
@@ -3807,8 +3863,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:57"
+    "date": "2026-12-18T15:58:11",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "pyridinylimidazoles",
@@ -3816,8 +3872,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:59"
+    "date": "2026-12-18T15:58:13",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "quaterphenylene dicarbonitriles",
@@ -3825,8 +3881,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:00"
+    "date": "2026-12-18T15:58:13",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ritonavir",
@@ -3835,8 +3891,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:01",
+    "date": "2026-12-18T15:58:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:45409"
   },
   {
@@ -3846,8 +3902,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:01",
+    "date": "2026-12-18T15:58:15",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:63621"
   },
   {
@@ -3857,9 +3913,9 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:03",
-    "chebi_id": "CHEBI:131809"
+    "date": "2026-12-18T15:58:16",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:138438"
   },
   {
     "name": "talsaclidine",
@@ -3868,8 +3924,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:04",
+    "date": "2026-12-18T15:58:18",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:754678"
   },
   {
@@ -3878,8 +3934,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:04"
+    "date": "2026-12-18T15:58:18",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "tipranavir",
@@ -3888,8 +3944,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:06",
+    "date": "2026-12-18T15:58:20",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:63628"
   },
   {
@@ -3899,8 +3955,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:08",
+    "date": "2026-12-18T15:58:22",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:164200"
   },
   {
@@ -3910,8 +3966,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:09",
+    "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16199"
   },
   {
@@ -3921,8 +3977,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:10",
+    "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:82702"
   },
   {
@@ -3931,20 +3987,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:58"
-  },
-  {
-    "name": "CL",
-    "category": "Ion",
-    "curation": [
-      "Jev",
-      "Pubchem"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:08",
-    "chebi_id": "CHEBI:29310",
-    "pubchem_id": "24526"
+    "date": "2026-12-18T15:54:56",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CaCl2",
@@ -3953,8 +3997,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:09",
+    "date": "2026-12-18T15:55:06",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:3312"
   },
   {
@@ -3963,8 +4007,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:10"
+    "date": "2026-12-18T15:55:07",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ClW",
@@ -3973,8 +4017,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:14",
+    "date": "2026-12-18T15:55:10",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17996"
   },
   {
@@ -3984,8 +4028,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:40",
+    "date": "2026-12-18T15:55:33",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:29033"
   },
   {
@@ -3995,8 +4039,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:57",
+    "date": "2026-12-18T15:55:50",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:29103"
   },
   {
@@ -4006,8 +4050,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:58",
+    "date": "2026-12-18T15:55:50",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:32588"
   },
   {
@@ -4017,8 +4061,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:59",
+    "date": "2026-12-18T15:55:51",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:172376"
   },
   {
@@ -4028,20 +4072,9 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:02",
-    "chebi_id": "CHEBI:18420"
-  },
-  {
-    "name": "NA",
-    "category": "Ion",
-    "curation": [
-      "Jev",
-      "Chebi"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:04",
-    "chebi_id": "CHEBI:29101"
+    "date": "2026-12-18T15:55:54",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:25107"
   },
   {
     "name": "NH3+",
@@ -4049,8 +4082,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:05"
+    "date": "2026-12-18T15:55:56",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "NH4+",
@@ -4059,8 +4092,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:05",
+    "date": "2026-12-18T15:55:57",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:28938"
   },
   {
@@ -4070,8 +4103,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:08",
+    "date": "2026-12-18T15:55:59",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16301",
     "pubchem_id": "946"
   },
@@ -4082,8 +4115,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:10",
+    "date": "2026-12-18T15:56:01",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17632",
     "pubchem_id": "943"
   },
@@ -4094,8 +4127,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:11",
+    "date": "2026-12-18T15:56:02",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:26710",
     "pubchem_id": "5234"
   },
@@ -4106,8 +4139,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:12",
+    "date": "2026-12-18T15:56:02",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:26710"
   },
   {
@@ -4116,8 +4149,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:12"
+    "date": "2026-12-18T15:56:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Nitrogen Oxyanions",
@@ -4125,26 +4158,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:13"
-  },
-  {
-    "name": "OSDA",
-    "category": "Ion",
-    "curation": [
-      "Manual"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:14"
-  },
-  {
-    "name": "Organic Structure-Directing Agents",
-    "category": "Ion",
-    "curation": [
-      "Jev"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-16T00:08:43"
+    "date": "2026-12-18T15:56:04",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "alkylammonium",
@@ -4152,8 +4167,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:52"
+    "date": "2026-12-18T15:56:39",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "ca",
@@ -4162,8 +4177,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:04",
+    "date": "2026-12-18T15:56:50",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "5460341"
   },
   {
@@ -4173,8 +4188,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:11",
+    "date": "2026-12-18T15:56:53",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:29108",
     "pubchem_id": "271"
   },
@@ -4185,8 +4200,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:12",
+    "date": "2026-12-18T15:56:53",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:22984"
   },
   {
@@ -4196,8 +4211,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:15",
+    "date": "2026-12-18T15:56:56",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17996"
   },
   {
@@ -4207,8 +4222,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:17",
+    "date": "2026-12-18T15:56:58",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:133341"
   },
   {
@@ -4216,24 +4231,22 @@
     "category": "Ion",
     "curation": [
       "Jev",
-      "Pubchem"
+      "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:19",
-    "chebi_id": "CHEBI:29310",
-    "pubchem_id": "24526"
+    "date": "2026-12-18T15:57:00",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:23116"
   },
   {
     "name": "cl-",
     "category": "Ion",
     "curation": [
       "Jev",
-      "Pubchem"
+      "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:28",
-    "chebi_id": "CHEBI:17996",
-    "pubchem_id": "312"
+    "date": "2026-12-18T15:57:02",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:17996"
   },
   {
     "name": "dihexadecylammonium",
@@ -4241,8 +4254,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:31"
+    "date": "2026-12-18T15:57:06",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "fluoride",
@@ -4251,8 +4264,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:42",
+    "date": "2026-12-18T15:57:14",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17051"
   },
   {
@@ -4262,8 +4275,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:49",
+    "date": "2026-12-18T15:57:21",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:30087"
   },
   {
@@ -4273,8 +4286,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:01",
+    "date": "2026-12-18T15:57:30",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:49713",
     "pubchem_id": "28486"
   },
@@ -4285,8 +4298,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:06",
+    "date": "2026-12-18T15:57:33",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:59338"
   },
   {
@@ -4296,8 +4309,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:08",
+    "date": "2026-12-18T15:57:35",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "74505"
   },
   {
@@ -4305,24 +4318,22 @@
     "category": "Ion",
     "curation": [
       "Jev",
-      "Pubchem"
+      "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:24",
-    "chebi_id": "CHEBI:26708",
-    "pubchem_id": "5360545"
+    "date": "2026-12-18T15:57:45",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:26708"
   },
   {
     "name": "na+",
     "category": "Ion",
     "curation": [
       "Jev",
-      "Pubchem"
+      "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:32",
-    "chebi_id": "CHEBI:29101",
-    "pubchem_id": "923"
+    "date": "2026-12-18T15:57:48",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:29101"
   },
   {
     "name": "nitrogen oxyanions",
@@ -4330,17 +4341,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:34"
-  },
-  {
-    "name": "organic structure-directing agents",
-    "category": "Ion",
-    "curation": [
-      "Manual"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:38"
+    "date": "2026-12-18T15:57:50",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "potassium",
@@ -4349,8 +4351,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:52",
+    "date": "2026-12-18T15:58:07",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:26216"
   },
   {
@@ -4360,8 +4362,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:03",
+    "date": "2026-12-18T15:58:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:26708"
   },
   {
@@ -4370,8 +4372,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:05"
+    "date": "2026-12-18T15:58:19",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "tetrapropylammonium",
@@ -4380,8 +4382,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:05",
+    "date": "2026-12-18T15:58:19",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:55319"
   },
   {
@@ -4391,8 +4393,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:07",
+    "date": "2026-12-18T15:58:22",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "3724478"
   },
   {
@@ -4402,8 +4404,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:57",
+    "date": "2026-12-18T15:54:56",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:50883",
     "pubchem_id": "66227"
   },
@@ -4414,21 +4416,10 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:01",
+    "date": "2026-12-18T15:54:59",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:50883",
     "pubchem_id": "66227"
-  },
-  {
-    "name": "Carbon Nanotube",
-    "category": "Material, polymer",
-    "curation": [
-      "Jev",
-      "Pubchem"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:12",
-    "pubchem_id": "5462310"
   },
   {
     "name": "Clathrate Hydrates",
@@ -4436,17 +4427,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:15"
-  },
-  {
-    "name": "DMA",
-    "category": "Material, polymer",
-    "curation": [
-      "Jev"
-    ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:26"
+    "date": "2026-12-18T15:55:10",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GO",
@@ -4455,8 +4437,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:43",
+    "date": "2026-12-18T15:55:36",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:132889"
   },
   {
@@ -4466,8 +4448,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:51",
+    "date": "2026-12-18T15:55:43",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:132889"
   },
   {
@@ -4477,8 +4459,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:15",
+    "date": "2026-12-18T15:56:06",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:53386"
   },
   {
@@ -4488,8 +4470,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:18",
+    "date": "2026-12-18T15:56:09",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:53228"
   },
   {
@@ -4499,8 +4481,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:18",
+    "date": "2026-12-18T15:56:09",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:46793"
   },
   {
@@ -4509,8 +4491,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:18"
+    "date": "2026-12-18T15:56:10",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PLA",
@@ -4519,8 +4501,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:19",
+    "date": "2026-12-18T15:56:11",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:53407"
   },
   {
@@ -4530,8 +4512,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:27",
+    "date": "2026-12-18T15:56:18",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:53277"
   },
   {
@@ -4540,8 +4522,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:30"
+    "date": "2026-12-18T15:56:20",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "TiO2",
@@ -4550,8 +4532,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:45",
+    "date": "2026-12-18T15:56:33",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:32234"
   },
   {
@@ -4561,8 +4543,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:02",
+    "date": "2026-12-18T15:56:48",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:50883"
   },
   {
@@ -4572,8 +4554,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:13",
+    "date": "2026-12-18T15:56:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:50594"
   },
   {
@@ -4582,8 +4564,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:28"
+    "date": "2026-12-18T15:57:03",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "clathrates",
@@ -4592,8 +4574,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:29",
+    "date": "2026-12-18T15:57:03",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:39024"
   },
   {
@@ -4602,7 +4584,7 @@
     "curation": [
       "Manual"
     ],
-    "date": "2026-12-15T23:51:29"
+    "date": "2026-12-18T15:57:03"
   },
   {
     "name": "cu(111)",
@@ -4610,8 +4592,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:30"
+    "date": "2026-12-18T15:57:04",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "fullerene",
@@ -4620,8 +4602,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:42",
+    "date": "2026-12-18T15:57:15",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:33416"
   },
   {
@@ -4631,8 +4613,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:49",
+    "date": "2026-12-18T15:57:20",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:36973"
   },
   {
@@ -4642,8 +4624,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:49",
+    "date": "2026-12-18T15:57:20",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:132889"
   },
   {
@@ -4652,8 +4634,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:33"
+    "date": "2026-12-18T15:57:49",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "nitrile butadiene rubber",
@@ -4661,8 +4643,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:34"
+    "date": "2026-12-18T15:57:50",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "pNIPAAm",
@@ -4670,8 +4652,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:42"
+    "date": "2026-12-18T15:57:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "pNIPAAm-co-acrylamide",
@@ -4679,8 +4661,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:43"
+    "date": "2026-12-18T15:57:58",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "pNIPAAm-co-dimethylacrylamide",
@@ -4688,8 +4670,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:43"
+    "date": "2026-12-18T15:57:59",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "poly(ethylene glycol)",
@@ -4698,8 +4680,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:51",
+    "date": "2026-12-18T15:58:05",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:46793"
   },
   {
@@ -4709,8 +4691,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:51",
+    "date": "2026-12-18T15:58:05",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:60159"
   },
   {
@@ -4720,8 +4702,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:51",
+    "date": "2026-12-18T15:58:06",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:60159"
   },
   {
@@ -4731,8 +4713,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:52",
+    "date": "2026-12-18T15:58:06",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:53277"
   },
   {
@@ -4741,8 +4723,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:02"
+    "date": "2026-12-18T15:58:16",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "titanium dioxide",
@@ -4751,8 +4733,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:06",
+    "date": "2026-12-18T15:58:20",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:32234"
   },
   {
@@ -4761,8 +4743,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:04"
+    "date": "2026-12-18T15:55:56",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "carbohydrates",
@@ -4771,8 +4753,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:13",
+    "date": "2026-12-18T15:56:54",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16646"
   },
   {
@@ -4781,8 +4763,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:14"
+    "date": "2026-12-18T15:56:55",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "chondroitin 4-sulfate hexamer",
@@ -4790,8 +4772,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:17"
+    "date": "2026-12-18T15:56:59",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "furanose",
@@ -4799,8 +4781,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:43"
+    "date": "2026-12-18T15:57:15",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "glucose",
@@ -4809,8 +4791,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:44",
+    "date": "2026-12-18T15:57:16",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17234"
   },
   {
@@ -4820,8 +4802,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:44",
+    "date": "2026-12-18T15:57:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:24278"
   },
   {
@@ -4831,8 +4813,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:45",
+    "date": "2026-12-18T15:57:17",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:167559"
   },
   {
@@ -4841,8 +4823,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:50"
+    "date": "2026-12-18T15:57:22",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "maltopentose",
@@ -4851,8 +4833,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:04",
+    "date": "2026-12-18T15:57:32",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:62006",
     "pubchem_id": "124005"
   },
@@ -4863,8 +4845,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:04",
+    "date": "2026-12-18T15:57:32",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:37684"
   },
   {
@@ -4873,8 +4855,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:15"
+    "date": "2026-12-18T15:57:40",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "octaose",
@@ -4882,8 +4864,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:36"
+    "date": "2026-12-18T15:57:52",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "oligosaccharide",
@@ -4892,8 +4874,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:37",
+    "date": "2026-12-18T15:57:53",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:50699"
   },
   {
@@ -4903,8 +4885,8 @@
       "Jev",
       "Pubchem"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:59",
+    "date": "2026-12-18T15:58:12",
+    "model_name": "typesafe/jev-1.16",
     "pubchem_id": "137184495"
   },
   {
@@ -4914,8 +4896,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:01",
+    "date": "2026-12-18T15:58:15",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16646"
   },
   {
@@ -4925,8 +4907,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:54:50",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "5'-GCGGCGCGCCGC-3'",
@@ -4935,8 +4917,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:54:50",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "5'-GCTAAAAAACCG-3'",
@@ -4945,8 +4927,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:54:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "Basket-type G-Quadruplex",
@@ -4954,8 +4936,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:16:59"
+    "date": "2026-12-18T15:54:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "DNA aptamer",
@@ -4963,8 +4945,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:29"
+    "date": "2026-12-18T15:55:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "GC-analogue Sequence",
@@ -4972,8 +4954,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:41"
+    "date": "2026-12-18T15:55:34",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "LNA",
@@ -4981,8 +4963,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:58"
+    "date": "2026-12-18T15:55:51",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "RNV66",
@@ -4990,8 +4972,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:34"
+    "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "[UG]12",
@@ -5000,8 +4982,8 @@
       "REGEX",
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:49"
+    "date": "2026-12-18T15:56:36",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "aptamer",
@@ -5009,8 +4991,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:55"
+    "date": "2026-12-18T15:56:41",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "basket-type DNA G-quadruplex",
@@ -5018,8 +5000,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:57"
+    "date": "2026-12-18T15:56:44",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "dsDNA",
@@ -5027,8 +5009,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:37"
+    "date": "2026-12-18T15:57:10",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "locked nucleic acid",
@@ -5036,8 +5018,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:01"
+    "date": "2026-12-18T15:57:30",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "v7t1",
@@ -5045,8 +5027,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:21:09"
+    "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "H2",
@@ -5055,8 +5037,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:52",
+    "date": "2026-12-18T15:55:44",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:18276"
   },
   {
@@ -5066,8 +5048,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:17:52",
+    "date": "2026-12-18T15:55:44",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16136"
   },
   {
@@ -5077,8 +5059,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:13",
+    "date": "2026-12-18T15:56:04",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:25812"
   },
   {
@@ -5087,8 +5069,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:51"
+    "date": "2026-12-18T15:56:38",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "atmospheric aerosols",
@@ -5096,8 +5078,8 @@
     "curation": [
       "Jev"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:18:56"
+    "date": "2026-12-18T15:56:42",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "hydrogen sulfide",
@@ -5106,8 +5088,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:19:51",
+    "date": "2026-12-18T15:57:23",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16136"
   },
   {
@@ -5117,8 +5099,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:05",
+    "date": "2026-12-18T15:57:33",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16183"
   },
   {
@@ -5128,8 +5110,8 @@
       "Jev",
       "Chebi"
     ],
-    "model_name": "typesafe/jev-1.14",
-    "date": "2026-12-14T12:20:32",
+    "date": "2026-12-18T15:57:48",
+    "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:33310"
   },
   {
@@ -5138,7 +5120,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:40"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "1BFC",
@@ -5146,7 +5128,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:40"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "1FPY",
@@ -5154,7 +5136,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:40"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "1Z7Z",
@@ -5162,7 +5144,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:41"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "2AXM",
@@ -5170,7 +5152,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:43"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "2KF7",
@@ -5178,7 +5160,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:43"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "2M0B",
@@ -5186,7 +5168,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:43"
+    "date": "2026-12-18T15:53:12"
   },
   {
     "name": "2OJW",
@@ -5194,7 +5176,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:44"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "2OZ4",
@@ -5202,7 +5184,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:44"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "2RJY",
@@ -5210,7 +5192,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:44"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "3EML",
@@ -5218,7 +5200,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:46"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "3EMN",
@@ -5226,7 +5208,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:46"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "3G5U",
@@ -5234,7 +5216,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:46"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "4EFL",
@@ -5242,7 +5224,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:48"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "4HKR",
@@ -5250,7 +5232,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:48"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "4KSB",
@@ -5258,7 +5240,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:48"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "4M1M",
@@ -5266,7 +5248,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:13"
   },
   {
     "name": "4N8W",
@@ -5274,7 +5256,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4PBE",
@@ -5282,7 +5264,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4PBF",
@@ -5290,7 +5272,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4PCN",
@@ -5298,7 +5280,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4PCP",
@@ -5306,7 +5288,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4PTC",
@@ -5314,7 +5296,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4XAG",
@@ -5322,7 +5304,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4XAY",
@@ -5330,7 +5312,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4YAY",
@@ -5338,7 +5320,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:49"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "4ZUD",
@@ -5346,7 +5328,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:53:14"
   },
   {
     "name": "5E11",
@@ -5354,7 +5336,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "5TFK",
@@ -5362,7 +5344,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6AKI",
@@ -5370,7 +5352,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6BBF",
@@ -5378,7 +5360,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:50"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6BE6",
@@ -5386,7 +5368,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6GN1",
@@ -5394,7 +5376,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6LU7",
@@ -5402,7 +5384,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6M0J",
@@ -5410,7 +5392,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6O3C",
@@ -5418,7 +5400,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6VSB",
@@ -5426,7 +5408,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "6hyc",
@@ -5434,7 +5416,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:15"
   },
   {
     "name": "7CEL",
@@ -5442,7 +5424,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:16"
   },
   {
     "name": "7jy9",
@@ -5450,7 +5432,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:16"
   },
   {
     "name": "9EX6",
@@ -5458,7 +5440,7 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:51"
+    "date": "2026-12-18T15:53:16"
   },
   {
     "name": "9F5N",
@@ -5466,6 +5448,6 @@
     "curation": [
       "PDB"
     ],
-    "date": "2026-12-14T12:16:52"
+    "date": "2026-12-18T15:53:16"
   }
 ]
