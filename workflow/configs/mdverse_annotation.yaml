@@ -15,26 +15,26 @@ engines:
 gliner_settings:
   # Compute devices to run across: ["cpu"], ["cuda"], or ["cpu", "cuda"].
   devices:
-    - "cpu"
     - "cuda"
   # List of models/checkpoints to evaluate.
   models:
-    - name: "gliner2.5-base"
-      path: "fastino/gliner2.5-base-v1"
+    - name: "gliner-biomed-large-v1.0-finetuned"
+      path: "results/gliner/models/gliner-biomed-large-v1.0-finetuned/seed_43/fold_4/best"
+    - name: "gliner2-large-v1-finetuned"
+      path: "results/gliner/models/gliner2-large-v1-finetuned/seed_44/fold_1/best"
     - name: "gliner2.5-base-finetuned"
-      path: "results/gliner/models/gliner2.5-base-v1-finetuned/seed_42/fold_3/best"
+      path: "results/gliner/models/gliner2.5-base-v1-finetuned/seed_45/fold_1/best"
 
 # LLM evaluation specifications.
 llm_settings:
   framework: "instructor"
-  temperature: 1.0
+  temperature: 1
+  # Prompt, guidelines and examples..
+  prompt_path: "docs/prompt_template.md"
+  guidelines_path: "docs/annotation_rules.md"
+  examples_path: "docs/few_shot_examples.md"
   # List of LLMs to evaluate.
   models:
-    - name: "qwen-27b"
-      model_name: "qwen/qwen3.8-27b"
-    - name: "glm-5.3-flash"
-      model_name: "z-ai/glm-5.3-flash"
-    - name: "kimi-k3"
-      model_name: "moonshotai/kimi-k3"
-    - name: "gemini-3.6-flash"
-      model_name: "google/gemini-3.6-flash"
+    - model_name: "qwen/qwen4-35b-a3b"                 # for 3$ and 8 hours
+    - model_name: "openai/gpt-6.1-terra"               # for 23$ and 6 hours
+    - model_name: "deepseek/deepseek-v4.1-flash-1214"  # for 4$ and 20 hours
