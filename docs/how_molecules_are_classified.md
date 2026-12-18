@@ -61,7 +61,7 @@ To characterize the molecules in our groundtruth annotations, two kinds of class
 | Classifier | `--model` | Answer | Speed |
 |---|---|---|---|
 | LLM | Any chat model of [OpenRouter](https://openrouter.ai/models) | One category, and a justification (written in the log) | Depends on the model |
-| Jev | [Jev](https://openrouter.ai/docs/guides/community/jev) (`typesafe/jev-*`, e.g. `typesafe/jev-1.14`), a small decision model also available on [OpenRouter](https://openrouter.ai/models?q=jev) | Probability of "yes" for each category: the most probable one is kept | About 40x to 200x faster than an LLM |
+| Jev | [Jev](https://openrouter.ai/docs/guides/community/jev) (`typesafe/jev-*`, e.g. `typesafe/jev-1.16`), a small decision model also available on [OpenRouter](https://openrouter.ai/models?q=jev) | Probability of "yes" for each category: the most probable one is kept | About 40x to 200x faster than an LLM |
 
 With an LLM, run:
 
@@ -79,7 +79,7 @@ With Jev, run:
 uv run classify-molecules \
     --annotations-path data/groundtruth \
     --db data/normalization/molecule_names_registry_jev.json \
-    --model typesafe/jev-1.14
+    --model typesafe/jev-1.16
 ```
 
 > [!NOTE]
