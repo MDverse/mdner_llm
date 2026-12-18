@@ -24,7 +24,7 @@ from gliner2 import AutoExtractor
 from gliner2.processor import WhitespaceTokenSplitter
 
 from mdner_llm.annotations.categories import CATEGORIES, SHORT_LABELS
-from mdner_llm.common import ensure_dir, sanitize_filename
+from mdner_llm.common import ensure_dir, has_annotation, sanitize_filename
 from mdner_llm.llm.extract_entities_with_llm import (
     save_formated_response_with_metadata_to_json,
 )
@@ -406,6 +406,11 @@ def extract_entities_with_gliner_all_texts(
     is_flag=True,
     help="Merge adjacent entities of the same label (word-level models).",
 )
+@click.option(
+    "--skip-existing",
+    is_flag=True,
+    help="Skip texts that already have an output JSON in the output directory.",
+)
 def run_main_from_cli(
     model_path: str,
     output_dir: Path,
@@ -416,15 +421,22 @@ def run_main_from_cli(
     *,
     short_labels: bool,
     merge_adjacent: bool,
+    skip_existing: bool,
 ) -> None:
     """Extract entities from all JSON texts of a directory or of a list."""
     # Load .env (e.g. HF_TOKEN for authenticated Hugging Face downloads).
     load_dotenv()
     logger = create_logger(level="INFO")
     # Load the texts to annotate with their ground truths, JSON paths and URLs.
-    texts, groundtruths, json_paths, urls = load_texts(
-        find_json_paths(texts_path), logger=logger
-    )
+    json_paths = find_json_paths(texts_path)
+    if skip_existing:
+        # Resume after an interruption: texts already annotated are skipped.
+        remaining = [
+            path for path in json_paths if not has_annotation(output_dir, path)
+        ]
+        logger.info(f"Skipping {len(json_paths) - len(remaining)} annotated texts.")
+        json_paths = remaining
+    texts, groundtruths, json_paths, urls = load_texts(json_paths, logger=logger)
     # Short names for models trained on short labels, else full descriptions.
     labels = SHORT_LABELS if short_labels else CATEGORIES
     # Extract the entities of every text and save one JSON per text.

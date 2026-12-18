@@ -7,7 +7,7 @@ from pathlib import Path
 import click
 import loguru
 
-from mdner_llm.common import ensure_dir, sanitize_filename
+from mdner_llm.common import ensure_dir, has_annotation, sanitize_filename
 from mdner_llm.llm.extract_entities_with_llm import extract_entities
 from mdner_llm.logger import create_logger
 
@@ -25,10 +25,19 @@ def extract_entities_all_texts(
     max_retries: int,
     tag: str = "",
     logger: "create_logger" = loguru.logger,
+    *,
+    skip_existing: bool = False,
 ) -> None:
     """Run entity extraction on multiple annotation files."""
     logger.info("Starting batch entity extraction.")
     selected_files = list(texts_path.glob("*.json"))
+    if skip_existing:
+        # Resume after an interruption: texts already annotated are skipped.
+        nb_files = len(selected_files)
+        selected_files = [
+            path for path in selected_files if not has_annotation(output_dir, path)
+        ]
+        logger.info(f"Skipping {nb_files - len(selected_files)} annotated texts.")
     total_files = len(selected_files)
     # Process each file and extract entities
     start_time = datetime.now(UTC)
@@ -137,6 +146,11 @@ def extract_entities_all_texts(
     type=int,
     help="Maximum number of retries in case of API or validation failure.",
 )
+@click.option(
+    "--skip-existing",
+    is_flag=True,
+    help="Skip texts that already have an output JSON in the output directory.",
+)
 def run_main_from_cli(
     texts_path: Path,
     model: str,
@@ -149,6 +163,8 @@ def run_main_from_cli(
     temperature: float | None,
     output_dir: Path,
     max_retries: int,
+    *,
+    skip_existing: bool,
 ) -> None:
     """CLI entrypoint."""
     # Initialize logger with a unique log file for this run
@@ -169,6 +185,7 @@ def run_main_from_cli(
         output_dir=output_dir,
         max_retries=max_retries,
         logger=logger,
+        skip_existing=skip_existing,
     )
 
 

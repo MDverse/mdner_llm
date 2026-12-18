@@ -1,5 +1,6 @@
 """Common utility functions used across the project."""
 
+import glob
 import os
 import re
 import unicodedata
@@ -54,6 +55,20 @@ def sanitize_filename(s: str) -> str:
         A sanitized string safe for use as a filename.
     """
     return re.sub(r"[^\w\-_.]", "_", s)
+
+
+def has_annotation(output_dir: Path, text_path: Path) -> bool:
+    """Tell if a text already has an output JSON, e.g. "zenodo_123_<...>.json".
+
+    Returns
+    -------
+    bool
+        True if output_dir contains a JSON file starting with the text name.
+    """
+    prefixes = {text_path.stem, sanitize_filename(text_path.stem)}
+    return any(
+        any(output_dir.glob(f"{glob.escape(prefix)}_*.json")) for prefix in prefixes
+    )
 
 
 def load_api_key(key: str) -> str:
