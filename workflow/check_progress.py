@@ -2,7 +2,6 @@
 
 from collections.abc import Mapping
 from datetime import datetime
-from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -176,17 +175,9 @@ def report_llm(log: Any, config: Mapping[str, Any]) -> None:
             directory = raw_root / f"{BASELINE_SCENARIO}_run{run}"
             row(f"determinism/run_{run}", model, directory / sanitize_filename(model))
     log_separator(log)
-    # Temperature-one consensus reuses baseline outputs,
-    # other temperatures have separate folders.
-    consensus_root = output_dir / "inferences" / "consensus_raw"
-    for temperature in config.get("consensus_temperatures", [1.0]):
-        root = (
-            baseline_root
-            if Decimal(str(temperature)) == 1
-            else consensus_root / f"temp_{temperature}"
-        )
-        for model in get_consensus_models(config):
-            row(f"consensus/temp_{temperature}", model, root / sanitize_filename(model))
+    # The consensus reuses the full evaluation runs.
+    for model in get_consensus_models(config):
+        row("consensus", model, baseline_root / sanitize_filename(model))
 
 
 def report_gliner(log: Any, config: Mapping[str, Any], target: int) -> None:
@@ -252,7 +243,7 @@ def report_mdverse(log: Any, config: Mapping[str, Any]) -> None:
                 "GLiNER",
                 f"MDverse annotation ({device_str.upper()})",
                 name,
-                Path(f"results/mdverse/gliner/{sanitize_filename(name)}_{device_str}"),
+                Path(f"results/mdverse/inferences/gliner/{sanitize_filename(name)}_{device_str}"),
                 target,
             )
     # LLM models through API.
@@ -267,7 +258,7 @@ def report_mdverse(log: Any, config: Mapping[str, Any]) -> None:
             "LLM",
             "MDverse annotation (API)",
             name,
-            Path(f"results/mdverse/llm/{sanitize_filename(name)}_api"),
+            Path(f"results/mdverse/inferences/llm/{sanitize_filename(name)}_api"),
             target,
         )
 

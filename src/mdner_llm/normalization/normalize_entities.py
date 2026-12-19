@@ -384,7 +384,6 @@ def main(
 @click.option(
     "--model-name",
     type=str,
-    required=True,
     help="Name of the LLM model to use for simulation time normalization.",
 )
 @click.option(
@@ -399,13 +398,25 @@ def main(
 )
 def run_main_from_cli(
     inferences_dir: Path,
-    ffm_db_path: Path,
-    softname_db_path: Path,
-    model_name: str,
+    ffm_db_path: Path | None,
+    softname_db_path: Path | None,
+    model_name: str | None,
     output_dir: Path,
     hallucination_only: bool,
 ) -> None:
-    """Run the normalization process from the command line."""
+    """Run the normalization process from the command line.
+
+    Raises
+    ------
+    click.UsageError
+        If an option required by the full normalization is missing.
+    """
+    if not hallucination_only and not (ffm_db_path and softname_db_path and model_name):
+        msg = (
+            "--ffm-db-path, --softname-db-path and --model-name are required "
+            "unless --hallucination-only is set."
+        )
+        raise click.UsageError(msg)
     main(
         inferences_dir,
         ffm_db_path,

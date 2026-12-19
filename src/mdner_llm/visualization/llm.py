@@ -1,106 +1,166 @@
 """Module for visualizing LLM performance."""
 
 import json
-from itertools import combinations
 from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from pandas.io.formats.style import Styler
+from plotly.colors import sample_colorscale
 from plotly.subplots import make_subplots
 
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
+HEATMAP_COLORS = ["#F6E1EC", "#A3306A"]
+# Color gradient of each group of models, from light to dark
+GROUP_GRADIENTS = [
+    ["#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8", "#0c2c84"],  # Green to blue
+    ["#f3bfd6", "#d0609a", "#8e2259"],  # Pink to plum
+]
+# Horizontal legend centered above the plot
+LEGEND_STYLE = {"orientation": "h", "x": 0.5, "xanchor": "center", "yanchor": "bottom"}
+# Families of the consensus figure, from top to bottom
+FAMILY_COLORS = {
+    "Small LLM (single run)": "#BDD7EE",
+    "Consensus of small LLMs": "#1F77B4",
+    "Frontier LLM": "#595959",
+}
+# Titles that cannot be derived from the metric name
+METRIC_TITLES = {
+    "correct_format_(%)": "Correct format<br>(%)",
+    "hallucinations_(%)": "Hallucinations<br>(%)",
+    "cost_total_($)": "Total cost",
+    "inference_time_total_(s)": "Total time",
+}
 
-def plot_strategy_heatmap(
-    raw_df: pd.DataFrame, metric: str, model: str | None = None
-) -> go.Figure:
-    """Plot mean metric per prompting strategy as an annotated 2x2 heatmap.
 
-    Parameters
-    ----------
-    raw_df : pd.DataFrame
-        Strategy benchmark results.
-    metric : str
-        Metric column to plot (e.g. "f1", "precision", "recall").
-    model : str | None
-        If given, only plot this model; otherwise average over all models.
+def load_results(file_path_or_df: str | pd.DataFrame) -> pd.DataFrame:
+    """Read the results from a CSV file, unless they are already loaded.
 
     Returns
     -------
-    go.Figure
-        Annotated Plotly heatmap.
+    pd.DataFrame
+        Evaluation results.
     """
-    if model is not None:
-        raw_df = raw_df[raw_df["name"] == model]
-    micro_df = raw_df[raw_df["category"] == "OVERALL_MICRO"].assign(
-        Strategy=lambda frame: (
-            frame["framework"]
-            .str.lower()
-            .str.contains("instructor")
-            .map({False: "Free text", True: "With Instructor"})
-        ),
-        Prompt=lambda frame: (
-            frame["with_guideline"]
-            .astype(bool)
-            .map({False: "Minimal rules", True: "Full guidelines"})
-        ),
+    if isinstance(file_path_or_df, str):
+        return pd.read_csv(file_path_or_df)
+    return file_path_or_df
+
+
+def save_figure(fig: go.Figure, output_path: str | Path | None) -> None:
+    """Save a figure (format given by the extension), if a path is given."""
+    if output_path:
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+        fig.write_image(output_path, scale=3)
+
+
+def format_score(score: float, best_score: float | None = None) -> str:
+    """Format a score with 2 decimals, in bold when it is the best one.
+
+    Returns
+    -------
+    str
+        Formatted score, as HTML.
+    """
+    text = f"{score:.2f}"
+    return f"<b>{text}</b>" if round(score, 2) == best_score else text
+
+
+def label_strategies(
+    results: pd.DataFrame,
+    instructor_labels: tuple[str, str],
+    guideline_labels: tuple[str, str],
+) -> tuple[pd.Series, pd.Series]:
+    """Label the use of Instructor and of the guidelines in each row.
+
+    Labels are given as (without, with).
+
+    Returns
+    -------
+    tuple[pd.Series, pd.Series]
+        Instructor labels and guideline labels.
+    """
+    with_instructor = results["framework"].str.lower().str.contains("instructor")
+    with_guideline = results["with_guideline"].astype(bool)
+    return (
+        with_instructor.map({False: instructor_labels[0], True: instructor_labels[1]}),
+        with_guideline.map({False: guideline_labels[0], True: guideline_labels[1]}),
     )
-    summary = micro_df.groupby(["Strategy", "Prompt"]).agg(
+
+
+def style_table(table: pd.DataFrame, formats: dict[str, str]) -> Styler:
+    """Center a table and format its numeric columns.
+
+    Returns
+    -------
+    Styler
+        Formatted table, with "-" for missing values.
+    """
+    return (
+        table.style.format(formats, na_rep="-")
+        .set_properties(**{"text-align": "center"})
+        .set_table_styles([{"selector": "th", "props": [("text-align", "center")]}])
+    )
+
+
+def build_strategy_heatmap(micro_df: pd.DataFrame, metric: str) -> go.Heatmap:
+    """Build the annotated 2x2 heatmap of the mean metric per prompting strategy.
+
+    Returns
+    -------
+    go.Heatmap
+        Rows: without/with Instructor, columns: minimal rules/full guidelines.
+    """
+    instructor_labels = ("Free text", "With Instructor")
+    guideline_labels = ("Minimal rules", "Full guidelines")
+    strategy, prompt = label_strategies(micro_df, instructor_labels, guideline_labels)
+    summary = micro_df.groupby(
+        [strategy.rename("Strategy"), prompt.rename("Prompt")]
+    ).agg(
         mean=(metric, "mean"),
         std=(metric, "std"),
         valid=("correct_format_(%)", "mean"),
         hallucinations=("hallucinations_(%)", "mean"),
     )
-    # Cell text: mean ± std, then valid format and hallucinations in small font.
-    summary["label"] = summary.apply(
-        lambda row: (
-            f"<b>{row['mean']:.2f}</b>"
-            + (f" ± {row['std']:.1f}" if pd.notna(row["std"]) else "")
-            + "<br>"
-            f"<span style='font-size:11px'>{row['valid']:.0f}% valid · "
-            f"{row['hallucinations']:.1f}% halluc.</span>"
-        ),
-        axis=1,
-    )
-    order = {
-        "index": ["Free text", "With Instructor"],
-        "columns": ["Minimal rules", "Full guidelines"],
-    }
-    # Reshape to a 2x2 grid (rows: Strategy, columns: Prompt).
-    grid = summary.reset_index().pivot_table(
+    # Cell text: mean ± std, then format and hallucinations in small
+    summary["label"] = [
+        f"<b>{row.mean:.2f}</b>"
+        + (f" ± {row.std:.1f}" if pd.notna(row.std) else "")
+        + f"<br><span style='font-size:11px'>{row.valid:.0f}% valid · "
+        f"{row.hallucinations:.1f}% halluc.</span>"
+        for row in summary.itertuples()
+    ]
+    # Reshape to 2x2 grids
+    grid = summary.pivot_table(
         index="Strategy", columns="Prompt", values=["mean", "label"], aggfunc="first"
     )
-    means = grid["mean"].reindex(**order)
-    labels = grid["label"].reindex(**order)
-    fig = px.imshow(means, color_continuous_scale=["#F6E1EC", "#A3306A"], aspect="auto")
-    fig.update_traces(
-        text=labels.to_numpy(), texttemplate="%{text}", textfont_size=20, xgap=8, ygap=8
+    means, labels = (
+        grid[column].reindex(index=instructor_labels, columns=guideline_labels)
+        for column in ("mean", "label")
     )
-    metric_label = "F1" if metric == "f1" else metric.capitalize()
-    if model is not None:
-        title = f"<b>{metric_label} of {model}</b>"
-    else:
-        title = f"<b>Mean {metric_label} of {micro_df['name'].nunique()} models</b>"
-    fig.update_layout(
-        title=title,
-        coloraxis_showscale=False,
-        width=520,
-        height=380,
-        xaxis={"side": "top", "title": None, "showline": False, "ticks": ""},
-        yaxis={"title": None, "showline": False, "ticks": ""},
-        template="simple_white",
-        margin={"l": 10, "r": 10, "t": 80, "b": 10},
-        font_family="Inter, Arial, sans-serif",
+    # One color scale per heatmap
+    return (
+        px.imshow(means)
+        .data[0]
+        .update(
+            coloraxis=None,
+            colorscale=HEATMAP_COLORS,
+            showscale=False,
+            text=labels.to_numpy(),
+            texttemplate="%{text}",
+            textfont_size=20,
+            xgap=8,
+            ygap=8,
+        )
     )
-    return fig
 
 
 def plot_strategy_heatmaps(
     raw_df: pd.DataFrame,
     metrics: list[str] | None = None,
     model: str | None = None,
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot the strategy heatmaps of several metrics side by side on one row.
 
@@ -112,6 +172,8 @@ def plot_strategy_heatmaps(
         Metric columns to plot, one heatmap each. Defaults to F1, precision, recall.
     model : str | None
         If given, only plot this model; otherwise average over all models.
+    output_path : str | Path | None
+        If given, save the figure there.
 
     Returns
     -------
@@ -119,7 +181,12 @@ def plot_strategy_heatmaps(
         One-row Plotly figure with one annotated heatmap per metric.
     """
     metrics = metrics or ["f1", "precision", "recall"]
-    figures = [plot_strategy_heatmap(raw_df, metric, model) for metric in metrics]
+    micro_df = raw_df[raw_df["category"] == "OVERALL_MICRO"]
+    if model is not None:
+        micro_df = micro_df[micro_df["name"] == model]
+        title = f"<b>Scores of {model}</b>"
+    else:
+        title = f"<b>Mean Scores of {micro_df['name'].nunique()} models</b>"
     fig = make_subplots(
         rows=1,
         cols=len(metrics),
@@ -130,18 +197,11 @@ def plot_strategy_heatmaps(
             for metric in metrics
         ],
     )
-    for col, sub_fig in enumerate(figures, start=1):
-        trace = sub_fig.data[0]
-        # Give each heatmap its own color scale, since metrics have different ranges.
-        trace.update(coloraxis=None, colorscale=["#F6E1EC", "#A3306A"], showscale=False)
-        fig.add_trace(trace, row=1, col=col)
-    # Keep the single-heatmap title, without its metric name.
-    title = figures[0].layout.title.text.replace(
-        "F1" if metrics[0] == "f1" else metrics[0].capitalize(), "Scores", 1
-    )
+    for col, metric in enumerate(metrics, start=1):
+        fig.add_trace(build_strategy_heatmap(micro_df, metric), row=1, col=col)
     fig.update_xaxes(side="top", showline=False, ticks="")
     fig.update_yaxes(showline=False, ticks="", autorange="reversed")
-    # Move the metric names above the "Minimal rules / Full guidelines" ticks.
+    # Metric names above the column names
     fig.update_annotations(yshift=30)
     fig.update_layout(
         title=title,
@@ -151,6 +211,7 @@ def plot_strategy_heatmaps(
         margin={"l": 10, "r": 10, "t": 130, "b": 10},
         font_family="Inter, Arial, sans-serif",
     )
+    save_figure(fig, output_path)
     return fig
 
 
@@ -162,79 +223,103 @@ def display_strategies_table(file_path_or_df: str | pd.DataFrame) -> Styler:
     Styler
         A pandas Styler object representing the formatted ablation table.
     """
-    raw_df = (
-        pd.read_csv(file_path_or_df)
-        if isinstance(file_path_or_df, str)
-        else file_path_or_df.copy()
-    )
-    # Filter micro and macro evaluation summaries.
-    eval_df = raw_df[raw_df["category"].isin(["OVERALL_MICRO", "OVERALL_MACRO"])].copy()
-    # Extract per-run metrics from micro rows and map macro F1 scores.
-    micro_df = eval_df[eval_df["category"] == "OVERALL_MICRO"].copy()
-    macro_series = eval_df[eval_df["category"] == "OVERALL_MACRO"].set_index(
-        ["name", "framework", "with_guideline"]
-    )["f1"]
-    micro_df["Macro F1"] = micro_df.set_index(
-        ["name", "framework", "with_guideline"]
-    ).index.map(macro_series)
-    # Standardize boolean flags for Instructor usage and Guideline inclusion.
-    micro_df["Instructor"] = (
-        micro_df["framework"]
-        .str.lower()
-        .str.contains("instructor")
-        .map({True: "✓", False: "✗"})
-    )
-    micro_df["Guidelines"] = (
-        micro_df["with_guideline"].astype(bool).map({True: "✓", False: "✗"})
-    )
-    # Assign publication column names and sort by model and strategy hierarchy.
-    ablation_table = (
-        micro_df.assign(
-            **{
-                "Model": micro_df["name"],
-                "Valid Format (%)": micro_df["correct_format_(%)"],
-                "Hallucinations (%)": micro_df["hallucinations_(%)"],
-                "Precision": micro_df["precision_with_no_hallucination"],
-                "Micro F1": micro_df["f1_with_no_hallucination"],
-                "Latency by entity (s)": micro_df["inference_time_by_entity_(s)"],
-                "Cost by entity ($)": micro_df["cost_by_entity_($)"],
-            }
-        )[
-            [
-                "Model",
-                "Instructor",
-                "Guidelines",
-                "Valid Format (%)",
-                "Hallucinations (%)",
-                "Precision",
-                "Micro F1",
-                "Macro F1",
-                "Latency by entity (s)",
-                "Cost by entity ($)",
-            ]
+    results = load_results(file_path_or_df)
+    strategy_keys = ["name", "framework", "with_guideline"]
+    macro_df = results[results["category"] == "OVERALL_MACRO"].set_index(strategy_keys)
+    micro_df = results[results["category"] == "OVERALL_MICRO"]
+    instructor, guidelines = label_strategies(micro_df, ("✗", "✓"), ("✗", "✓"))
+    table = pd.DataFrame(
+        {
+            "Model": micro_df["name"],
+            "Instructor": instructor,
+            "Guidelines": guidelines,
+            "Valid Format (%)": micro_df["correct_format_(%)"],
+            "Hallucinations (%)": micro_df["hallucinations_(%)"],
+            "Precision": micro_df["precision_with_no_hallucination"],
+            "Micro F1": micro_df["f1_with_no_hallucination"],
+            "Macro F1": micro_df.set_index(strategy_keys).index.map(macro_df["f1"]),
+            "Latency by entity (s)": micro_df["inference_time_by_entity_(s)"],
+            "Cost by entity ($)": micro_df["cost_by_entity_($)"],
+        }
+    ).sort_values(["Model", "Instructor", "Guidelines"], ignore_index=True)
+    # No decimals for percentages
+    formats = {
+        column: "{:.0f}" if "%" in column else "{:.2f}" for column in table.columns[3:]
+    }
+    return style_table(table, formats)
+
+
+def style_models(
+    available_models: list[str], model_groups: dict[str, list[str]] | None
+) -> list[tuple[str, str, str | None]]:
+    """Give a color to each model, with one color family per group if any.
+
+    Returns
+    -------
+    list[tuple[str, str, str | None]]
+        (model, color, group) of each available model, in display order.
+    """
+    if not model_groups:
+        colors = generate_palette(len(available_models))
+        return [
+            (model, color, None)
+            for model, color in zip(available_models, colors, strict=True)
         ]
-        .sort_values(
-            ["Model", "Instructor", "Guidelines"], ascending=[True, True, True]
+    styles = []
+    for (group, models), gradient in zip(
+        model_groups.items(), GROUP_GRADIENTS, strict=False
+    ):
+        kept = [model for model in models if model in available_models]
+        # Evenly spread colors
+        shades = [rank / max(len(kept) - 1, 1) for rank in range(len(kept))]
+        colors = sample_colorscale(gradient, shades)
+        styles += [
+            (model, color, group) for model, color in zip(kept, colors, strict=True)
+        ]
+    return styles
+
+
+def add_group_legends(fig: go.Figure, groups: list[str]) -> None:
+    """Give each group of bars its own legend row, the first group on top."""
+    for rank, group in enumerate(groups):
+        legend_id = f"legend{rank + 1}" if rank else "legend"
+        fig.update_traces(legend=legend_id, selector={"meta": group})
+        fig.layout[legend_id] = {
+            **LEGEND_STYLE,
+            "y": 1.04 + 0.1 * (len(groups) - rank),
+            "font": {"size": 18},
+            "title": {"text": f"<b>{group}</b>", "side": "left"},
+        }
+
+
+def write_names_in_bars(fig: go.Figure, groups: list[str]) -> None:
+    """Write model names inside the bars and only keep the groups in the legend."""
+    bars = list(fig.data)
+    for bar in bars:
+        bar.update(offsetgroup=bar.name, showlegend=False)
+        # A bar holds one text only: add a second bar on top for the name
+        fig.add_bar(
+            x=bar.x,
+            y=bar.y,
+            marker=bar.marker,
+            text=[bar.name.split("/")[-1]] * len(bar.x),
+            textposition="inside",
+            insidetextanchor="start",
+            textangle=-90,
+            textfont={"size": 14},
+            showlegend=False,
+            offsetgroup=bar.name,
         )
-        .reset_index(drop=True)
-    )
-    # Render centered publication-ready table with numeric formatting.
-    return (
-        ablation_table.style.format(
-            {
-                "Valid Format (%)": "{:.0f}",
-                "Hallucinations (%)": "{:.0f}",
-                "Precision": "{:.2f}",
-                "Micro F1": "{:.2f}",
-                "Macro F1": "{:.2f}",
-                "Latency by entity (s)": "{:.2f}",
-                "Cost by entity ($)": "{:.2f}",
-            },
-            na_rep="-",
+    for group in groups:
+        colors = [bar.marker.color for bar in bars if bar.meta == group]
+        fig.add_scatter(
+            x=[None],
+            y=[None],
+            mode="markers",
+            marker={"symbol": "square", "size": 12, "color": colors[len(colors) // 2]},
+            name=group,
+            showlegend=True,
         )
-        .set_properties(**{"text-align": "center"})
-        .set_table_styles([{"selector": "th", "props": [("text-align", "center")]}])
-    )
 
 
 def plot_benchmark_llm_strategy(
@@ -247,109 +332,68 @@ def plot_benchmark_llm_strategy(
     model_groups: dict[str, list[str]] | None = None,
     *,
     highlight_best: bool = True,
+    show_model_names: bool = False,
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot the performance of different LLM strategies for a given metric.
 
     Parameters
     ----------
+    df : pd.DataFrame
+        Strategy benchmark results.
+    human_iaa : float | None
+        Human inter-annotator agreement, shown as a dashed line.
+    metric : str
+        Metric column to plot.
+    category : str
+        Entity category, or "OVERALL_MICRO" / "OVERALL_MACRO".
+    models_to_keep : list[str] | None
+        Models to plot. Defaults to all models.
+    title : str | None
+        Figure title.
     model_groups : dict[str, list[str]] | None
-        Optional mapping "group label -> models" (at most 2 groups). Models are
-        ordered by group, colored with one color family per group, and the
-        legend shows one row per group. Overrides `models_to_keep`.
+        Mapping "group label -> models" (at most 2 groups), with one color
+        gradient and one legend row per group. Overrides `models_to_keep`.
     highlight_best : bool
         Write the best score of each strategy in bold.
+    show_model_names : bool
+        Write model names inside the bars; the legend only shows the groups.
+    output_path : str | Path | None
+        If given, save the figure there.
 
     Returns
     -------
     go.Figure
-        A Plotly figure object representing the benchmark performance of LLM strategies.
+        Grouped bars, one group of bars per strategy.
     """
-    # Define mapping dictionary for strategy display labels.
-    combo_labels = {
-        "no_instructor_no_guidelines": "No instructor<br>no guideline",
-        "no_instructor_with_guidelines": "No instructor<br>with guideline",
-        "with_instructor_no_guidelines": "With instructor<br>no guideline",
-        "with_instructor_with_guidelines": "With instructor<br>with guideline",
-    }
-    # Filter dataset by selected category.
-    data = df[df["category"] == category].copy()
-    # Grouped models replace the plain model filter.
-    if model_groups is not None:
-        models_to_keep = [m for models in model_groups.values() for m in models]
-    # Filter by specific models if provided, otherwise keep all models.
-    if models_to_keep is not None and len(models_to_keep) > 0:
+    data = df[df["category"] == category]
+    if model_groups:
+        models_to_keep = [model for models in model_groups.values() for model in models]
+    if models_to_keep:
         data = data[data["name"].isin(models_to_keep)]
-    # Construct strategy key matching combo_labels dictionary keys.
-    inst_part = (
-        data["framework"]
-        .astype(str)
-        .str.lower()
-        .apply(lambda x: "with_instructor" if "instructor" in x else "no_instructor")
+    instructor, guideline = label_strategies(
+        data,
+        ("No instructor", "With instructor"),
+        ("no guideline", "with guideline"),
     )
-    guide_part = data["with_guideline"].map(
-        {True: "with_guidelines", False: "no_guidelines"}
+    strategy = (instructor + "<br>" + guideline).rename("strategy")
+    # Rows: strategies, columns: models
+    scores = data.pivot_table(index=strategy, columns="name", values=metric)
+    best_scores = (
+        scores.round(2).max(axis=1) if highlight_best else [None] * len(scores)
     )
-    data["combo_key"] = inst_part + "_" + guide_part
-    # Map raw strategy keys into formatted multi-line strings.
-    data["strategy"] = data["combo_key"].map(combo_labels)
-    # Filter strategies maintaining predefined order.
-    strategies = [lbl for lbl in combo_labels.values() if lbl in set(data["strategy"])]
-    # Directly assign input metric column.
-    metric_col = metric
-    # Aggregate duplicates by model and strategy to allow reindexing.
-    data = data.groupby(["name", "strategy"], as_index=False)[metric_col].mean()
-    # Compute maximum value per strategy for bold highlighting.
-    max_per_strat = data.groupby("strategy")[metric_col].apply(
-        lambda s: s.round(2).max()
-    )
-    present = set(data["name"])
-    if model_groups is not None:
-        # One color family per group (indigo, then plum), light to dark.
-        group_ramps = [
-            ["#a9b8e8", "#5468c4", "#26307a", "#7d8fd6"],
-            ["#f3bfd6", "#d0609a", "#8e2259", "#e28fb8"],
-        ]
-        models, colors, groups = [], [], []
-        for (group, group_models), ramp in zip(
-            model_groups.items(), group_ramps, strict=False
-        ):
-            kept = [m for m in group_models if m in present]
-            models += kept
-            colors += ramp[: len(kept)]
-            groups += [group] * len(kept)
-    else:
-        models = list(data["name"].unique())
-        # Generate distinct colors for each unique model.
-        colors = generate_palette(len(models))
-        groups = [None] * len(models)
-    # Legend ids: "legend" for the first group, "legend2" for the second.
-    legend_ids = {
-        group: "legend" if rank == 0 else f"legend{rank + 1}"
-        for rank, group in enumerate(dict.fromkeys(g for g in groups if g))
-    }
     fig = go.Figure()
-    # Add grouped bars with journal styling and highlighted values.
-    for model, color, group in zip(models, colors, groups, strict=True):
-        sub = data[data["name"] == model].set_index("strategy").reindex(strategies)
-        text_labels = [
-            f"<b>{value:.2f}</b>"
-            if highlight_best and round(value, 2) == max_per_strat.get(strat)
-            else f"{value:.2f}"
-            for strat, value in sub[metric_col].items()
-        ]
-        # Each group gets its own legend, so that it sits on its own row.
-        group_kwargs = {"legend": legend_ids[group]} if group is not None else {}
+    for model, color, group in style_models(list(scores.columns), model_groups):
         fig.add_bar(
-            x=strategies,
-            y=sub[metric_col],
+            x=scores.index,
+            y=scores[model],
             name=model,
+            meta=group,
             marker={"color": color, "line": {"color": "white", "width": 1}},
-            text=text_labels,
+            text=list(map(format_score, scores[model], best_scores)),
             textposition="outside",
-            textfont={"size": 12 if group is not None else 13},
-            **group_kwargs,
+            textfont={"size": 12 if group else 13},
         )
-    # Add baseline human IAA threshold line if provided.
     if human_iaa is not None:
         fig.add_hline(
             y=human_iaa,
@@ -358,56 +402,43 @@ def plot_benchmark_llm_strategy(
             annotation_position="right",
             annotation_font={"size": 14, "color": "#555555"},
         )
-    # Format y-axis title by replacing underscores with spaces.
-    clean_y_title = metric_col.split("_")[0].capitalize()
-    apply_journal_theme(fig, clean_y_title)
-    if clean_y_title == "F1":
-        # The theme lowercases the title ("Micro f1"), so set it afterwards.
-        fig.update_yaxes(title="Micro F1" if category == "OVERALL_MICRO" else "F1")
-    # Disable hover interaction and place title properly above legend.
+    y_title = metric.split("_")[0].capitalize()
+    apply_journal_theme(fig, y_title)
+    if y_title == "F1" and category == "OVERALL_MICRO":
+        fig.update_yaxes(title_text="Micro F1")
+    groups = list(dict.fromkeys(bar.meta for bar in fig.data if bar.meta))
+    legend_rows = 0 if show_model_names else len(groups)
     fig.update_layout(
         hovermode=False,
-        title={
-            "text": title,
-            "x": 0.5,
-            "y": 0.98,
-            "xanchor": "center",
-            "yanchor": "top",
-        }
-        if title
-        else None,
+        width=1300,
+        height=600,
         bargroupgap=0.08,
-        legend={
-            "orientation": "h",
-            "y": 1.10,
-            "x": 0.5,
-            "xanchor": "center",
-            "yanchor": "bottom",
-            "font": {"size": 15},
-        },
-        margin={"r": 100, "t": 140 if title else 80},
+        legend={**LEGEND_STYLE, "y": 1.10, "font": {"size": 15}},
+        margin={"r": 100, "t": 80 + 45 * legend_rows + (60 if title else 0)},
+        title={"text": title, "x": 0.5, "y": 0.98, "yanchor": "top"},
     )
-    if legend_ids:
-        # One horizontal legend row per group, the first group on top.
-        row_height = 0.1
-        for rank, (group, legend_id) in enumerate(legend_ids.items()):
-            fig.update_layout(
-                {
-                    legend_id: {
-                        "orientation": "h",
-                        "x": 0.5,
-                        "xanchor": "center",
-                        "y": 1.04 + row_height * (len(legend_ids) - rank),
-                        "yanchor": "bottom",
-                        "font": {"size": 18},
-                        "title": {"text": f"<b>{group}</b>", "side": "left"},
-                    }
-                }
-            )
-        fig.update_layout(
-            margin={"t": 80 + 45 * len(legend_ids) + (60 if title else 0)}
-        )
+    if show_model_names:
+        write_names_in_bars(fig, groups)
+    else:
+        add_group_legends(fig, groups)
+    save_figure(fig, output_path)
     return fig
+
+
+def format_model_size(size: dict | None) -> str:
+    """Format a model size in billions of parameters.
+
+    Returns
+    -------
+    str
+        Total size, with the active one for mixture-of-experts models
+        ("816 (42 active)"), or "-" when unknown (e.g. proprietary models).
+    """
+    if not size or size.get("all") is None:
+        return "-"
+    if size.get("active") in (None, size["all"]):
+        return f"{size['all']:g}"
+    return f"{size['all']:g} ({size['active']:g} active)"
 
 
 def load_models_metadata(metadata_path: str | Path) -> pd.DataFrame:
@@ -420,22 +451,13 @@ def load_models_metadata(metadata_path: str | Path) -> pd.DataFrame:
         "Architecture" columns.
     """
     models = json.loads(Path(metadata_path).read_text(encoding="utf-8"))
-
-    def format_size(size: dict | None) -> str:
-        if not size or size.get("all") is None:
-            return "-"  # Unknown size (e.g. proprietary models)
-        # Show active parameters for mixture-of-experts models
-        if size.get("active") not in (None, size["all"]):
-            return f"{size['all']:g} ({size['active']:g} active)"
-        return f"{size['all']:g}"
-
     return pd.DataFrame(
         {
-            "Size (B)": [format_size(m.get("size_in_B")) for m in models],
-            "Release Date": [m.get("release_date") or "-" for m in models],
-            "Architecture": [m.get("architecture") or "-" for m in models],
+            "Size (B)": [format_model_size(model.get("size_in_B")) for model in models],
+            "Release Date": [model.get("release_date") or "-" for model in models],
+            "Architecture": [model.get("architecture") or "-" for model in models],
         },
-        index=[m["id"] for m in models],
+        index=[model["id"] for model in models],
     )
 
 
@@ -463,8 +485,21 @@ def format_hhmmss(seconds: float) -> str:
     """
     if pd.isna(seconds):
         return "-"
-    hours, minutes = int(seconds // 3600), int(seconds % 3600 // 60)
-    return f"{hours:02d}:{minutes:02d}:{int(seconds % 60):02d}"
+    minutes, seconds = divmod(int(seconds), 60)
+    return f"{minutes // 60:02d}:{minutes % 60:02d}:{seconds:02d}"
+
+
+def to_sortable(column: pd.Series) -> pd.Series:
+    """Convert model sizes to numbers ("816 (42 active)" -> 816) to sort them.
+
+    Returns
+    -------
+    pd.Series
+        Numeric sizes, or the column itself for any other column.
+    """
+    if column.name != "Size (B)":
+        return column
+    return pd.to_numeric(column.str.split(" ").str[0], errors="coerce")
 
 
 def display_benchmark_table(
@@ -485,29 +520,20 @@ def display_benchmark_table(
     Styler
         A pandas Styler object representing the formatted benchmark table.
     """
-    raw_df = (
-        pd.read_csv(file_path_or_df)
-        if isinstance(file_path_or_df, str)
-        else file_path_or_df.copy()
-    )
+    results = load_results(file_path_or_df)
     if without_consensus:
-        # Keep single runs at T = 1 only, without the "(T = 1)" suffix
-        raw_df = raw_df[~raw_df["name"].str.startswith("consensus_", na=False)]
-        raw_df["name"] = raw_df["name"].str.replace(" (T = 1)", "", regex=False)
-        raw_df = raw_df[~raw_df["name"].str.contains(r"\(T\s*=", na=False)]
-    last_rows = raw_df.drop_duplicates(subset=["name", "category"], keep="last")
-    cat_df = last_rows[last_rows["category"] == category].copy()
-    macro_df = last_rows[last_rows["category"] == "OVERALL_MACRO"].set_index("name")
-    cat_df["macro_f1"] = cat_df["name"].map(macro_df["f1"])
-    cat_df["macro_f1_std"] = cat_df["name"].map(macro_df["f1_std"])
-
-    # Extrapolate time and cost from the benchmark texts to the MDverse corpus
+        results = results[~results["name"].str.startswith("consensus_", na=False)]
+    results = results.drop_duplicates(subset=["name", "category"], keep="last")
+    macro_df = results[results["category"] == "OVERALL_MACRO"].set_index("name")
+    cat_df = results[results["category"] == category].join(
+        macro_df[["f1", "f1_std"]].add_prefix("macro_"), on="name"
+    )
+    metadata = load_models_metadata(metadata_path) if metadata_path else {}
+    # Extrapolate time and cost to the MDverse corpus
     scale = target_nb_texts / base_nb_texts
-    time_s = pd.to_timedelta(
-        cat_df["inference_time_total_(hh:mm:ss)"]
-    ).dt.total_seconds()
+    time_s, cost = cat_df["inference_time_total_(s)"], cat_df["cost_total_($)"]
     estimation = f"MDverse Inference {{}} Estimation (n = {target_nb_texts})"
-    # Display column: (column in cat_df, mean format), shown as "mean ± std"
+    # Displayed column: (source column, format of the mean)
     mean_std_columns = {
         "Valid Format (%)": ("correct_format_(%)", "{:.0f}"),
         "Hallucinations (%)": ("hallucinations_(%)", "{:.0f}"),
@@ -516,98 +542,38 @@ def display_benchmark_table(
         "Micro F1": ("f1", "{:.2f}"),
         "Macro F1": ("macro_f1", "{:.2f}"),
     }
-    table_df = pd.DataFrame(
+    table = pd.DataFrame(
         {
             "Model": cat_df["name"],
+            **{
+                column: cat_df["name"].map(values).fillna("-")
+                for column, values in metadata.items()
+            },
             "Number of Runs": cat_df["number_of_runs"],
-            **{col: cat_df[src] for col, (src, _) in mean_std_columns.items()},
-            "Inference Time (hh:mm:ss)": cat_df["inference_time_total_(hh:mm:ss)"],
-            "Inference Cost ($)": cat_df["cost_total_($)"],
+            **{
+                column: cat_df[source]
+                for column, (source, _) in mean_std_columns.items()
+            },
+            "Inference Time (hh:mm:ss)": time_s.map(format_hhmmss),
+            "Inference Cost ($)": cost,
             estimation.format("Time"): (time_s * scale).map(format_hhmmss),
-            estimation.format("Cost"): cat_df["cost_total_($)"] * scale,
+            estimation.format("Cost"): cost * scale,
         }
     )
-    if metadata_path is not None:
-        # Metadata columns right after the model name
-        meta_df = load_models_metadata(metadata_path)
-        for position, column in enumerate(meta_df.columns, start=1):
-            table_df.insert(
-                position, column, table_df["Model"].map(meta_df[column]).fillna("-")
+    table = table.sort_values(sort_by, ascending=is_ascending, key=to_sortable)
+    # Once sorted, replace numbers by "mean ± std"
+    sorted_df = cat_df.loc[table.index]
+    for column, (source, mean_format) in mean_std_columns.items():
+        table[column] = [
+            format_mean_std(mean, std, mean_format)
+            for mean, std in zip(
+                sorted_df[source], sorted_df[f"{source}_std"], strict=True
             )
-    # Sort on numeric values ("816 (42 active)" -> 816), then format mean ± std
-    table_df = table_df.sort_values(
-        by=sort_by,
-        ascending=is_ascending,
-        key=lambda col: (
-            pd.to_numeric(col.str.split(" ").str[0], errors="coerce")
-            if col.name == "Size (B)"
-            else col
-        ),
+        ]
+    return style_table(
+        table.reset_index(drop=True),
+        {"Inference Cost ($)": "{:.2f}", estimation.format("Cost"): "{:.2f}"},
     )
-    for col, (src, mean_format) in mean_std_columns.items():
-        # Series indexed like cat_df, so values align with the sorted rows
-        table_df[col] = pd.Series(
-            [
-                format_mean_std(mean, std, mean_format)
-                for mean, std in zip(cat_df[src], cat_df[f"{src}_std"], strict=True)
-            ],
-            index=cat_df.index,
-        )
-    return (
-        table_df.reset_index(drop=True)
-        .style.format(
-            {"Inference Cost ($)": "{:.2f}", estimation.format("Cost"): "{:.2f}"},
-            na_rep="-",
-        )
-        .set_properties(**{"text-align": "center"})
-        .set_table_styles([{"selector": "th", "props": [("text-align", "center")]}])
-    )
-
-
-FAMILY_COLORS = {
-    "Small LLM (single run)": "#BDD7EE",
-    "Consensus of small LLMs": "#1F77B4",
-    "Frontier LLM": "#595959",
-}
-
-
-def build_families(
-    small_models: list[str],
-    frontier_models: list[str],
-    consensus_group: str,
-    consensus_temperatures: list[float | int | str],
-    consensus_threshold: float,
-) -> list[tuple[str, list[list[tuple[str, str]]]]]:
-    """Build model families, each split into blocks of (run name, label).
-
-    Returns
-    -------
-    list[tuple[str, list[list[tuple[str, str]]]]]
-        Family name and its blocks (one block per temperature for small LLMs).
-    """
-    # Temperature labels without trailing zeros (1.0 -> "1")
-    temps = [f"{float(temp):g}" for temp in consensus_temperatures]
-    # Show temperatures in labels only when several are compared
-    suffix = (lambda t: f" (T = {t})") if len(temps) > 1 else (lambda t: "")
-    small_blocks = [
-        [(f"{m} (T = {t})", m.split("/")[-1] + suffix(t)) for m in small_models]
-        for t in temps
-    ]
-    consensus_block = [
-        (
-            f"consensus_{consensus_group}_temp_{'_and_'.join(subset)}"
-            f"_th_{consensus_threshold:g}",
-            "Consensus" + suffix(", ".join(subset)),
-        )
-        for size in range(1, len(temps) + 1)
-        for subset in combinations(temps, size)
-    ]
-    frontier_block = [(m, m.split("/")[-1]) for m in frontier_models]
-    return [
-        ("Small LLM (single run)", small_blocks),
-        ("Consensus of small LLMs", [consensus_block]),
-        ("Frontier LLM", [frontier_block]),
-    ]
 
 
 def format_time_label(seconds: float) -> str:
@@ -618,36 +584,10 @@ def format_time_label(seconds: float) -> str:
     str
         Formatted duration.
     """
-    hrs, mins = int(seconds // 3600), round((seconds % 3600) / 60)
-    if hrs == 0:
-        return f"{mins}m"
-    return f"{hrs}h" if mins == 0 else f"{hrs}h {mins}m"
-
-
-def layout_rows(
-    families: list[tuple[str, list[list[tuple[str, str]]]]],
-    available_names: set[str],
-) -> tuple[list[tuple[str, str, str, float]], float]:
-    """Give each available run a y position, with a gap after each block.
-
-    Returns
-    -------
-    tuple[list[tuple[str, str, str, float]], float]
-        (family, name, label, position) rows and total height in rows.
-    """
-    rows, position = [], 0.0
-    for family, blocks in families:
-        kept_blocks = [
-            [run for run in block if run[0] in available_names] for block in blocks
-        ]
-        for block in filter(None, kept_blocks):
-            for name, label in block:
-                rows.append((family, name, label, position))
-                position += 1.0
-            position += 0.5
-        if not any(kept_blocks):
-            position += 0.5
-    return rows, position
+    hours, minutes = int(seconds // 3600), round((seconds % 3600) / 60)
+    if hours == 0:
+        return f"{minutes}m"
+    return f"{hours}h {minutes}m" if minutes else f"{hours}h"
 
 
 def bar_values(metric: str, values: pd.Series) -> tuple[pd.Series, list[str], dict]:
@@ -659,7 +599,7 @@ def bar_values(metric: str, values: pd.Series) -> tuple[pd.Series, list[str], di
         Bar lengths, texts (same order as values) and x axis settings.
     """
     if metric == "cost_total_($)":
-        texts = [f"${v:.2f}" for v in values]
+        texts = [f"${cost:.2f}" for cost in values]
         return values, texts, {"range": [0, values.max() * 1.35]}
     if metric == "inference_time_total_(s)":
         hours = values / 3600
@@ -668,13 +608,82 @@ def bar_values(metric: str, values: pd.Series) -> tuple[pd.Series, list[str], di
         x_axis = {
             "range": [0, hours.max() * 1.4],
             "tickvals": ticks,
-            "ticktext": [f"{h}h" for h in ticks],
+            "ticktext": [f"{tick}h" for tick in ticks],
         }
-        return hours, [format_time_label(v) for v in values], x_axis
+        return hours, [format_time_label(seconds) for seconds in values], x_axis
     # Scores between 0 and 1, best value in bold
     best = round(values.max(), 2)
-    texts = [f"<b>{v:.2f}</b>" if round(v, 2) == best else f"{v:.2f}" for v in values]
+    texts = [format_score(score, best) for score in values]
     return values, texts, {"range": [0, 1.15], "tickvals": [0, 0.2, 0.4, 0.6, 0.8, 1]}
+
+
+def format_percent(value: float, ideal_value: int) -> str:
+    """Format a percentage, in red and bold when it is not the ideal value.
+
+    Returns
+    -------
+    str
+        Rounded percentage, as HTML.
+    """
+    if round(value) == ideal_value:
+        return f"{round(value)}"
+    return f"<span style='color:red'><b>{round(value)}</b></span>"
+
+
+def add_percent_column(
+    fig: go.Figure, metric: str, values: pd.Series, runs: pd.DataFrame, col: int
+) -> None:
+    """Add a column of percentages, written as text."""
+    ideal_value = 0 if metric.startswith("hallucinations") else 100
+    fig.add_scatter(
+        x=[0] * len(runs),
+        y=runs["position"],
+        mode="text",
+        text=[format_percent(value, ideal_value) for value in values],
+        textfont={"size": 13},
+        showlegend=False,
+        row=1,
+        col=col,
+    )
+    fig.update_xaxes(range=[-1, 1], visible=False, row=1, col=col)
+    fig.update_yaxes(visible=False, row=1, col=col)
+
+
+def add_bar_column(
+    fig: go.Figure, metric: str, values: pd.Series, runs: pd.DataFrame, col: int
+) -> None:
+    """Add a column of horizontal bars, colored by family."""
+    lengths, texts, x_axis = bar_values(metric, values)
+    bars = runs.assign(length=lengths, text=texts)
+    for family, family_bars in bars.groupby("family", sort=False):
+        fig.add_bar(
+            x=family_bars["length"],
+            y=family_bars["position"],
+            orientation="h",
+            marker={"color": FAMILY_COLORS[family]},
+            text=family_bars["text"],
+            textposition="outside",
+            textfont={"size": 13},
+            cliponaxis=False,
+            width=0.75,
+            name=family,
+            legendgroup=family,
+            showlegend=col == 1,
+            row=1,
+            col=col,
+        )
+    axis_style = {"showline": True, "linecolor": "black", "showgrid": False}
+    fig.update_xaxes(**x_axis, **axis_style, row=1, col=col)
+    fig.update_yaxes(
+        tickvals=runs["position"],
+        ticktext=runs["label"],
+        showticklabels=col == 1,
+        ticks="outside" if col == 1 else "",
+        tickfont={"size": 12},
+        **axis_style,
+        row=1,
+        col=col,
+    )
 
 
 def plot_small_llm_consensus_vs_frontier(
@@ -682,7 +691,6 @@ def plot_small_llm_consensus_vs_frontier(
     small_models: list[str],
     frontier_models: list[str],
     consensus_group: str,
-    consensus_temperatures: list[float | int | str],
     consensus_threshold: float = 0.5,
     metrics: tuple[str, ...] = (
         "precision_with_no_hallucination",
@@ -692,32 +700,49 @@ def plot_small_llm_consensus_vs_frontier(
         "hallucinations_(%)",
     ),
     category: str = "OVERALL_MICRO",
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot Small LLMs, Consensus and Frontier LLMs, one column per metric.
 
-    Percent metrics are shown as text, cost in $ and time in hours.
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Model benchmark results.
+    small_models : list[str]
+        Small models, shown on top.
+    frontier_models : list[str]
+        Frontier models, shown at the bottom.
+    consensus_group : str
+        Name of the consensus group in the config.
+    consensus_threshold : float
+        Vote threshold of the consensus.
+    metrics : tuple[str, ...]
+        Metric columns to plot. Percentages are written as text.
+    category : str
+        Entity category, or "OVERALL_MICRO" / "OVERALL_MACRO".
+    output_path : str | Path | None
+        If given, save the figure there.
 
     Returns
     -------
     go.Figure
-        Formatted Plotly multi-column figure with top legend.
+        One row per model and one column per metric.
     """
-    data = df[df["category"] == category]
-    values_by_name = data.groupby("name")[list(metrics)].mean()
-
-    # Y position of each run: Small -> Consensus -> Frontier
-    families = build_families(
-        small_models,
-        frontier_models,
-        consensus_group,
-        consensus_temperatures,
-        consensus_threshold,
-    )
-    rows, position = layout_rows(families, set(values_by_name.index))
-    names = [name for _, name, _, _ in rows]
-    positions = [pos for _, _, _, pos in rows]
-
-    # Percent columns only display text, so they are narrower than bar columns
+    scores = df[df["category"] == category].groupby("name")[list(metrics)].mean()
+    consensus_name = f"consensus_{consensus_group}_th_{consensus_threshold:g}"
+    family_models = [small_models, [consensus_name], frontier_models]
+    rows = []
+    for rank, (family, models) in enumerate(
+        zip(FAMILY_COLORS, family_models, strict=True)
+    ):
+        for model in models:
+            if model in scores.index:
+                label = "Consensus" if model == consensus_name else model.split("/")[-1]
+                # Half a row of space between families
+                rows.append((model, family, label, len(rows) + 0.5 * rank))
+    runs = pd.DataFrame(rows, columns=["name", "family", "label", "position"])
+    runs = runs.set_index("name")
+    # Percentages need less space than bars
     column_widths = [0.45 if "%" in metric else 1.0 for metric in metrics]
     fig = make_subplots(
         rows=1,
@@ -725,102 +750,30 @@ def plot_small_llm_consensus_vs_frontier(
         shared_yaxes=True,
         horizontal_spacing=0.04,
         column_widths=column_widths,
-        # Two-line titles for percent metrics to avoid overlaps
         subplot_titles=[
-            metric.replace("_with_no_hallucination", "")
-            .replace("correct_format_(%)", "correct format<br>(%)")
-            .replace("hallucinations_(%)", "hallucinations<br>(%)")
-            .replace("cost_total_($)", "total cost")
-            .replace("inference_time_total_(s)", "total time")
-            .replace("_", " ")
-            .capitalize()  # "f1" -> "F1", "recall" -> "Recall"
+            METRIC_TITLES.get(metric, metric.split("_")[0].capitalize())
             for metric in metrics
         ],
     )
-    axis_style = {"showline": True, "linewidth": 1, "linecolor": "black"}
     for col, metric in enumerate(metrics, start=1):
-        values = values_by_name[metric]
-        if "%" in metric:
-            # Ideal value is 0 for hallucinations and 100 for correct format,
-            # anything else is red and bold
-            ideal_value = 0 if metric.startswith("hallucinations") else 100
-            texts = [
-                f"{round(values[name]):.0f}"
-                if round(values[name]) == ideal_value
-                else f"<span style='color:red'><b>{round(values[name]):.0f}</b></span>"
-                for name in names
-            ]
-            fig.add_scatter(
-                x=[0] * len(positions),
-                y=positions,
-                mode="text",
-                text=texts,
-                textfont={"size": 13},
-                showlegend=False,
-                row=1,
-                col=col,
-            )
-            # No axis line, same row order as the bars
-            fig.update_xaxes(range=[-1, 1], visible=False, row=1, col=col)
-            fig.update_yaxes(visible=False, autorange="reversed", row=1, col=col)
-            continue
-
-        # Bar length, text and x axis depend on the metric
-        xs, texts, x_axis = bar_values(metric, values[names])
-        text_by_name = dict(zip(names, texts, strict=True))
-        for family, color in FAMILY_COLORS.items():
-            family_rows = [(name, pos) for fam, name, _, pos in rows if fam == family]
-            if not family_rows:
-                continue
-            fig.add_bar(
-                x=[xs[name] for name, _ in family_rows],
-                y=[pos for _, pos in family_rows],
-                orientation="h",
-                marker={"color": color},
-                text=[text_by_name[name] for name, _ in family_rows],
-                textposition="outside",
-                textfont={"size": 13},
-                cliponaxis=False,
-                width=0.75,
-                name=family,
-                legendgroup=family,
-                showlegend=(col == 1),
-                row=1,
-                col=col,
-            )
-        fig.update_xaxes(**x_axis, **axis_style, showgrid=False, row=1, col=col)
-        # Labels only on the first column, Small LLMs on top
-        fig.update_yaxes(
-            tickvals=positions if col == 1 else [],
-            ticktext=[label for _, _, label, _ in rows] if col == 1 else [],
-            showticklabels=(col == 1),
-            autorange="reversed",
-            tickfont={"size": 12},
-            **axis_style,
-            showgrid=False,
-            row=1,
-            col=col,
-        )
-
-    # Same size and bottom alignment for all subplot titles
+        add_column = add_percent_column if "%" in metric else add_bar_column
+        add_column(fig, metric, scores.loc[runs.index, metric], runs, col)
+    # First model on top
+    fig.update_yaxes(autorange="reversed")
     fig.update_annotations(font={"size": 12}, y=1.01, yanchor="bottom")
-    margin = {"l": 230, "r": 30, "t": 85, "b": 40}
     fig.update_layout(
         template="simple_white",
         hovermode=False,
-        # Fixed width per column and height per row
         width=int(260 + 180 * sum(column_widths)),
-        height=int(position * 30 + margin["t"] + margin["b"]),
-        margin=margin,
+        height=30 * len(runs) + 170,
+        margin={"l": 230, "r": 30, "t": 85, "b": 40},
         legend={
-            "orientation": "h",
-            # Anchored to the top of the figure, independent of the plot height
+            **LEGEND_STYLE,
             "yref": "container",
             "y": 1,
             "yanchor": "top",
-            "x": 0.5,
-            "xanchor": "center",
             "font": {"size": 13},
         },
     )
+    save_figure(fig, output_path)
     return fig

@@ -8,9 +8,7 @@ ffm_db_path: "data/normalization/md_forcefields_registry.json"
 softname_db_path: "data/normalization/software_names_registry.json"
 
 # --- Global Parameters ---
-max_samples: 160 # Maximum number of samples to process per model and strategy
-normalization_model: "openai/gpt-6.1-terra" # Used for STIME normalization
-api_sleep_delay: 5 # Seconds to wait between API calls
+normalization_model: "openai/gpt-6.1-terra" # Used for STIME normalization (GLiNER workflow)
 
 # --- Scenario 1: Benchmark strategies with few models ---
 benchmark_strategies:
@@ -106,7 +104,7 @@ determinism_models:
 # Total number of runs (including the Scenario 2 run)
 determinism_nb_runs: 5
 
-# --- Scenario 4: Consensus & Temperature Runs ---
+# --- Scenario 4: Consensus ---
 consensus_groups:
   gpt_qwen:
     - "openai/gpt-oss-20b"
@@ -122,11 +120,6 @@ consensus_groups:
     - "openai/gpt-oss-20b"
     - "google/gemma-4-31b-it"
 
-# Temperatures to evaluate individually and across all subsets
-# We have decided to only evaluate T=1 for the consensus runs,
-# as we found that higher temperatures (T>1) did not improve performance 
-# and often led to more variability in the outputs.
-consensus_temperatures: [1] # Examples to add: 1.5, 1.75, 2 
-
-# List of vote agreement thresholds to test
+# Minimum share of models that must agree to keep an entity:
+# 0.5 = at least half of them, 0.1 = at least 1 in 10 (here, a single model is enough).
 consensus_thresholds: [0.5, 0.1]
