@@ -1,5 +1,7 @@
 """Gather the LLM benchmark evaluations in the tables read by the notebook."""
 
+import re
+from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
@@ -30,6 +32,91 @@ def load_evaluations(eval_dir: Path, file_name: str) -> pd.DataFrame:
         # Keep the origin of each row once all the tables are stacked.
         frames.append(df.assign(scenario=scenario, combo=combo, model_safe=model_safe))
     return pd.concat(frames, ignore_index=True)
+
+
+def read_prompt_examples(prompt_path: Path) -> dict[tuple[str, str], set[str]]:
+    """Read the good and bad examples of each category in a saved prompt.
+
+    Returns
+    -------
+    dict[tuple[str, str], set[str]]
+        Lowercase examples, e.g. {("MOL", "Good examples"): {"popc", "2rh1"}}.
+    """
+    prompt = prompt_path.read_text(encoding="utf-8")
+    # Only keep the rules, not the text to annotate at the end of the prompt.
+    rules = prompt.split("## Output format")[0]
+    examples = defaultdict(set)
+    category = section = ""
+    for line in rules.splitlines():
+        # Category title, e.g. "### Molecule: MOL".
+        if line.startswith("### "):
+            category = line.split(": ")[-1]
+        # Section title, e.g. "#### Good examples".
+        elif line.startswith("#### "):
+            section = line.removeprefix("#### ")
+        # Example, e.g. "- `DNA` (Rule 7)": keep the text between backticks.
+        elif line.startswith("- ") and section in {"Good examples", "Bad examples"}:
+            example = line.split("`")[1]
+            examples[category, section].add(example.lower())
+    return examples
+
+
+def compare_with_prompt_examples(
+    details_df: pd.DataFrame, raw_dir: Path
+) -> pd.DataFrame:
+    """Compare the entities of each run with the examples given in its prompt.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per run, to add to its OVERALL_MICRO scores.
+    """
+    counts = []
+    for row in details_df.itertuples():
+        # Examples given to the model in the prompt of this text.
+        prompt_name = f"{Path(row.input_json_path).stem}_prompt.txt"
+        examples = read_prompt_examples(
+            raw_dir / row.combo / row.model_safe / prompt_name
+        )
+        good = examples[row.category, "Good examples"]
+        # Bad examples that the model could have extracted (whole words only).
+        bad_in_text = {
+            example
+            for example in examples[row.category, "Bad examples"]
+            if re.search(rf"(?<!\w){re.escape(example)}(?!\w)", row.text.lower())
+        }
+        # Counts for one text and one category.
+        counts.append(
+            {
+                "scenario": row.scenario,
+                "combo": row.combo,
+                "model_safe": row.model_safe,
+                "correct": len(row.tp_entities),
+                "to_find": len(row.groundtruth_by_category),
+                "seen_correct": len(good.intersection(row.tp_entities)),
+                "seen_to_find": len(good.intersection(row.groundtruth_by_category)),
+                "bad_in_text": len(bad_in_text),
+                "bad_extracted": len(
+                    bad_in_text.intersection(row.prediction_by_category)
+                ),
+            }
+        )
+    # One row per run: add up the counts of all its texts and categories.
+    counts_df = pd.DataFrame(counts)
+    total = counts_df.groupby(["scenario", "combo", "model_safe"]).sum()
+    # "Seen" entities are good examples of the prompt, "unseen" ones are the others.
+    return pd.DataFrame(
+        {
+            "category": "OVERALL_MICRO",
+            "seen_among_correct_(%)": 100 * total["seen_correct"] / total["correct"],
+            "recall_seen": total["seen_correct"] / total["seen_to_find"],
+            "recall_unseen": (total["correct"] - total["seen_correct"])
+            / (total["to_find"] - total["seen_to_find"]),
+            "bad_examples_extracted_(%)": 100
+            * total["bad_extracted"]
+            / total["bad_in_text"],
+        }
+    ).reset_index()
 
 
 def average_runs(df: pd.DataFrame) -> pd.DataFrame:
@@ -93,5 +180,10 @@ def build_benchmark_tables(eval_dir: Path) -> None:
     strategies_df.to_csv(eval_dir / "benchmark_strategies.csv", index=False)
 
     # 3. Scenarios 2 to 4: comparison of the models, averaged over their runs.
-    models_df = average_runs(df[~is_strategy])
+    # Consensus runs have no prompt, so nothing to compare with its examples.
+    has_prompt = details_df["scenario"].isin(["benchmark_models", "determinism"])
+    examples_df = compare_with_prompt_examples(
+        details_df[has_prompt], eval_dir.parent / "inferences" / "raw"
+    )
+    models_df = average_runs(df[~is_strategy].merge(examples_df, how="left"))
     models_df.to_csv(eval_dir / "benchmark_models.csv", index=False)

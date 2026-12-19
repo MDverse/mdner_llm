@@ -472,7 +472,7 @@ def format_mean_std(mean: float, std: float, mean_format: str = "{:.2f}") -> str
     if pd.isna(mean):
         return "-"
     text = mean_format.format(mean)
-    return text if pd.isna(std) else f"{text} ± {std:.3f}"
+    return text if pd.isna(std) else f"{text} ± {std:.2f}"
 
 
 def format_hhmmss(seconds: float) -> str:
@@ -541,6 +541,11 @@ def display_benchmark_table(
         "Recall": ("recall", "{:.2f}"),
         "Micro F1": ("f1", "{:.2f}"),
         "Macro F1": ("macro_f1", "{:.2f}"),
+        # Seen: good examples of the prompt, unseen: every other entity
+        "Seen among Correct (%)": ("seen_among_correct_(%)", "{:.1f}"),
+        "Recall (Seen)": ("recall_seen", "{:.2f}"),
+        "Recall (Unseen)": ("recall_unseen", "{:.2f}"),
+        "Bad Examples Extracted (%)": ("bad_examples_extracted_(%)", "{:.1f}"),
     }
     table = pd.DataFrame(
         {
