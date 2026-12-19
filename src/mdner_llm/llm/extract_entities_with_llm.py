@@ -12,6 +12,7 @@ import loguru
 from instructor.core.exceptions import (
     ClientError,
     ConfigurationError,
+    IncompleteOutputException,
     InstructorRetryException,
     ModeError,
     ProviderError,
@@ -246,8 +247,14 @@ def annotate_with_instructor(
         start_time = time.perf_counter()
         llm_response, completion = client.create_with_completion(**kwargs)
     # Handle common Instructor exceptions
-    # related to validation (format errors, retries, and response parsing issues)
-    except (ValidationError, InstructorRetryException, ResponseParsingError) as exc:
+    # related to validation (format errors, retries, response parsing issues,
+    # and outputs truncated by the token limit, which Instructor does not retry)
+    except (
+        ValidationError,
+        InstructorRetryException,
+        ResponseParsingError,
+        IncompleteOutputException,
+    ) as exc:
         logger.error(f"Validation error: {exc}")
         metadata["status"] = "format_error"
         return normalize_to_pydantic_model(None, metadata)
