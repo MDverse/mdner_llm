@@ -21,18 +21,16 @@ from mdner_llm.normalization import normalize_entities as normalization_module
 APP_PATH = "../streamlit_app.py"
 TEXT = "A 100 ns simulation of POPC with GROMACS 2021 at 310 K."
 # Entities returned by the fake GLiNER model, by category.
-GLINER_PREDICTIONS = {
-    "entities": {
-        "MOL": [{"text": "POPC"}],
-        "SOFTNAME": [{"text": "GROMACS"}],
-        "SOFTVERS": [{"text": "2021"}],
-        "STIME": [{"text": "100 ns"}],
-        "STEMP": [{"text": "310 K"}],
-    }
-}
+GLINER_PREDICTIONS = [
+    {"category": "MOL", "text": "POPC", "score": 0.9},
+    {"category": "SOFTNAME", "text": "GROMACS", "score": 0.9},
+    {"category": "SOFTVERS", "text": "2021", "score": 0.9},
+    {"category": "STIME", "text": "100 ns", "score": 0.9},
+    {"category": "STEMP", "text": "310 K", "score": 0.9},
+]
 
 
-def fake_load_model(model_path: Any, adapter_path: Any, device: str) -> str:
+def fake_load_model(model_path: Any, device: str) -> str:
     """Return a dummy model instead of loading GLiNER.
 
     Returns
@@ -43,15 +41,17 @@ def fake_load_model(model_path: Any, adapter_path: Any, device: str) -> str:
     return "fake-model"
 
 
-def fake_run_gliner(model: Any, text: str, entity_desc: dict) -> tuple:
+def fake_predict_entities(
+    model: Any, text: str, labels: dict, threshold: float
+) -> list[dict]:
     """Return fixed predictions instead of running GLiNER.
 
     Returns
     -------
-    tuple
-        Predictions, inference time, input and output token counts.
+    list[dict]
+        Entities with "category", "text" and "score" keys.
     """
-    return GLINER_PREDICTIONS, 0.5, 10, 10
+    return GLINER_PREDICTIONS
 
 
 def fake_normalize_json_content(data: dict, **kwargs: Any) -> dict:
@@ -88,7 +88,7 @@ def offline_app(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DEFAULT_MODEL", "gliner")
     monkeypatch.setenv("OPENROUTER_STREAMLIT_API_KEY", "fake-key")
     monkeypatch.setattr(gliner_module, "load_model", fake_load_model)
-    monkeypatch.setattr(gliner_module, "run_gliner", fake_run_gliner)
+    monkeypatch.setattr(gliner_module, "predict_entities", fake_predict_entities)
     monkeypatch.setattr(
         normalization_module, "normalize_json_content", fake_normalize_json_content
     )

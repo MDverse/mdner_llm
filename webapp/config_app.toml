@@ -47,7 +47,7 @@ examples_path = "docs/few_shot_examples.md"
 
 [gliner]
 model_name = "gliner2.5-base-v1-finetuned"
-model_path = "results/gliner/models/gliner2.5-base-v1-finetuned/fold_3/best"
+model_path = "results/gliner/models/gliner2.5-base-v1-finetuned/seed_45/fold_1/best"
 device = "cpu"  # Options: "cpu" or "cuda"
 
 [normalization]

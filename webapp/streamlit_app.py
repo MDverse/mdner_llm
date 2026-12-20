@@ -16,7 +16,7 @@ from mdner_llm.annotations.categories import CATEGORIES
 from mdner_llm.common import clean_text, load_api_key
 from mdner_llm.gliner.extract_entities_with_gliner_all_texts import (
     load_model,
-    run_gliner,
+    predict_entities,
 )
 from mdner_llm.llm.extract_entities_with_llm import (
     annotate_with_llm_and_framework,
@@ -282,26 +282,20 @@ def run_gliner_extraction(
                 f"on {device}."
             )
             gliner_model = st.cache_resource(show_spinner=False)(load_model)(
-                model_path=model_path, adapter_path=None, device=device
+                model_path=model_path, device=device
             )
-            # Query Gliner2.
-            gliner_response, inference_time, _in_tokens, _out_tokens = run_gliner(
-                gliner_model,
-                st.session_state["pending_text"],
-                CATEGORIES,
+            # Query Gliner2, with the threshold used in the benchmark.
+            start = time.perf_counter()
+            entities = predict_entities(
+                gliner_model, st.session_state["pending_text"], CATEGORIES, 0.5
             )
+            inference_time = time.perf_counter() - start
             # Structure the predictions into a ListOfEntities model.
             structured_gliner_response = ListOfEntities.model_validate(
                 {
                     "entities": [
-                        {
-                            "category": category,
-                            "text": ent["text"],
-                        }
-                        for category, ents in gliner_response.get(
-                            "entities", {}
-                        ).items()
-                        for ent in ents
+                        {"category": entity["category"], "text": entity["text"]}
+                        for entity in entities
                     ]
                 }
             )
