@@ -94,12 +94,16 @@ OPENROUTER_API_KEY=<your-openrouter-api-key>
 
 > Remark: This .env file is ignored by git.
 
-## Perform quality control and explore annotation dataset
+## Explore the groundtruth manually annotated dataset
 
-### Perform quality control on manually annotated entities:
-
+### Perform quality control:
 ```sh
-$ uv run validate-annotations --annotations-path data/groundtruth
+uv run validate-annotations --annotations-path data/groundtruth
+```
+<details>
+<summary>Log output</summary>
+
+```text
 2026-12-14 11:50:07 | INFO     | Validating all annotations in directory: data/groundtruth.
 2026-12-14 11:50:07 | INFO     | Found 160 JSON files to validate.
 2026-12-14 11:50:07 | INFO     | Total text mismatches: 0
@@ -111,10 +115,23 @@ $ uv run validate-annotations --annotations-path data/groundtruth
 2026-12-14 11:50:07 | SUCCESS  | Validation completed successfully!
 ```
 
+</details>
+
+
 ### Make the inventory of all entities:
 
 ```sh
-$ uv run build-entity-inventory --annotations-path data/groundtruth --out-path data/entities.tsv
+uv run build-entity-inventory \
+  --annotations-path data/groundtruth \
+  --out-path data/entities.tsv \
+  --ffm-db-path data/normalization/md_forcefields_registry.json \
+  --softname-db-path data/normalization/software_names_registry.json
+```
+
+<details>
+<summary>Log output</summary>
+
+```text
 2026-12-14 11:49:36 | INFO     | Starting entity inventory.
 2026-12-14 11:49:36 | INFO     | Collecting entities from data/groundtruth.
 2026-12-14 11:49:36 | INFO     | Found 160 JSON files.
@@ -123,12 +140,22 @@ $ uv run build-entity-inventory --annotations-path data/groundtruth --out-path d
 2026-12-14 11:49:36 | SUCCESS  | Entity inventory completed successfully!
 ```
 
+</details>
+
+
 A list of entities per category can be found in [notebooks/explore_entities_from_inventory.ipynb](notebooks/explore_entities_from_inventory.ipynb).
+
 
 ### Classify and identify the molecule entities (`MOL`)
 
 ```sh
-$ uv run classify-molecules --annotations-path data/groundtruth --db data/normalization/molecule_names_registry.json --model typesafe/jev-1.14
+uv run classify-molecules --annotations-path data/groundtruth --db data/normalization/molecule_names_registry.json --model typesafe/jev-1.14
+```
+
+<details>
+<summary>Log output</summary>
+
+```text
 2026-12-14 12:16:36 | INFO     | Loaded molecules database from data/normalization/molecule_names_registry.json.
 2026-12-14 12:16:36 | INFO     | 0 molecules already classified.
 2026-12-14 12:16:36 | INFO     | Collecting entities from data/groundtruth.
@@ -170,6 +197,8 @@ $ uv run classify-molecules --annotations-path data/groundtruth --db data/normal
 2026-12-14 12:21:10 | SUCCESS  | Classification duration: 0:04:34
 ```
 
+</details>
+
 More details in [docs/how_molecules_are_classified.md](docs/how_molecules_are_classified.md).
 
 ## Usage
@@ -188,6 +217,12 @@ uv run extract-entities-with-llm \
     --guidelines-path docs/annotation_rules.md \
     --examples-path docs/few_shot_examples.md \
     --output-dir results/llm/inferences
+```
+
+<details>
+<summary>Log output</summary>
+
+```text
 2026-04-22 00:12:22 | INFO     | Starting the extraction of entities.
 2026-04-22 00:12:22 | DEBUG    | Loading text and metadata from data/groundtruth/figshare_121241.json.
 2026-04-22 00:12:22 | DEBUG    | Loaded text (1710 chars): Modeling of Arylamide Helix Mimetics in the p53 Peptide Binding Site...
@@ -206,6 +241,8 @@ uv run extract-entities-with-llm \
 2026-04-22 00:12:25 | DEBUG    | Saved formated response with metadata successfully.
 2026-04-22 00:12:25 | SUCCESS  | Completed the extraction of entities successfully!
 ```
+
+</details>
 
 > This command generates two outputs: a `.txt` file containing the raw LLM response, and a `.json` file containing the extracted entities along with metadata about the extraction (model, framework, input file, and run details).
 
@@ -263,14 +300,16 @@ To normalize extracted entities across multiple annotations, run:
 
 ```sh
 uv run normalize-extracted-entities \
-    --inferences-dir results/llm/inferences \
+    --inferences-path results/llm/inferences \
     --ffm-db-path data/normalization/md_forcefields_registry.json \
     --softname-db-path data/normalization/software_names_registry.json \
-    --model-name "deepseek/deepseek-v4-pro" \
+    --stime-model-name "qwen/qwen4-35b-a3b" \
+    --mol-db-path data/normalization/molecule_names_registry.json \
+    --mol-model-name typesafe/jev-1.16 \
     --output-dir results/llm/inferences_normalized
 ```
 
-> This command normalizes metadata structure across extracted categories, assigns a confidence score, and flags hallucinated mentions that do not match the original text footprint. Refer to the [Normalization Guide](docs/normalization_rules.md) for full mapping rules.
+> This command normalizes metadata structure across extracted categories, assigns a confidence score, and flags hallucinated mentions that do not match the original text.
 
 ```
 # Example
@@ -308,19 +347,22 @@ uv run normalize-extracted-entities \
    "normalized_entities": [
       {
         "category": "FFM",
-        "text_normalized": "charmm36",
+        "text_normalized": "CHARMM36",
         "score": 0.95,
         "is_hallucinated": false
       },
       {
         "category": "MOL",
-        "text_normalized": "popc",
+        "text_normalized": "POPC",
         "score": 0.95,
         "is_hallucinated": false,
+        "molecular_type": "Lipid",
+        "chebi_id": "CHEBI:73001",
+        "pubchem_id": "5497103"
       },
       {
         "category": "STEMP",
-        "text_normalized": "310k",
+        "text_normalized": "310 K",
         "score": 0.85,
         "is_hallucinated": false,
         "value": 310.0,
@@ -328,7 +370,7 @@ uv run normalize-extracted-entities \
       },
       {
         "category": "SOFTNAME",
-        "text_normalized": "gromacs",
+        "text_normalized": "GROMACS",
         "score": 0.95,
         "is_hallucinated": false
       },
@@ -400,7 +442,7 @@ We provide end-to-end reproducible pipelines orchestrated with [Snakemake](https
 ```sh
 uv run snakemake run_benchmark_gliner --cores all --resources gpu=1                  # only gliner
 uv run snakemake run_benchmark_llm --cores all --resources api_calls=1               # only llm
-uv run snakemake run_mdverse_annotation  --cores all --resources api_calls=1 gpu=1   # only mdverse
+uv run snakemake run_mdverse_annotation  --cores all --resources api_calls=1   # only mdverse
 uv run snakemake all --cores all --resources gpu=1                                   # all
 ```
 

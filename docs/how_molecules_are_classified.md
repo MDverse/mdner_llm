@@ -1,6 +1,6 @@
 # How molecules are classified?
 
-The script [classify_molecules.py](../src/mdner_llm/annotations/classify_molecules.py) gives one category to each molecule entity (`MOL`) of the annotated datasets, and looks for its ID in ChEBI or PubChem. Results are saved in a JSON database.
+The script [classify_molecules.py](../src/mdner_llm/normalization/classify_molecules.py) gives one category to each molecule entity (`MOL`) of the annotated datasets, and looks for its ID in ChEBI or PubChem. Results are saved in a JSON database.
 
 **Categories:** `Protein`, `Lipid`, `Small molecule`, `Ion`, `Material and polymer`, `Carbohydrate`, `Nucleic acid`, `Gas, aerosol`, `PDB ID`, `Undefined`. Their definitions are in [molecule_category.py](../src/mdner_llm/models/molecule_category.py).
 
@@ -150,7 +150,6 @@ It removes the differences in how characters are written, without changing the n
 | What `clean_text` does | Before | After |
 |---|---|---|
 | Apply NFKC (see below) | `Na⁺`, `RKIRRKFKK-NH₂` | `Na+`, `RKIRRKFKK-NH2` |
-| Write Greek letters in full | `β-amylase` | `beta-amylase` |
 | Replace special dashes | `sars‑cov‑2` | `sars-cov-2` |
 | Replace curly quotes | `5’-GCG-3’` | `5'-GCG-3'` |
 | Remove extra spaces | `sodium   chloride ` | `sodium chloride` |
@@ -167,14 +166,15 @@ It removes the differences in how characters are written, without changing the n
 | Letter + separate accent | `e` + `´` (2 characters) | `é` (1 character) |
 | Twin characters | `µ` (micro sign) | `μ` (Greek letter) |
 
-#### Normalizing: [`normalize_name`](../src/mdner_llm/common.py)
+#### Normalizing: [`normalize_molecule_name`](../src/mdner_llm/normalization/classify_molecules.py)
 
-The first letter is lowercased only if it is the only uppercase letter. Other names are kept as they are:
+Isolated Greek letters are written in full (`β-amylase` → `beta-amylase`). Then, the name is lowercased only if each of its words is lowercase or just capitalized. Other names are kept as they are:
 
 | Before | After | Why |
 |---|---|---|
 | `Cholesterol` | `cholesterol` | Capital letter only because of the start of a sentence |
 | `Lysozymes` | `lysozymes` | Same |
+| `Villin Headpiece` | `villin headpiece` | Same, for each word |
 | `POPC` | `POPC` | Acronym |
 | `CaCl2` | `CaCl2` | Chemical formula |
 
@@ -183,7 +183,7 @@ The first letter is lowercased only if it is the only uppercase letter. Other na
 #### Limits
 
 - **Plurals are kept:** `lysozymes` and `lysozyme` stay two names. When the database is searched, a plural is found with its singular (`lysozymes` with `lysozyme`), but not the opposite.
-- **Other case differences are kept:** `Nitrogen Oxyanions` and `nitrogen oxyanions` stay two names, because the first one has more than one uppercase letter.
+- **Other case differences are kept:** `n-Octacosane` and `N-octacosane` stay two names, because a single uppercase letter can carry meaning.
 
 These duplicates are merged by hand during the [manual review](#manual-review).
 
@@ -251,7 +251,7 @@ If the LLM disagrees with the regex, the molecule is saved with the LLM category
 
 Only for the categories other than `Protein` and `Nucleic acid`: a protein name has one entry per species, and short names match other chemicals (`PAH`, `T4`).
 
-1. **ChEBI:** the name must be exactly the label or a synonym of a ChEBI term (case included).
+1. **ChEBI:** the name must be exactly the label or a synonym of a ChEBI term (case included). Terms whose label is a role (`inhibitor`, `agonist`, `antagonist`, `agent`, `activator`, `blocker`, `substrate`, `derivative`) are ignored.
 2. **Else PubChem:** first compound with this name. Its ChEBI ID is also kept if PubChem links **exactly one**.
 
 ### 7. Save
@@ -259,6 +259,7 @@ Only for the categories other than `Protein` and `Nucleic acid`: a protein name 
 - **After each new molecule**, so nothing is lost if the script stops.
 - **`Undefined` molecules are saved too**, with a warning for manual review.
 - **Failed model calls are not saved** (API error, or Jev refuses to answer): the molecule is classified again at the next run.
+
 
 ## Manual review
 
