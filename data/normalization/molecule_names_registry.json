@@ -128,6 +128,33 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "Aβ peptides",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-18T15:56:43",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "Aβ40",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:29",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "Aβ42",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:30",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "BAZ2B",
     "category": "Protein",
     "curation": [
@@ -394,6 +421,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:55:34",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "G protein",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:30",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -859,6 +895,15 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "P-glycoprotein",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:30",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "P01116-2",
     "category": "Protein",
     "curation": [
@@ -1218,6 +1263,24 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "T cell receptor",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:29",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "T-cell receptors",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:28",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "T4",
     "category": "Protein",
     "curation": [
@@ -1443,15 +1506,6 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
-    "name": "aβ peptides",
-    "category": "Protein",
-    "curation": [
-      "Jev"
-    ],
-    "date": "2026-12-18T15:56:43",
-    "model_name": "typesafe/jev-1.16"
-  },
-  {
     "name": "aβ40",
     "category": "Protein",
     "curation": [
@@ -1521,6 +1575,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:56:53",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "carbohydrate recognition domain",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:16",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -1605,6 +1668,15 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "epidermal growth factor receptor",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:16",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "exendin-4",
     "category": "Protein",
     "curation": [
@@ -1629,6 +1701,24 @@
       "Jev"
     ],
     "date": "2026-12-18T15:57:14",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "fibroblast growth factor 1",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:06",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "fibroblast growth factor 2",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:06",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -1722,6 +1812,15 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "glycosylated mouse smoothened",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:14",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "gp120",
     "category": "Protein",
     "curation": [
@@ -1776,12 +1875,30 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "human smoothened",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:15",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "intercellular adhesion molecule 1",
     "category": "Protein",
     "curation": [
       "Jev"
     ],
     "date": "2026-12-18T15:57:26",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "late endosomal protein",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:07",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -1803,12 +1920,30 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "malate dehydrogenase",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:14",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "mcl-1",
     "category": "Protein",
     "curation": [
       "Jev"
     ],
     "date": "2026-12-18T15:57:33",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "mitochondrial anion channel",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:15",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -1821,12 +1956,30 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "myeloid differentiation protein 2",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:12",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "open-lid Rhizopus chinensis lipase",
     "category": "Protein",
     "curation": [
       "Jev"
     ],
     "date": "2026-12-18T15:57:53",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "open-lid rhizopus chinensis lipase",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:15",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -2034,6 +2187,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:58:19",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "toll-like receptor 4",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:12",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -3055,6 +3217,17 @@
     "chebi_id": "CHEBI:16977"
   },
   {
+    "name": "L-alanine",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-19T20:57:34",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16977"
+  },
+  {
     "name": "METH",
     "category": "Small molecule",
     "curation": [
@@ -3076,6 +3249,26 @@
     "date": "2026-12-18T15:55:54",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:166834"
+  },
+  {
+    "name": "N-acyl-dipeptidyl beta-ketoacid",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:36",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "N-isopropylacrylamide",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Pubchem"
+    ],
+    "date": "2026-12-19T20:57:33",
+    "model_name": "typesafe/jev-1.16",
+    "pubchem_id": "16637"
   },
   {
     "name": "NMS",
@@ -3411,6 +3604,15 @@
     "date": "2026-12-18T15:57:10",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:232541"
+  },
+  {
+    "name": "diphenyl ditellurides",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T02:25:14",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "dodecan-1-ol",
@@ -3991,6 +4193,29 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "CL",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Pubchem"
+    ],
+    "date": "2026-12-19T02:25:11",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:29310",
+    "pubchem_id": "24526"
+  },
+  {
+    "name": "Ca2+",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-19T20:57:37",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:29108"
+  },
+  {
     "name": "CaCl2",
     "category": "Ion",
     "curation": [
@@ -4055,6 +4280,18 @@
     "chebi_id": "CHEBI:32588"
   },
   {
+    "name": "Li+",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Pubchem"
+    ],
+    "date": "2026-12-19T20:57:42",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:49713",
+    "pubchem_id": "28486"
+  },
+  {
     "name": "LiPF6",
     "category": "Ion",
     "curation": [
@@ -4075,6 +4312,17 @@
     "date": "2026-12-18T15:55:54",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:25107"
+  },
+  {
+    "name": "NA",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-19T02:25:07",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:33696"
   },
   {
     "name": "NH3+",
@@ -4119,6 +4367,17 @@
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17632",
     "pubchem_id": "943"
+  },
+  {
+    "name": "Na+",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-19T20:57:29",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:29101"
   },
   {
     "name": "NaCL",
@@ -4428,6 +4687,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:55:10",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "Cu(111)",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:39",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -4747,6 +5015,17 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "N-glycans",
+    "category": "Carbohydrate",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-19T20:57:34",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:59520"
+  },
+  {
     "name": "carbohydrates",
     "category": "Carbohydrate",
     "curation": [
@@ -4973,6 +5252,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:56:23",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "V7t1",
+    "category": "Nucleic acid",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-19T20:57:31",
     "model_name": "typesafe/jev-1.16"
   },
   {

@@ -66,7 +66,7 @@
             "category": "force field"
         },
         {
-            "name": "Amber ff15ipq",
+            "name": "AMBER ff15ipq",
             "aliases": [
                 "amberff15ipq",
                 "ff15ipq",
@@ -109,7 +109,7 @@
             "name": "AMBER ff99",
             "aliases": [
                 "amberff99",
-                "ff99", 
+                "ff99",
                 "amber99"
             ],
             "resolution": "all-atom",
@@ -133,7 +133,7 @@
             "publication": "https://doi.org/10.1002/prot.21123"
         },
         {
-            "name": "AMBER ff99sb*",
+            "name": "AMBER ff99SB*",
             "aliases": [
                 "amber99sb*",
                 "ff99sb*",
@@ -203,7 +203,7 @@
             "category": "force field"
         },
         {
-            "name": "amber OL15",
+            "name": "AMBER OL15",
             "aliases": [
                 "amberol15",
                 "ol15",
@@ -216,10 +216,11 @@
             "category": "force field"
         },
         {
-            "name": "amber10:extended huckel theory (eht)",
+            "name": "Amber10:EHT",
             "aliases": [
                 "amber10extendedhuckeltheory(eht)",
-                "amber10"
+                "amber10",
+                "amber10:extended huckel theory (eht)"
             ],
             "resolution": "all-atom",
             "molecular_type": null,
@@ -240,13 +241,27 @@
             "category": "force field"
         },
         {
+            "name": "ANI-2x",
+            "aliases": [
+                "ani2x",
+                "ani-2x",
+                "ani 2x"
+            ],
+            "resolution": "all-atom",
+            "molecular_type": null,
+            "ontology_link": null,
+            "family": "ani",
+            "category": "model"
+        },
+        {
             "name": "Berger Lipids (1997)",
             "aliases": [
                 "berger-dppc-97",
                 "berger",
                 "berger lipids",
                 "berger dppc",
-                "berger-dppc"
+                "berger-dppc",
+                "berger-dppc-98"
             ],
             "resolution": "united-atom",
             "molecular_type": "lipid",
@@ -280,6 +295,17 @@
             "family": null
         },
         {
+            "name": "CALVADOS",
+            "aliases": [
+                "calvados"
+            ],
+            "resolution": "coarse-grain",
+            "molecular_type": "protein",
+            "ontology_link": null,
+            "family": "calvados",
+            "category": "model"
+        },
+        {
             "name": "CALVADOS 2",
             "aliases": [
                 "calvados 2",
@@ -300,7 +326,8 @@
                 "calvados 3",
                 "calvados3",
                 "cv3",
-                "calvados v3"
+                "calvados v3",
+                "calvados 3 fv"
             ],
             "resolution": "coarse-grain",
             "molecular_type": "protein",
@@ -323,7 +350,7 @@
             "publication": "https://doi.org/10.1002/jcc.21367"
         },
         {
-            "name": "Charmm",
+            "name": "CHARMM",
             "aliases": [
                 "charmm"
             ],
@@ -334,7 +361,7 @@
             "category": "force field"
         },
         {
-            "name": "Charmm 19",
+            "name": "CHARMM19",
             "aliases": [
                 "charmm19",
                 "charmm 19",
@@ -347,7 +374,7 @@
             "category": "force field"
         },
         {
-            "name": "Charmm 22",
+            "name": "CHARMM22",
             "aliases": [
                 "charmm22",
                 "charmm 22",
@@ -361,7 +388,7 @@
             "publication": "https://doi.org/10.1021/jp973084f"
         },
         {
-            "name": "Charmm 22*",
+            "name": "CHARMM22*",
             "aliases": [
                 "charmm22*",
                 "c22*",
@@ -374,11 +401,12 @@
             "category": "force field"
         },
         {
-            "name": "Charmm 27",
+            "name": "CHARMM27",
             "aliases": [
                 "charmm27",
                 "charmm c27",
-                "c27"
+                "c27",
+                "Charmm 27"
             ],
             "resolution": "all-atom",
             "molecular_type": null,
@@ -387,12 +415,14 @@
             "category": "force field"
         },
         {
-            "name": "Charmm 36",
+            "name": "CHARMM36",
             "aliases": [
                 "charmm36",
                 "charmmc36",
                 "c36",
-                "charmm c36"
+                "charmm c36",
+                "charmm36 (v. june 2015)",
+                "Charmm 36"
             ],
             "resolution": "all-atom",
             "molecular_type": null,
@@ -401,7 +431,7 @@
             "category": "force field"
         },
         {
-            "name": "Charmm 36 CUFIX",
+            "name": "CHARMM36 CUFIX",
             "aliases": [
                 "charmm36cufix",
                 "c36mcu",
@@ -415,7 +445,7 @@
             "publication": "https://doi.org/10.1021/acs.jctc.5b00967"
         },
         {
-            "name": "Charmm 36m",
+            "name": "CHARMM36m",
             "aliases": [
                 "charmm36m",
                 "c36m",
@@ -559,6 +589,19 @@
             "publication": "https://doi.org/10.1002/jcc.20035"
         },
         {
+            "name": "GAFF2",
+            "aliases": [
+                "gaff2",
+                "gaff 2",
+                "general amber force field 2"
+            ],
+            "resolution": "all-atom",
+            "molecular_type": null,
+            "ontology_link": null,
+            "family": "amber",
+            "category": "force field"
+        },
+        {
             "name": "GAFFLipid",
             "aliases": [
                 "gafflipid",
@@ -585,7 +628,18 @@
             "category": "force field"
         },
         {
-            "name": "Gromos 43a1-s3",
+            "name": "GROMOS",
+            "aliases": [
+                "gromos"
+            ],
+            "resolution": "united-atom",
+            "molecular_type": null,
+            "ontology_link": null,
+            "family": "gromos",
+            "category": "force field"
+        },
+        {
+            "name": "GROMOS 43A1-S3",
             "aliases": [
                 "gromos43a1-s3",
                 "43a1-s3",
@@ -600,7 +654,7 @@
             "category": "force field"
         },
         {
-            "name": "Gromos 53a6",
+            "name": "GROMOS 53A6",
             "aliases": [
                 "gromos53a6",
                 "53a6",
@@ -614,7 +668,7 @@
             "category": "force field"
         },
         {
-            "name": "Gromos 54a7",
+            "name": "GROMOS 54A7",
             "aliases": [
                 "gromos54a7",
                 "54a7",
@@ -628,7 +682,7 @@
             "category": "force field"
         },
         {
-            "name": "Gromos 56a6carbo/carbo_r",
+            "name": "GROMOS 56A6CARBO/CARBO_R",
             "aliases": [
                 "gromos56a6carbo/carbo_r"
             ],
@@ -639,7 +693,7 @@
             "category": "force field"
         },
         {
-            "name": "Gromos 87",
+            "name": "GROMOS 87",
             "aliases": [
                 "gromos87",
                 "gromos_87",
@@ -666,11 +720,12 @@
             "publication": "https://doi.org/10.1021/jp8001614"
         },
         {
-            "name": "Lipid 14",
+            "name": "Lipid14",
             "aliases": [
                 "lipid14",
                 "amber lipid14",
-                "lipid_14"
+                "lipid_14",
+                "Lipid 14"
             ],
             "resolution": "all-atom",
             "molecular_type": "lipid",
@@ -679,11 +734,12 @@
             "category": "force field"
         },
         {
-            "name": "Lipid 17",
+            "name": "Lipid17",
             "aliases": [
                 "lipid17",
                 "amber lipid17",
-                "lipid_17"
+                "lipid_17",
+                "Lipid 17"
             ],
             "resolution": "all-atom",
             "molecular_type": "lipid",
@@ -692,11 +748,12 @@
             "category": "force field"
         },
         {
-            "name": "Lipid 21",
+            "name": "Lipid21",
             "aliases": [
                 "lipid21",
                 "amber lipid21",
-                "lipid_21"
+                "lipid_21",
+                "Lipid 21"
             ],
             "resolution": "all-atom",
             "molecular_type": "lipid",
@@ -728,6 +785,19 @@
             "molecular_type": null,
             "ontology_link": null,
             "publication": "https://doi.org/10.1021/ct700324x",
+            "family": "martini",
+            "category": "force field"
+        },
+        {
+            "name": "Martini 2.2",
+            "aliases": [
+                "martini 2.2",
+                "martini2.2",
+                "martini22"
+            ],
+            "resolution": "coarse-grain",
+            "molecular_type": null,
+            "ontology_link": null,
             "family": "martini",
             "category": "force field"
         },
@@ -771,9 +841,10 @@
             "publication": "https://doi.org/10.1038/s43588-021-00155-3"
         },
         {
-            "name": "NB-FIX",
+            "name": "NBFIX",
             "aliases": [
-                "nbfix"
+                "nbfix",
+                "NB-FIX"
             ],
             "resolution": null,
             "molecular_type": "variation",
@@ -804,6 +875,17 @@
             "resolution": "all-atom",
             "molecular_type": "water",
             "ontology_link": "http://purl.obolibrary.org/obo/MOLSIM_000031",
+            "family": "water",
+            "category": "model"
+        },
+        {
+            "name": "OPC3",
+            "aliases": [
+                "opc3"
+            ],
+            "resolution": "all-atom",
+            "molecular_type": "water",
+            "ontology_link": null,
             "family": "water",
             "category": "model"
         },
@@ -886,7 +968,8 @@
         {
             "name": "ORANGE",
             "aliases": [
-                "orange"            ],
+                "orange"
+            ],
             "resolution": "all-atom",
             "molecular_type": "general",
             "ontology_link": null,
@@ -906,7 +989,7 @@
             "family": "amber"
         },
         {
-            "name": "PARMBSC0",
+            "name": "parmbsc0",
             "aliases": [
                 "parmbsc0",
                 "parm bsc0"
@@ -941,7 +1024,7 @@
             "family": null
         },
         {
-            "name": "poger gromos 53a6_l",
+            "name": "Poger GROMOS 53A6_L",
             "aliases": [
                 "pogergromos53a6_l",
                 "gromos 53a6_l",
@@ -1001,7 +1084,8 @@
             "name": "Slipids",
             "aliases": [
                 "slipids",
-                "sl"
+                "sl",
+                "slipids (2013 version)"
             ],
             "resolution": null,
             "molecular_type": "lipid",
@@ -1124,7 +1208,7 @@
             "category": "model"
         },
         {
-            "name": "Trappe",
+            "name": "TraPPE",
             "aliases": [
                 "trappe"
             ],
@@ -1135,7 +1219,7 @@
             "category": "force field"
         },
         {
-            "name": "trappe-ua",
+            "name": "TraPPE-UA",
             "aliases": [
                 "trappe-ua"
             ],
