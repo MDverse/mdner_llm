@@ -30,13 +30,15 @@ class MoleculeNormalized(NormalizedEntity):
     category: Literal["MOL"] = Field(
         "MOL", description="Category for molecule entities."
     )
-    url_from_normalization: str | None = Field(
-        default=None,
-        description="URL to the database entry.",
-    )
     molecular_type: str | None = Field(
         default=None,
-        description="Type of molecule (e.g., protein, lipid, small molecule).",
+        description="Category of the molecule (e.g. 'Protein', 'Lipid', 'Ion').",
+    )
+    chebi_id: str | None = Field(
+        default=None, description="ChEBI ID (e.g. 'CHEBI:16113')."
+    )
+    pubchem_id: str | None = Field(
+        default=None, description="PubChem compound ID (e.g. '5997')."
     )
 
 

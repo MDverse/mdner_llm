@@ -13,7 +13,7 @@ from pydantic import ValidationError
 from spacy import displacy
 
 from mdner_llm.annotations.categories import CATEGORIES
-from mdner_llm.common import load_api_key
+from mdner_llm.common import clean_text, load_api_key
 from mdner_llm.gliner.extract_entities_with_gliner_all_texts import (
     load_model,
     run_gliner,
@@ -25,7 +25,6 @@ from mdner_llm.llm.extract_entities_with_llm import (
 from mdner_llm.logger import create_logger
 from mdner_llm.models.entities import ListOfEntities
 from mdner_llm.normalization.normalize_entities import (
-    clean_text_fields,
     normalize_json_content,
 )
 from mdner_llm.visualization.annotations import convert_annotations_from_model
@@ -104,22 +103,17 @@ def run_quality_check(
         for code in ENTITY_NAME_CATEGORIES
     }
     # Map each extracted text to its normalized form(s) from normalize_json_content,
-    # e.g., {'gromacs': {'gromacs'}, '295k': {(295, 'k')}, '100 ns': {'100.0 ns'}}.
-    # STEMP keeps its raw text in 'text_normalized', so compare its value and unit.
+    # e.g., {'gromacs': {'GROMACS'}, '295k': {'295 K'}, '100 ns': {'100.0 ns'}}.
     normalized_forms = {}
     for entity in normalized_entities:
-        form = (
-            (entity["value"], entity["unit"])
-            if entity["category"] == "STEMP" and entity.get("value") is not None
-            else entity["text_normalized"]
-        )
-        normalized_forms.setdefault(clean_text_fields(entity["text"]), set()).add(form)
+        text_cleaned = clean_text(entity["text"].lower())
+        normalized_forms.setdefault(text_cleaned, set()).add(entity["text_normalized"])
     # Count the unique normalized forms per category
     # (e.g., 'GROMACS' = 'Gromacs', '295K' = '295 K').
     # Texts without a normalized form fall back to their cleaned text.
     unique_counts = {}
     for code, items in texts.items():
-        cleaned_items = [clean_text_fields(item) for item in items]
+        cleaned_items = [clean_text(item.lower()) for item in items]
         unique_counts[code] = len(
             {frozenset(normalized_forms.get(item, {item})) for item in cleaned_items}
         )
@@ -395,7 +389,7 @@ def run_normalization(
         },
         ffm_db_path=ffm_path,
         softname_db_path=soft_path,
-        model_name=model,
+        stime_model_name=model,
         logger=logger,
         api_key=api_key,
     )
@@ -422,7 +416,10 @@ def run_normalization(
         # Fall back on the raw extracted entities so that the quality check
         # and the export button are still available.
         st.session_state["normalized_entities"] = [
-            {**entity, "text_normalized": clean_text_fields(entity["text"])}
+            {
+                **entity,
+                "text_normalized": clean_text(entity["text"].lower()),
+            }
             for entity in st.session_state["extracted_entities"]
         ]
     st.session_state["stage"] = "done"

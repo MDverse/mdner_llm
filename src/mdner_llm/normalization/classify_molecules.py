@@ -17,8 +17,7 @@ from instructor.core import InstructorError
 from jinja2 import Template
 from openai import OpenAI, OpenAIError
 
-from mdner_llm.annotations.build_entity_inventory import collect_entities
-from mdner_llm.common import clean_text, normalize_name
+from mdner_llm.common import clean_text, get_raw_entities
 from mdner_llm.logger import create_logger
 from mdner_llm.models.molecule_category import (
     CATEGORY_DEFINITIONS,
@@ -33,6 +32,21 @@ API_PDB = "https://data.rcsb.org/rest/v1/core/entry"
 API_UNIPROT = "https://rest.uniprot.org/uniprotkb"
 API_OLS = "https://www.ebi.ac.uk/ols4/api"
 API_PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+# A ChEBI term with one of these words is a role, not a molecule
+# (e.g. "EC 2.7.10.1 (receptor protein-tyrosine kinase) inhibitor" for "EGFR").
+CHEBI_ROLES_REGEX = re.compile(
+    r"\b(inhibitor|agonist|antagonist|agent|activator|blocker|substrate|derivative)s?\b",
+    flags=re.IGNORECASE,
+)
+# Greek letters, spelled out in the molecule names.
+GREEK_LETTERS = {
+    "α": "alpha",  # noqa: RUF001
+    "β": "beta",
+    "γ": "gamma",  # noqa: RUF001
+    "δ": "delta",
+    "ε": "epsilon",
+    "ω": "omega",
+}
 # Identifiers from PDB and Uniprot.
 # The PDB regex accepts the 4-character ID (e.g. 6LU7) and the extended ID
 # ("pdb_" + 8 characters, e.g. pdb_00006lu7), used alone from July 2027:
@@ -58,41 +72,53 @@ SEQUENCE_REGEXES = {
 }
 
 
-def load_database(path: Path) -> pd.DataFrame:
+def normalize_molecule_name(name: str) -> str:
+    """Clean a molecule name, and lowercase it if the case carries no meaning.
+
+    "Villin Headpiece" -> "villin headpiece", but "POPC" and "CaCl2" are kept.
+
+    Returns
+    -------
+    str
+        Normalized name.
+    """
+    name = clean_text(name)
+    # Spell out the isolated Greek letters, e.g. "β-amylase" -> "beta-amylase".
+    for letter, letter_name in GREEK_LETTERS.items():
+        name = re.sub(rf"\b{letter}\b", letter_name, name)
+    # One word with another case is enough to keep the name, e.g. "Cathepsin K".
+    for word in re.split(r"[\s-]+", name):
+        is_capitalized = re.fullmatch(r"[A-Z][a-z]+", word)
+        if word != word.lower() and not is_capitalized:
+            return name
+    return name.lower()
+
+
+def load_database(path: Path) -> dict[str, dict]:
     """Load the JSON database of the molecules.
 
     Returns
     -------
-    pd.DataFrame
-        One row per molecule (empty if the file does not exist yet).
+    dict[str, dict]
+        Entry of each molecule, by name (empty if the file does not exist yet).
     """
     if not path.exists():
-        return pd.DataFrame(columns=["name", "category"])
-    # Keep all the values as text, as written in the JSON:
-    # dtype=False: else the PubChem IDs become floats ("5793" -> 5793.0).
-    # convert_dates=False: else the dates become timestamps, saved with a
-    # space instead of the "T" ("2026-11-30T19:29:14" -> "2026-11-30 19:29:14").
-    return pd.read_json(path, dtype=False, convert_dates=False)
+        return {}
+    molecules = json.loads(path.read_text(encoding="utf-8"))
+    return {molecule["name"]: molecule for molecule in molecules}
 
 
-def find_in_database(name: str, database: pd.DataFrame) -> str | None:
-    """Find the category of a molecule in the database.
+def find_in_database(name: str, database: dict[str, dict]) -> dict | None:
+    """Find a molecule in the database by its name, or by its singular.
 
-    The molecule is found if its name is a name of the database, or its plural.
     e.g. "lysozymes" is found with "lysozyme".
 
     Returns
     -------
-    str | None
-        Category of the molecule, or None if it is not in the database.
+    dict | None
+        Entry of the molecule, or None if it is not in the database.
     """
-    for name_in_db, category in zip(
-        database["name"], database["category"], strict=True
-    ):
-        # Same name, or its plural: "lysozymes" is found with "lysozyme".
-        if name in (name_in_db, name_in_db + "s"):
-            return category
-    return None
+    return database.get(name) or database.get(name.removesuffix("s"))
 
 
 def get_json(
@@ -179,7 +205,7 @@ def get_sequence_category(name: str) -> str | None:
     return None
 
 
-def read_dataset_texts(files: list) -> list[str]:
+def read_dataset_texts(files: list[Path]) -> list[str]:
     """Read the text of the datasets mentioning a molecule (context of the model).
 
     Only the first 5 datasets are read, to keep the request short.
@@ -189,15 +215,14 @@ def read_dataset_texts(files: list) -> list[str]:
     list[str]
         Raw text of each dataset (e.g. ["MD simulation of a POPC bilayer..."]).
     """
-    return [
-        json.loads(Path(file).read_text(encoding="utf-8")).get("raw_text", "")
-        for file in files[:5]
-    ]
+    datasets = [json.loads(file.read_text(encoding="utf-8")) for file in files[:5]]
+    # The text is in "raw_text" in the ground truth, in "text" in the inferences.
+    return [data.get("raw_text") or data.get("text", "") for data in datasets]
 
 
 def ask_jev(
     name: str,
-    files: list,
+    texts: list[str],
     model: str,
     logger: "loguru.Logger" = loguru.logger,
 ) -> str | None:
@@ -219,7 +244,7 @@ def ask_jev(
     load_dotenv()
     request = {
         "model": model,
-        "state": {"entity": name, "dataset_descriptions": read_dataset_texts(files)},
+        "state": {"entity": name, "dataset_descriptions": texts},
         "questions": {
             "category": {
                 "type": "choice",
@@ -265,9 +290,9 @@ def ask_jev(
 
 def ask_llm(
     name: str,
-    files: list,
+    texts: list[str],
     model: str,
-    prompt_path: Path,
+    prompt_path: Path | None,
     logger: "loguru.Logger" = loguru.logger,
 ) -> str | None:
     """Ask an LLM for the category of a molecule.
@@ -284,12 +309,11 @@ def ask_llm(
         for category, definition in CATEGORY_DEFINITIONS.items()
     )
     # Retrieve the text of the datasets mentioning the molecule.
-    dataset_descriptions = "\n\n---\n\n".join(read_dataset_texts(files))
+    dataset_descriptions = "\n\n---\n\n".join(texts)
     # Fill the prompt template with the categories, the molecule name and the datasets.
     prompt = Template(prompt_path.read_text(encoding="utf-8")).render(
         categories=categories,
         entity=name,
-        # Text of 5 datasets at most, to keep the prompt short.
         dataset_descriptions=dataset_descriptions,
     )
     # Load the OpenRouter API key from the .env file.
@@ -321,92 +345,111 @@ def ask_llm(
     return answer.category
 
 
-def classify_molecule(
+def identify_molecule(
     name: str,
-    db_path: Path,
-    dataset_paths: list,
+    texts: list[str],
     model: str,
-    prompt_path: Path,
+    prompt_path: Path | None = None,
     logger: "loguru.Logger" = loguru.logger,
-) -> str:
-    """Classify a molecule and save it in the database if it is new.
+) -> dict | None:
+    """Classify a new molecule and find its ChEBI or PubChem ID.
+
+    Nothing is saved: see `classify_molecule` to add the molecule to the database.
 
     Parameters
     ----------
     name : str
-        Name of the molecule.
-    db_path : Path
-        JSON database path of the molecules.
-    dataset_paths : list
-        Dataset JSON file paths mentioning the molecule (read only for the LLM).
+        Normalized name of the molecule.
+    texts : list[str]
+        Texts of the datasets mentioning the molecule (context of the model).
     model : str
         OpenRouter model identifier: an LLM (e.g. google/gemma-4-31b-it)
         or a Jev decision model (e.g. typesafe/jev-1.14).
         Docs: https://openrouter.ai/models
-    prompt_path : Path
+    prompt_path : Path | None
         Prompt markdown template of the LLM (not used by Jev).
     logger : loguru.Logger
         Loguru logger to log the classification process.
 
     Returns
     -------
+    dict | None
+        Database entry of the molecule (see `make_molecule`),
+        or None if the model call failed.
+    """
+    # Regex: PDB ID or UniProt ID, checked with the API.
+    if is_pdb_id(name, logger):
+        return make_molecule(name, "PDB ID", "PDB", model, logger)
+    if is_uniprot_id(name, logger):
+        return make_molecule(name, "Protein", "Uniprot", model, logger)
+    # Else, ask Jev (decision model) or the LLM with the datasets mentioning it.
+    if model.startswith("typesafe/jev"):
+        category, source = ask_jev(name, texts, model, logger), "Jev"
+    else:
+        category, source = ask_llm(name, texts, model, prompt_path, logger), "LLM"
+    if category is None:
+        return None
+    # A sequence must keep the category found by its regex.
+    sequence_category = get_sequence_category(name)
+    if sequence_category and category != sequence_category:
+        # Protein <-> Nucleic acid: the regex may be wrong (e.g. "ACGT"), warning.
+        # Any other category is impossible for a sequence: error.
+        level = "WARNING" if category in ("Protein", "Nucleic acid") else "ERROR"
+        logger.log(
+            level,
+            f"{name}: {sequence_category} sequence classified as "
+            f"{category} by {source} (requires manual review)",
+        )
+    if category == "Undefined":
+        logger.warning(f"'{name}' is Undefined: requires manual review.")
+    return make_molecule(name, category, source, model, logger)
+
+
+def classify_molecule(
+    name: str,
+    db_path: Path,
+    dataset_paths: list[Path],
+    model: str,
+    prompt_path: Path | None,
+    logger: "loguru.Logger" = loguru.logger,
+) -> str:
+    """Classify a molecule and save it in the database if it is new.
+
+    `dataset_paths` are the JSON files mentioning the molecule.
+    See `identify_molecule` for the other parameters.
+
+    Returns
+    -------
     str
         Category of the molecule.
     """
-    # Normalize the molecule name.
     # e.g. "Cholesterol" -> "cholesterol" but "POPC" and "CaCl2" are kept.
-    name_normalized = normalize_name(clean_text(name))
-    # Load the JSON database.
+    name_normalized = normalize_molecule_name(name)
     database = load_database(db_path)
     # Molecule already in the database: keep its category.
-    category = find_in_database(name_normalized, database)
-    if category:
+    molecule = find_in_database(name_normalized, database)
+    if molecule:
         logger.debug(f"'{name_normalized}' is already in the database.")
-        return category
-    # Regex: PDB ID or UniProt ID, checked with the API.
-    if is_pdb_id(name_normalized, logger):
-        category, source = "PDB ID", "PDB"
-    elif is_uniprot_id(name_normalized, logger):
-        category, source = "Protein", "Uniprot"
-    # Else, ask Jev (decision model) or the LLM with the datasets mentioning it.
-    else:
-        if model.startswith("typesafe/jev"):
-            category = ask_jev(name_normalized, dataset_paths, model, logger)
-            source = "Jev"
-        else:
-            category = ask_llm(
-                name_normalized, dataset_paths, model, prompt_path, logger
-            )
-            source = "LLM"
-        # Model call failed: not saved, so that it is classified again next time.
-        if category is None:
-            return "Undefined"
-        # A sequence must keep the category found by its regex.
-        sequence_category = get_sequence_category(name_normalized)
-        if sequence_category and category != sequence_category:
-            # Protein <-> Nucleic acid: the regex may be wrong (e.g. "ACGT"), warning.
-            # Any other category is impossible for a sequence: error.
-            level = "WARNING" if category in ("Protein", "Nucleic acid") else "ERROR"
-            logger.log(
-                level,
-                f"{name_normalized}: {sequence_category} sequence classified as "
-                f"{category} by {source} (requires manual review)",
-            )
+        return molecule["category"]
+    texts = read_dataset_texts(dataset_paths)
+    molecule = identify_molecule(name_normalized, texts, model, prompt_path, logger)
+    # Model call failed: not saved, so that it is classified again next time.
+    if molecule is None:
+        return "Undefined"
     # Undefined molecules are saved too, but require manual review.
-    if category == "Undefined":
-        logger.warning(f"'{name_normalized}' is Undefined: requires manual review.")
-        if dataset_paths:
-            dataset = json.loads(dataset_paths[0].read_text(encoding="utf-8"))
-            logger.debug(f"URL: {dataset.get('url')}")
-    # Build its entry: curation, ChEBI or PubChem ID, date.
-    molecule = make_molecule(name_normalized, category, source, model, logger)
+    if molecule["category"] == "Undefined" and dataset_paths:
+        dataset = json.loads(dataset_paths[0].read_text(encoding="utf-8"))
+        logger.debug(f"URL: {dataset.get('url')}")
     # Save it now, so that nothing is lost.
-    save_database(pd.DataFrame([*database.to_dict("records"), molecule]), db_path)
-    return category
+    database[name_normalized] = molecule
+    save_database(database, db_path)
+    return molecule["category"]
 
 
 def search_in_chebi(name: str, logger: "loguru.Logger" = loguru.logger) -> str | None:
     """Find a ChEBI term whose label or a synonym is exactly `name`.
+
+    Terms whose label is a role (inhibitor, agonist...) are ignored.
 
     Returns
     -------
@@ -430,12 +473,17 @@ def search_in_chebi(name: str, logger: "loguru.Logger" = loguru.logger) -> str |
     # https://www.ebi.ac.uk/ols4/api/search?q=cholesterol&ontology=chebi&exact=true&rows=10&fieldList=obo_id,label,synonym
     for term in data.get("response", {}).get("docs", []):
         chebi_id = term.get("obo_id", "")
+        label = term.get("label", "")
         # The search also searches in the synonyms.
-        if chebi_id.startswith("CHEBI:") and name in [
-            term.get("label"),
+        if not chebi_id.startswith("CHEBI:") or name not in [
+            label,
             *term.get("synonym", []),
         ]:
-            return chebi_id
+            continue
+        if CHEBI_ROLES_REGEX.search(label):
+            logger.warning(f"ChEBI: '{label}' is ignored for '{name}' (role).")
+            continue
+        return chebi_id
     return None
 
 
@@ -528,26 +576,29 @@ def make_molecule(
     return molecule
 
 
-def save_database(database: pd.DataFrame, path: Path) -> None:
-    """Write the JSON database, sorted by category then name, without empty fields."""
-    molecules = [row.dropna().to_dict() for _, row in database.iterrows()]
+def save_database(database: dict[str, dict], path: Path) -> None:
+    """Write the JSON database, sorted by category then name."""
     # An unknown category raises a ValueError instead of being lost.
-    molecules.sort(key=lambda mol: (CATEGORIES.index(mol["category"]), mol["name"]))
+    molecules = sorted(
+        database.values(),
+        key=lambda mol: (CATEGORIES.index(mol["category"]), mol["name"]),
+    )
     text = json.dumps(molecules, indent=2, ensure_ascii=False)
     path.write_text(text + "\n", encoding="utf-8")
 
 
 def log_database_stats(
-    database: pd.DataFrame, logger: "loguru.Logger" = loguru.logger
+    molecules: dict[str, dict], logger: "loguru.Logger" = loguru.logger
 ) -> None:
     """Log statistics on the whole molecules database.
 
     Missing values are counted (`dropna=False`), so molecules
     without a category or a model name are not hidden.
     """
-    logger.info(f"Molecules in database: {len(database)}")
-    if database.empty:
+    logger.info(f"Molecules in database: {len(molecules)}")
+    if not molecules:
         return
+    database = pd.DataFrame(molecules.values())
     # Number of empty fields per column, e.g. no "model_name" for PDB IDs.
     logger.info(f"Missing values per column:\n{database.isna().sum().to_string()}")
     # Number of molecules per category.
@@ -562,39 +613,60 @@ def log_database_stats(
     logger.info(f"Molecules per model:\n{models.to_string()}")
 
 
+def collect_molecule_files(
+    annotations_path: Path, logger: "loguru.Logger" = loguru.logger
+) -> dict[str, list[Path]]:
+    """Find the JSON annotation files mentioning each molecule.
+
+    Returns
+    -------
+    dict[str, list[Path]]
+        Files of each normalized molecule name, sorted by name,
+        e.g. {"cholesterol": [Path("zenodo_573274.json"), ...]}.
+    """
+    files_per_molecule = {}
+    for file in annotations_path.glob("*.json"):
+        try:
+            data = json.loads(file.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            logger.error(f"Failed to parse JSON file {file.name}: {exc}")
+            continue
+        names = {
+            normalize_molecule_name(entity["text"])
+            for entity in get_raw_entities(data)
+            if entity["category"] == "MOL"
+        }
+        for name in names:
+            files_per_molecule.setdefault(name, []).append(file)
+    return dict(sorted(files_per_molecule.items()))
+
+
 def create_molecules_database(
     annotations_path: Path,
     db_path: Path,
     model: str,
-    prompt_path: Path,
+    prompt_path: Path | None,
     logger: "loguru.Logger" = loguru.logger,
-) -> pd.DataFrame:
+) -> dict[str, dict]:
     """Classify the new MOL entities of the annotations and add them to the database.
 
     The molecules already in the database are not changed.
 
     Returns
     -------
-    pd.DataFrame
-        Database, one row per molecule.
+    dict[str, dict]
+        Database, one entry per molecule name.
     """
     start_time = time.perf_counter()
     # Number of unique molecules already classified.
-    names_before = set(load_database(db_path)["name"])
+    names_before = set(load_database(db_path))
     logger.info(f"Loaded molecules database from {db_path}.")
     logger.info(f"{len(names_before)} molecules already classified.")
-    # Collect entities from the JSON annotations.
-    entities_df = collect_entities(annotations_path, logger)
-    # Only keep the molecules.
-    molecules_df = entities_df[entities_df["category"] == "MOL"].copy()
-    # Get annotation files mentioning each molecule.
-    # e.g. {"cholesterol": ["zenodo_573274.json", "zenodo_573275.json"]}.
-    files_per_molecule = molecules_df.groupby("entity_normalized")["json_file"].unique()
+    files_per_molecule = collect_molecule_files(annotations_path, logger)
     logger.info(f"Found {len(files_per_molecule)} unique MOL entities.")
     # Classify each molecule and add it to the database if it is new.
     total = len(files_per_molecule)
-    for i, (molecule, file_names) in enumerate(files_per_molecule.items(), start=1):
-        dataset_paths = [annotations_path / file_name for file_name in file_names]
+    for i, (molecule, dataset_paths) in enumerate(files_per_molecule.items(), start=1):
         try:
             category = classify_molecule(
                 molecule, db_path, dataset_paths, model, prompt_path, logger
@@ -606,8 +678,8 @@ def create_molecules_database(
         logger.info(f"[{i}/{total}] {molecule} -> {category}")
 
     database = load_database(db_path)
-    new = database[~database["name"].isin(names_before)]
-    logger.success(f"Added {len(new)}/{total} molecules to {db_path}.")
+    new_names = set(database) - names_before
+    logger.success(f"Added {len(new_names)}/{total} molecules to {db_path}.")
     log_database_stats(database, logger)
     elapsed_time = int(time.perf_counter() - start_time)
     logger.success(f"Classification duration: {timedelta(seconds=elapsed_time)}")
@@ -644,7 +716,7 @@ def create_molecules_database(
     help="Prompt template of the LLM (not used by Jev).",
 )
 def run_main_from_cli(
-    annotations_path: Path, db_path: Path, model: str, prompt_path: Path
+    annotations_path: Path, db_path: Path, model: str, prompt_path: Path | None
 ) -> None:
     """Classify the MOL entities of JSON annotations into molecular categories."""
     date = datetime.now(UTC).strftime("%Y-%m-%d")

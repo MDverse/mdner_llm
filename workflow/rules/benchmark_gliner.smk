@@ -5,18 +5,12 @@ from pathlib import Path
 import pandas as pd
 
 GROUNDTRUTH_DIR = Path("data/groundtruth")
-FFM_DB_PATH = "data/normalization/md_forcefields_registry.json"
-SOFTNAME_DB_PATH = "data/normalization/software_names_registry.json"
 GLINER_DIR = "results/gliner"
 
 # Models to benchmark (GLINER_ prefix: the other .smk files are included in
 # the same Snakefile and define their own names).
 with open("workflow/configs/gliner_models.yaml", "r", encoding="utf-8") as file:
     GLINER_BENCHMARK_MODELS = yaml.safe_load(file)
-
-# LLM used to normalize STIME entities: same model as in the LLM benchmark.
-with open("workflow/configs/llm_models.yaml", "r", encoding="utf-8") as file:
-    NORMALIZATION_MODEL = yaml.safe_load(file)["normalization_model"]
 
 # One run per zero-shot model, and per seed and fold of each fine-tuned model.
 # A run is a directory below inferences/, inferences_normalized/ and evaluation/.
@@ -151,12 +145,10 @@ rule run_gliner_inference_zeroshot:
         """
 
 
-# Normalize the predicted entities of one run.
+# Flag the hallucinated entities of one run (no normalization, no API calls).
 rule normalize_gliner:
     input:
         f"{GLINER_DIR}/inferences/{{run}}/.done",
-        ffm_db=FFM_DB_PATH,
-        soft_db=SOFTNAME_DB_PATH,
     output:
         touch(f"{GLINER_DIR}/inferences_normalized/{{run}}/.done"),
     params:
@@ -166,10 +158,7 @@ rule normalize_gliner:
         """
         find {params.out_dir} -maxdepth 1 -name "*.json" -delete 2>/dev/null || true
         uv run normalize-extracted-entities \
-            --inferences-dir {params.inferences_dir} \
-            --ffm-db-path {input.ffm_db} \
-            --softname-db-path {input.soft_db} \
-            --model-name "{NORMALIZATION_MODEL}" \
+            --inferences-path {params.inferences_dir} \
             --output-dir {params.out_dir} \
             --hallucination-only
         """

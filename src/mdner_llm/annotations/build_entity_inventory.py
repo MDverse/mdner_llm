@@ -17,29 +17,18 @@ import click
 import loguru
 import pandas as pd
 
-from mdner_llm.common import clean_text, normalize_name
+from mdner_llm.common import get_raw_entities
 from mdner_llm.logger import create_logger
-
-
-def get_raw_entities(data: dict) -> list[dict]:
-    """Get the entity list from an annotation payload.
-
-    Returns
-    -------
-    list[dict]
-        Raw entities of the payload.
-    """
-    formatted_response = data.get("formatted_response") or []
-    # Nested format: {"formatted_response": {"entities": [...]}}
-    if isinstance(formatted_response, dict):
-        formatted_response = formatted_response.get("entities", [])
-    # Flat formats: top-level entities or formatted_response as a list
-    return data.get("entities") or formatted_response
+from mdner_llm.normalization.normalize_entities import normalize_entity
 
 
 def collect_entities(
     texts_path: Path,
     logger: "loguru.Logger" = loguru.logger,
+    ffm_db_path: Path | None = None,
+    softname_db_path: Path | None = None,
+    model_name: str | None = None,
+    api_key: str | None = None,
 ) -> pd.DataFrame:
     """
     Collect normalized entity counts per class from annotation files.
@@ -57,7 +46,8 @@ def collect_entities(
     # Handle relative paths.
     if str(texts_path).startswith("../../"):
         json_files = [Path("../../") / json_file for json_file in json_files]
-    # Process each JSON file.
+    # Read the raw entities of every JSON file first, to know the total count.
+    raw_entities = []
     for json_file in json_files:
         try:
             with json_file.open(encoding="utf-8") as handle:
@@ -65,20 +55,35 @@ def collect_entities(
         except json.JSONDecodeError as exc:
             logger.error(f"Failed to parse JSON file {json_file.name}: {exc}")
             continue
-        # Extract entities and normalize them.
-        for entity in get_raw_entities(data):
-            # Extract category and text
-            category = entity.get("category")
-            text = entity.get("text")
-            # Create entity dictionnary
-            entity_dict = {
+        raw_entities += [(json_file, entity) for entity in get_raw_entities(data)]
+    # Normalize each entity and log the progress.
+    total = len(raw_entities)
+    for index, (json_file, entity) in enumerate(raw_entities, start=1):
+        category = entity.get("category")
+        text = entity.get("text")
+        # e.g. "n-Octacosane" with a non-breaking hyphen -> "n-octacosane".
+        normalized_results = normalize_entity(
+            text,
+            category,
+            ffm_db_path,
+            softname_db_path,
+            model_name,
+            api_key,
+        )
+        # Several results for an interval: "100-200 ns" -> "100.0 ns-200.0 ns".
+        text_normalized = "-".join(
+            result["text_normalized"] for result in normalized_results
+        )
+        entities_list.append(
+            {
                 "entity": text,
-                # e.g. "n-Octacosane" with a non-breaking hyphen -> "n-octacosane".
-                "entity_normalized": normalize_name(clean_text(text)),
+                "entity_normalized": text_normalized,
                 "category": category,
                 "json_file": Path(json_file).name,
             }
-            entities_list.append(entity_dict)
+        )
+        logger.info(f"Processed {index}/{total} entities ({index / total * 100:.0f}%)")
+        logger.debug(f"Entity: {text} -> Normalized: {text_normalized}")
     logger.success(f"Collected {len(entities_list)} entities successfully.")
     return pd.DataFrame(entities_list)
 
@@ -96,18 +101,44 @@ def collect_entities(
     required=True,
     help="Path of the TSV file with the entities.",
 )
+@click.option(
+    "--ffm-db-path",
+    type=click.Path(exists=True, path_type=Path),
+    default=None,
+    help="Force field database used to normalize FFM entities.",
+)
+@click.option(
+    "--softname-db-path",
+    type=click.Path(exists=True, path_type=Path),
+    default=None,
+    help="Software database used to normalize SOFTNAME entities.",
+)
+@click.option(
+    "--model-name",
+    type=str,
+    default=None,
+    help="LLM used to normalize simulation time (STIME) entities.",
+)
 def run_cli(
     annotations_path: Path,
     out_path: Path,
+    ffm_db_path: Path | None,
+    softname_db_path: Path | None,
+    model_name: str | None,
 ) -> None:
     """Run the QC entity inventory process."""
-    logger = create_logger()
+    logger = create_logger("logs/build_entity_inventory.log")
     logger.info("Starting entity inventory.")
-    df_entities = collect_entities(annotations_path, logger=logger)
+    df_entities = collect_entities(
+        annotations_path,
+        logger=logger,
+        ffm_db_path=ffm_db_path,
+        softname_db_path=softname_db_path,
+        model_name=model_name,
+    )
     # Write to TSV.
     df_entities.to_csv(out_path, sep="\t", index=False)
     logger.success(f"Saved entity inventory in: {out_path}")
-    logger.success("Entity inventory completed successfully!")
 
 
 if __name__ == "__main__":

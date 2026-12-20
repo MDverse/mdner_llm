@@ -1,90 +1,75 @@
 """Normalize extracted entities from JSON inferences."""
 
 import json
+import os
 import re
-import unicodedata
+from functools import cache
 from json import JSONDecodeError
 from pathlib import Path
 from typing import Any
 
 import click
+import instructor
 import loguru
+from dotenv import load_dotenv
+from instructor.core import IncompleteOutputException, InstructorRetryException
 from loguru import logger
+from openai import OpenAI
 from pydantic import ValidationError
 
+from mdner_llm.common import clean_text
 from mdner_llm.logger import create_logger
 from mdner_llm.models.entities import ListOfEntities
 from mdner_llm.models.entities_normalized import ListOfEntitiesNormalized
-from mdner_llm.normalization.ground_molecule_from_all_database import (
-    call_pdb,
-    call_uniprot,
-    get_type,
-    query_chebi_by_name,
+from mdner_llm.models.simulation_time import SimulationTimes
+from mdner_llm.normalization.classify_molecules import (
+    find_in_database,
+    identify_molecule,
+    load_database,
+    normalize_molecule_name,
 )
-from mdner_llm.normalization.normalize_stemp import norm_temp
-from mdner_llm.normalization.normalize_stime_wth_llm import norm_stime
 
 STIME_RE = re.compile(r"([0-9]+)(\.?[0-9]+)? *(ps|ns|μs|ms|s)", re.IGNORECASE)
 STEMP_RE = re.compile(r"([0-9]+)(\.?[0-9]+)?( *˚? *[a-z]*)?", re.IGNORECASE)
+# Integer part, decimal part, then unit with an optional degree sign.
+# "\u030a" is the ring of "˚" after Unicode normalization (NFKC).
+TEMPERATURE_RE = re.compile(r"([0-9]+)(\.?[0-9]+)?( *[°˚\u030a]? *[a-z]*)?")
+NAMED_TEMPERATURES = {"room temperature": "293 K", "human body temperature": "310 K"}
 LATEX_SUBSCRIPT_RE = re.compile(r"_([0-9]+[+-]?)")
 
+STIME_PROMPT = """
+You are a unit normalization assistant for molecular dynamics simulation times.
+Your tasks:
+- Convert all time units to standard time abbreviations (ps, ns, μs, ms, s)
+- Separate numerical values from time units
 
-def load_json_data(file_path: Path) -> dict[str, Any] | None:
-    """
-    Safely load a JSON file.
+Rules:
+- No markdown, no explanation
+- Use only standard time units: ps (picoseconds), ns (nanoseconds), \
+μs (microseconds), ms (milliseconds), s (seconds)
+- Always separate value and unit (e.g. "500ns" → value: 500, unit: "ns")
+- Take in consideration values written in letter (e.g. "one hundred"), \
+and convert it to numeric value
+- If the simulation time is an interval or contains multiple values, \
+separate each simulation time.
+- If the unit is missing or the unit is not a time unit, \
+output the normalized unit to "None"
+- If the numerical value is missing, output the normalized value to "None"
 
-    Returns
-    -------
-        dict[str, Any] | None: The parsed data or None if a IO/JSON error occurs.
-    """
-    try:
-        with open(file_path, encoding="utf-8") as json_file:
-            return json.load(json_file)
-    except (FileNotFoundError, JSONDecodeError) as error:
-        logger.error(f"Failed to read or parse JSON file {file_path.name}: {error}")
-        return None
-
-
-def clean_text_fields(value: Any) -> Any:
-    """Recursively clean superscripts, apostrophes, dashes, and invisible characters.
-
-    Returns
-    -------
-        Any: The cleaned value, preserving the original type.
-    """
-    if isinstance(value, dict):
-        return {k: clean_text_fields(v) for k, v in value.items()}
-    if isinstance(value, list):
-        return [clean_text_fields(item) for item in value]
-    if isinstance(value, str):
-        value = value.strip().lower()
-        # Exponentiation and index characters are normalized to their base forms
-        # e.g., "cacl₂" -> "cacl2", "NO3⁻" -> "NO3-"
-        value = unicodedata.normalize("NFKC", value)
-        table = str.maketrans(
-            {
-                # Non-breaking hyphen
-                "‑": "-",  # e.g., "sars‑cov‑2" -> "sars-cov-2"  # noqa: RUF001, RUF003
-                # Mathematical minus sign
-                "−": "-",  # e.g., "U(VI)−complex" -> "U(VI)-complex"  # noqa: RUF001, RUF003
-                # En dash (commonly used for charges in literature)
-                "–": "-",  # e.g., "(-)-METH" -> "(-)-METH"  # noqa: RUF001
-                # Em dash
-                "—": "-",  # e.g., "protein—ligand" -> "protein-ligand"
-                # Typographic/curly apostrophe
-                "’": "'",  # e.g., "glycol’s" -> "glycol's"  # noqa: RUF001, RUF003
-                # Soft hyphen / Invisible discretionary hyphen
-                "\xad": None,  # e.g., "poly\xad(ethylene)" -> "poly(ethylene)"
-            }
-        )
-        return value.translate(table)
-    return value
+Examples:
+- Input: "0.03 and 3 μs" → Extract multiple outputs: \
+[{value: 0.03, unit: "μs"}, {value: 3.0, unit: "μs"}]
+"""
 
 
 def check_numeric_pattern(
     predicted_entity: str, source_text: str, pattern: re.Pattern
 ) -> bool:
     """Check if the numeric part of an entity exists in the source text.
+
+    Needed for the intervals: for "60 to 200 ns", a model predicts "60 ns" and
+    "200 ns". "60 ns" is not written in the source, but "60" is: the entity is not
+    a hallucination.
 
     Returns
     -------
@@ -109,7 +94,6 @@ def check_hallucination(
     # 1. Direct exact match check
     if predicted_entity in source_text:
         return False
-
     # 2. Category-specific regex decomposition
     if category in ("STIME", "STEMP"):
         pattern = STIME_RE if category == "STIME" else STEMP_RE
@@ -121,7 +105,6 @@ def check_hallucination(
         clean_mol = LATEX_SUBSCRIPT_RE.sub(r"\1", predicted_entity)
         if clean_mol in LATEX_SUBSCRIPT_RE.sub(r"\1", source_text):
             return False
-
     # 3. Multi-word proximity check
     words = predicted_entity.split()
     if len(words) > 1:
@@ -132,124 +115,256 @@ def check_hallucination(
             sub_window = " ".join(tokens[i : i + window_size])
             if all(word in sub_window for word in words):
                 return False
-
     logger.warning(f"Entity '{predicted_entity}' ({category}) is hallucinated.")
     logger.warning(f"File: {source_file}.")
     logger.warning(f"URL: {url}.")
     return True
 
 
-def norm_from_db(db_path: Path, category: str, predicted_entity: str) -> dict[str, Any]:
-    """Normalize an entity using a JSON inventory file (matching names or aliases).
-
-    Returns
-    -------
-    dict[str, Any]
-        Dictionary containing the normalized text name.
-    """
-    if not db_path.exists():
-        logger.warning(f"{category}: Database file not found at {db_path}.")
-        return {"text_normalized": predicted_entity}
-
-    try:
-        data = json.loads(db_path.read_text(encoding="utf-8"))
-        records = next(iter(data.values()))
-    except (JSONDecodeError, StopIteration, OSError) as e:
-        logger.error(f"{category}: Failed to read database {db_path.name}: {e}")
-        return {"text_normalized": predicted_entity}
-
-    for record in records:
-        names = [record.get("name", ""), *record.get("aliases", [])]
-        if predicted_entity in [n.lower().strip() for n in names if n]:
-            return {"text_normalized": record.get("name") or predicted_entity}
-
-    logger.warning(f"{category}: No match found for '{predicted_entity}'.")
-    return {"text_normalized": predicted_entity}
-
-
-def clean_molecule_name(entity_name: str) -> str:
-    """Remove generic biological/chemical stop-words from entity names.
+# Cached: the JSON database is not read again for a name already seen.
+@cache
+def norm_from_db(db_path: Path, category: str, entity_name: str) -> str:
+    """Normalize a force field or a software with its JSON database.
 
     Returns
     -------
     str
-        Cleaned name with generic terms stripped and whitespace normalized.
+        Official name in the database, else `entity_name` in lowercase.
     """
-    blacklist = (
-        r"compound?|protein?|enzyme?|ligand?|receptor?|peptide?|"
-        r"antibodies?|antigen?|hormone?|substrate?|cofactor?|inhibitor|"
-        r"activator?|agonist?|antagonist?|modulator?|complexe?|oligomer"
-    )
-    pattern = re.compile(rf"^\b({blacklist})s?\b|\b({blacklist})s?\b$", re.IGNORECASE)
-    return pattern.sub("", entity_name)
+    # The search ignores the case: "Gromacs" and "GROMACS" are the same software.
+    entity_name = entity_name.lower()
+    # Without a usable database, keep the name instead of stopping the run.
+    if not db_path.exists():
+        logger.warning(f"{category}: Database file not found at {db_path}.")
+        return entity_name
+    try:
+        data = json.loads(db_path.read_text(encoding="utf-8"))
+        # The entries are under a single key:
+        # e.g. {"force_fields": [...]} or {"software_names": [...]}
+        db_entries = next(iter(data.values()))
+    except (JSONDecodeError, StopIteration, OSError) as e:
+        logger.error(f"{category}: Failed to read database {db_path.name}: {e}")
+        return entity_name
+    # Return the official name of the first entry having this name or alias,
+    # e.g. "amber03" -> "AMBER ff03".
+    for db_entry in db_entries:
+        official_name = db_entry.get("name", "")
+        known_names = [official_name, *db_entry.get("aliases", [])]
+        if entity_name in [
+            known_name.lower().strip() for known_name in known_names if known_name
+        ]:
+            return official_name or entity_name
+    # Unknown name: the warning helps to find the aliases missing in the database.
+    logger.warning(f"{category}: No match found for '{entity_name}'.")
+    return entity_name
 
 
-def norm_mol(predicted_entity: str) -> dict[str, Any]:
-    """Normalize a molecular entity using PDB, UniProt, ChEBI, or pattern fallbacks.
+def norm_temp(temperature: str) -> dict[str, Any]:
+    """Normalize a temperature in kelvin, e.g. "37 °C" -> "310.15 K".
 
     Returns
     -------
     dict[str, Any]
-        Dictionary containing normalized fields matching MoleculeNormalized model.
+        Normalized text, value and unit. Only the text, unchanged, without number.
     """
-    detected_type = get_type(predicted_entity)
-    # 1. PDB Accessions
-    if detected_type == "PDB":
-        pdb_data = call_pdb(predicted_entity)
-        pdb_id = pdb_data.get("id")
-        return {
-            "text_normalized": pdb_data.get("name") or predicted_entity,
-            "molecular_type": "PDB",
-            "url_from_normalization": f"https://www.rcsb.org/structure/{pdb_id}"
-            if pdb_id
-            else None,
+    text = temperature.lower()
+    match = TEMPERATURE_RE.search(NAMED_TEMPERATURES.get(text, text))
+    if match is None:
+        logger.warning(f"STEMP: Could not extract temperature from '{temperature}'.")
+        return {"text_normalized": temperature}
+    integer_part, decimal_part, unit = match.groups()
+    value = float(integer_part + (decimal_part or ""))
+    unit = unit.strip(" °˚\u030a")
+    # Celsius: "°C", "celsius", or "degrees" alone.
+    is_celsius = "c" in unit or unit.startswith("degree")
+    # No unit: kelvin, except values below 150 that can only be Celsius
+    # in MD simulations, e.g. "at 25 and 60 °C" annotated as "25".
+    if is_celsius or (not unit and value < 150):
+        value, unit = round(value + 273.15, 2), "K"
+    elif not unit or unit.startswith("k"):
+        unit = "K"
+    else:
+        unit = unit.upper()
+    # ":g" writes 310.0 as "310".
+    return {"text_normalized": f"{value:g} {unit}", "value": value, "unit": unit}
+
+
+# Cached: the LLM is called (and paid) once per distinct time, e.g. "100 ns".
+# Failures are cached too, until the end of the program (or the webapp restart).
+@cache
+def norm_stime(
+    simulation_time: str, stime_model_name: str, api_key: str | None = None
+) -> list[dict[str, Any]]:
+    """Normalize a simulation time with an LLM.
+
+    e.g. "100-200 ns" -> [{"value": 100.0, "unit": "ns", ...}, {"value": 200.0, ...}].
+
+    Returns
+    -------
+    list[dict[str, Any]]
+        Normalized text, value and unit of each time. Only the text, unchanged,
+        if there is no value (e.g. "microsecond") or if the LLM fails.
+    """
+    load_dotenv()
+    client = instructor.from_openai(
+        OpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=api_key or os.getenv("OPENROUTER_API_KEY"),
+        )
+    )
+    try:
+        answer = client.chat.completions.create(
+            model=stime_model_name,
+            max_retries=3,
+            response_model=SimulationTimes,
+            messages=[
+                {"role": "system", "content": STIME_PROMPT},
+                {"role": "user", "content": simulation_time},
+            ],
+        )
+    # IncompleteOutputException: the answer is cut by the token limit. Instructor does
+    # not retry it, and it would stop the whole run.
+    except (
+        InstructorRetryException,
+        IncompleteOutputException,
+        ValidationError,
+    ) as exc:
+        logger.error(f"STIME: LLM failed for '{simulation_time}': {exc}")
+        return [{"text_normalized": simulation_time}]
+    times = [
+        {
+            "value": time.value,
+            "unit": time.unit,
+            "text_normalized": f"{time.value} {time.unit or ''}".strip(),
         }
-    # 2. UniProt Accessions
-    if detected_type == "UNIPROT":
-        uniprot_data = call_uniprot(predicted_entity)
-        uniprot_id = uniprot_data.get("id")
-        return {
-            "text_normalized": uniprot_data.get("name") or predicted_entity,
-            "molecular_type": "UNIPROT",
-            "url_from_normalization": f"https://www.uniprot.org/uniprotkb/{uniprot_id}/entry"
-            if uniprot_id
-            else None,
-        }
-    # 3. Small Molecules
-    if detected_type == "SMALL_MOLECULE":
-        cleaned_predicted_entity = clean_molecule_name(predicted_entity)
-        chebi_id, chebi_name = query_chebi_by_name(cleaned_predicted_entity)
-        return {
-            "text_normalized": chebi_name or cleaned_predicted_entity,
-            "molecular_type": "SMALL_MOLECULE",
-            "url_from_normalization": f"https://www.ebi.ac.uk/chebi/CHEBI:{chebi_id}"
-            if chebi_id
-            else None,
-        }
-    # 4. Other sequence types (DNA, RNA, LIPID, etc.): no database, keep the text.
+        for time in answer.output
+        if time.value is not None
+    ]
+    return times or [{"text_normalized": simulation_time}]
+
+
+def norm_stime_regex(simulation_time: str) -> tuple[float | None, str | None]:
+    """Normalize a simulation time with a regex, e.g. "100ns" -> (100.0, "ns").
+
+    Not called by the pipeline, which uses `norm_stime` (LLM): the regex only finds
+    the first time, and not the units in full ("10 nanoseconds").
+
+    Returns
+    -------
+    tuple[float | None, str | None]
+        Value and unit, (None, None) if no time is found.
+    """
+    match = STIME_RE.search(clean_text(simulation_time))
+    if match is None:
+        logger.warning(f"STIME: No regex match found for '{simulation_time}'.")
+        return None, None
+    integer_part, decimal_part, unit = match.groups()
+    return float(integer_part + (decimal_part or "")), unit.lower()
+
+
+def norm_mol(
+    name: str,
+    source_text: str = "",
+    molecules: dict[str, dict] | None = None,
+    mol_model_name: str | None = None,
+) -> dict[str, Any]:
+    """Normalize a molecule name, and find its type and its ChEBI or PubChem ID.
+
+    Without `molecules` (the content of the database), only the name is normalized.
+    A molecule that is not in the database is classified with Jev and added to
+    `molecules`, in memory only: the database file is never changed here.
+
+    Returns
+    -------
+    dict[str, Any]
+        Normalized name, with the type and the IDs if the molecule is identified.
+    """
+    name = normalize_molecule_name(name)
+    if molecules is None:
+        return {"text_normalized": name}
+    molecule = find_in_database(name, molecules)
+    if molecule is None and mol_model_name:
+        try:
+            molecule = identify_molecule(name, [source_text], mol_model_name)
+        except RuntimeError:
+            # PDB or UniProt is unreachable (error logged): keep only the name.
+            molecule = None
+        if molecule:
+            molecules[name] = molecule
+    if molecule is None:
+        return {"text_normalized": name}
     return {
-        "text_normalized": predicted_entity,
-        "molecular_type": detected_type,
+        "text_normalized": name,
+        "molecular_type": molecule["category"],
+        "chebi_id": molecule.get("chebi_id"),
+        "pubchem_id": molecule.get("pubchem_id"),
     }
+
+
+def normalize_entity(
+    name: str,
+    category: str,
+    ffm_db_path: Path | None = None,
+    softname_db_path: Path | None = None,
+    stime_model_name: str | None = None,
+    api_key: str | None = None,
+    source_text: str = "",
+    molecules: dict[str, dict] | None = None,
+    mol_model_name: str | None = None,
+) -> list[dict[str, Any]]:
+    """Normalize an entity according to its category.
+
+    - MOL: "Cholesterol" -> "cholesterol", but "POPC" and "CaCl2" are kept.
+      With its type and IDs if `molecules` is given (see `norm_mol`).
+    - STEMP: "37 °C" -> "310.15 K".
+    - FFM / SOFTNAME: canonical name from the database, if a path is given.
+    - STIME: one result per time found by the LLM, if a model is given.
+    - Other categories are only cleaned.
+
+    Returns
+    -------
+    list[dict[str, Any]]
+        Normalized fields: "text_normalized", with "value" and "unit" for STEMP and
+        STIME, or "molecular_type", "chebi_id" and "pubchem_id" for MOL.
+        One result, or several for a STIME with several times.
+    """
+    name = clean_text(name)
+    if category == "STEMP":
+        return [norm_temp(name)]
+    if category == "STIME" and stime_model_name:
+        return norm_stime(name.lower(), stime_model_name, api_key)
+    if category == "MOL":
+        return [norm_mol(name, source_text, molecules, mol_model_name)]
+    if category == "FFM" and ffm_db_path:
+        name = norm_from_db(ffm_db_path, "FFM", name)
+    elif category == "SOFTNAME" and softname_db_path:
+        name = norm_from_db(softname_db_path, "SOFTNAME", name)
+    return [{"text_normalized": name}]
 
 
 def normalize_json_content(
     data: dict[str, Any],
     ffm_db_path: Path,
     softname_db_path: Path,
-    model_name: str,
+    stime_model_name: str,
     logger: "loguru.Logger" = loguru.logger,
     api_key: str | None = None,
+    *,
     hallucination_only: bool = False,
+    molecules: dict[str, dict] | None = None,
+    mol_model_name: str | None = None,
 ) -> dict[str, Any] | None:
     """Normalize entities in the JSON content and check for hallucinations.
+
+    The molecules are only identified (type, ChEBI and PubChem IDs) if `molecules`,
+    the content of the molecule database, is given. See `norm_mol`.
 
     Returns
     -------
         dict[str, Any] | None: The updated data with normalized entities
         or None if validation fails.
     """
-    source_text = clean_text_fields(data.get("text", ""))
+    source_text = clean_text(data.get("text", "").lower())
     # Parse the original entities using the Pydantic model
     try:
         original_list = ListOfEntities.model_validate(
@@ -262,7 +377,7 @@ def normalize_json_content(
     normalized_entities = []
     for entity in original_list.entities:
         ent_dict = entity.model_dump()
-        predicted_entity_cleaned = clean_text_fields(entity.text)
+        predicted_entity_cleaned = clean_text(entity.text.lower())
         ent_dict["text_normalized"] = predicted_entity_cleaned
         ent_dict["is_hallucinated"] = check_hallucination(
             predicted_entity_cleaned,
@@ -272,22 +387,23 @@ def normalize_json_content(
             data.get("url", "NA"),
         )
         if hallucination_only:
-            pass
-        elif entity.category == "STEMP":
-            ent_dict["value"], ent_dict["unit"] = norm_temp(entity.text)
-        elif entity.category == "FFM":
-            ent_dict.update(norm_from_db(ffm_db_path, "FFM", predicted_entity_cleaned))
-        elif entity.category == "SOFTNAME":
-            ent_dict.update(
-                norm_from_db(softname_db_path, "SOFTNAME", predicted_entity_cleaned)
+            normalized_results = [{}]
+        else:
+            normalized_results = normalize_entity(
+                entity.text,
+                entity.category,
+                ffm_db_path,
+                softname_db_path,
+                stime_model_name,
+                api_key,
+                source_text=data.get("text", ""),
+                # A hallucinated molecule is not searched in the databases.
+                molecules=None if ent_dict["is_hallucinated"] else molecules,
+                mol_model_name=mol_model_name,
             )
-        elif entity.category == "STIME":
-            items = norm_stime(predicted_entity_cleaned, model_name, api_key)
-            normalized_entities.extend({**ent_dict, **item} for item in items)
-            continue
-        elif entity.category == "MOL":
-            ent_dict.update(norm_mol(predicted_entity_cleaned))
-        normalized_entities.append(ent_dict)
+        normalized_entities.extend(
+            {**ent_dict, **result} for result in normalized_results
+        )
     # Create a new ListOfEntitiesNormalized instance and validate it
     try:
         normalized_list = ListOfEntitiesNormalized.model_validate(
@@ -323,9 +439,12 @@ def main(
     inferences_dir: Path,
     ffm_db_path: Path,
     softname_db_path: Path,
-    model_name: str,
+    stime_model_name: str,
     output_dir: Path,
+    *,
     hallucination_only: bool = False,
+    mol_db_path: Path | None = None,
+    mol_model_name: str | None = None,
 ) -> None:
     """Load JSON files, normalize their entities, and save the updated data."""
     logger = create_logger(f"logs/normalize_{inferences_dir.name}.log")
@@ -338,17 +457,27 @@ def main(
         logger.warning(f"No JSON files found in {inferences_dir}")
         return
     logger.info(f"Found {total_files} JSON file(s) to process from {inferences_dir}.")
-
+    # Loaded once: the molecules identified during the run are added in memory.
+    molecules = load_database(mol_db_path) if mol_db_path else None
     processed_count = 0
     for file_path in json_files:
         # Load the json inference file
-        data = load_json_data(file_path)
-        if data is None:
+        try:
+            with open(file_path, encoding="utf-8") as json_file:
+                data = json.load(json_file)
+        except (FileNotFoundError, JSONDecodeError) as error:
+            logger.error(f"Failed to read or parse JSON file {file_path.name}: {error}")
             continue
         # Normalize the entities in the JSON content
         updated_data = normalize_json_content(
-            data, ffm_db_path, softname_db_path, model_name, logger,
+            data,
+            ffm_db_path,
+            softname_db_path,
+            stime_model_name,
+            logger,
             hallucination_only=hallucination_only,
+            molecules=molecules,
+            mol_model_name=mol_model_name,
         )
         if updated_data is None:
             continue
@@ -361,13 +490,12 @@ def main(
             logger.info(
                 f"Processed {processed_count}/{total_files} files ({percent_done:.1f}%)"
             )
-
     logger.success(f"Normalization processing complete and saved to {output_dir}.")
 
 
 @click.command()
 @click.option(
-    "--inferences-dir",
+    "--inferences-path",
     type=click.Path(exists=True, file_okay=False, path_type=Path),
     help="Directory containing the input inference JSON files.",
 )
@@ -382,9 +510,25 @@ def main(
     help="Path to the software name database JSON file.",
 )
 @click.option(
-    "--model-name",
+    "--mol-db-path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    help=(
+        "JSON database of the molecules (never changed), to add their type and IDs. "
+        "Without it, the molecule names are only cleaned."
+    ),
+)
+@click.option(
+    "--stime-model-name",
     type=str,
     help="Name of the LLM model to use for simulation time normalization.",
+)
+@click.option(
+    "--mol-model-name",
+    type=str,
+    help=(
+        "Jev model (e.g. typesafe/jev-1.16) used to classify the molecules that are "
+        "not in --mol-db-path. Without it, their names are only cleaned."
+    ),
 )
 @click.option(
     "--output-dir",
@@ -397,33 +541,26 @@ def main(
     help="Only run the hallucination check (no API calls, no normalization).",
 )
 def run_main_from_cli(
-    inferences_dir: Path,
+    inferences_path: Path,
     ffm_db_path: Path | None,
     softname_db_path: Path | None,
-    model_name: str | None,
+    stime_model_name: str | None,
+    mol_db_path: Path | None,
+    mol_model_name: str | None,
     output_dir: Path,
+    *,
     hallucination_only: bool,
 ) -> None:
-    """Run the normalization process from the command line.
-
-    Raises
-    ------
-    click.UsageError
-        If an option required by the full normalization is missing.
-    """
-    if not hallucination_only and not (ffm_db_path and softname_db_path and model_name):
-        msg = (
-            "--ffm-db-path, --softname-db-path and --model-name are required "
-            "unless --hallucination-only is set."
-        )
-        raise click.UsageError(msg)
+    """Run the normalization process from the command line."""
     main(
-        inferences_dir,
+        inferences_path,
         ffm_db_path,
         softname_db_path,
-        model_name,
+        stime_model_name,
         output_dir,
-        hallucination_only,
+        hallucination_only=hallucination_only,
+        mol_db_path=mol_db_path,
+        mol_model_name=mol_model_name,
     )
 
 

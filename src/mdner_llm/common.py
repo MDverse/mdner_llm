@@ -8,14 +8,17 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-GREEK_LETTERS = {
-    "α": "alpha",  # noqa: RUF001
-    "β": "beta",
-    "γ": "gamma",  # noqa: RUF001
-    "δ": "delta",
-    "ε": "epsilon",
-    "ω": "omega",
-}
+# Characters replaced by their ASCII equivalent, or removed.
+SPECIAL_CHARACTERS = str.maketrans(
+    {
+        "\u2010": "-",  # hyphen (NFKC also turns the non-breaking hyphen into it)
+        "\u2212": "-",  # minus sign, e.g. in "U(VI)-complex"
+        "\u2013": "-",  # en dash, often used for charges
+        "\u2014": "-",  # em dash, e.g. in "protein-ligand"
+        "\u2019": "'",  # curly apostrophe, e.g. in "glycol's"
+        "\xad": None,  # soft (invisible) hyphen
+    }
+)
 
 
 def ensure_dir(ctx, param, value: Path) -> Path:
@@ -98,49 +101,28 @@ def load_api_key(key: str) -> str:
 
 
 def clean_text(text: str) -> str:
-    """Normalize text for dedup, keeping the case.
+    """Put special characters in ASCII and collapse the spaces.
 
     Returns
     -------
     str
-        Text in NFKC form, with Greek letters spelled out, special dashes and
-        quotes in ASCII and whitespace collapsed.
+        Cleaned text with the same case, e.g. "CaCl₂ " -> "CaCl2".
     """
-    text = unicodedata.normalize("NFKC", text)
-    text = re.sub(r"\s+", " ", text)  # collapse whitespace
-    text = text.strip()  # remove leading/trailing whitespace
-    # Spell out Greek letters (β -> beta).
-    for name, letter in GREEK_LETTERS.items():
-        text = re.sub(rf"\b{name}\b", letter, text)
-    # Replace special characters with their ASCII equivalents or remove them.
-    table = str.maketrans(
-        {
-            # Non-breaking hyphen
-            "‑": "-",  # e.g., "sars‑cov‑2" -> "sars-cov-2"  # noqa: RUF001, RUF003
-            "\u2010": "-",  # NFKC converts the non-breaking hyphen into this one
-            # Mathematical minus sign
-            "−": "-",  # e.g., "U(VI)−complex" -> "U(VI)-complex"  # noqa: RUF001, RUF003
-            # En dash (commonly used for charges in literature)
-            "–": "-",  # e.g., "(-)-METH" -> "(-)-METH"  # noqa: RUF001
-            # Em dash
-            "—": "-",  # e.g., "protein—ligand" -> "protein-ligand"
-            # Typographic/curly apostrophe
-            "’": "'",  # e.g., "glycol’s" -> "glycol's"  # noqa: RUF001, RUF003
-            # Soft hyphen / Invisible discretionary hyphen
-            "\xad": None,  # e.g., "poly\xad(ethylene)" -> "poly(ethylene)"
-        }
-    )
-    return text.translate(table)
+    text = unicodedata.normalize("NFKC", text).translate(SPECIAL_CHARACTERS)
+    return " ".join(text.split())
 
 
-def normalize_name(name: str) -> str:
-    """Lower-case a name whose only upper-case letter is the first one.
-
-    "Cholesterol" -> "cholesterol", but "POPC" and "CaCl2" are kept.
+def get_raw_entities(data: dict) -> list[dict]:
+    """Get the entity list from an annotation payload.
 
     Returns
     -------
-    str
-        Normalized name.
+    list[dict]
+        Raw entities of the payload.
     """
-    return name.lower() if name[1:].islower() else name
+    formatted_response = data.get("formatted_response") or []
+    # Nested format: {"formatted_response": {"entities": [...]}}
+    if isinstance(formatted_response, dict):
+        formatted_response = formatted_response.get("entities", [])
+    # Flat formats: top-level entities or formatted_response as a list
+    return data.get("entities") or formatted_response

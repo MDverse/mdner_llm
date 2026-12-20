@@ -173,7 +173,7 @@ rule check_hallucinations:
     shell:
         """
         uv run normalize-extracted-entities \
-            --inferences-dir $(dirname {input.done}) \
+            --inferences-path $(dirname {input.done}) \
             --output-dir {output.out_dir} \
             --hallucination-only
         """
