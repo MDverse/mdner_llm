@@ -97,6 +97,8 @@ rule extract_entities:
     params:
         out_dir=f"{INFERENCES_DIR}/raw/{{strategy}}/{{model}}",
         settings=extraction_settings,
+    resources:
+        api_calls=1,
     run:
         model_name = ALL_MODELS[wildcards.model]
         # Texts already extracted are skipped (resume after an interruption).

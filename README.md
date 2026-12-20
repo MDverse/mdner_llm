@@ -442,8 +442,8 @@ We provide end-to-end reproducible pipelines orchestrated with [Snakemake](https
 ```sh
 uv run snakemake run_benchmark_gliner --cores all --resources gpu=1                  # only gliner
 uv run snakemake run_benchmark_llm --cores all --resources api_calls=1               # only llm
-uv run snakemake run_mdverse_annotation  --cores all --resources api_calls=1   # only mdverse
-uv run snakemake all --cores all --resources gpu=1                                   # all
+uv run snakemake run_mdverse_annotation  --cores all --resources api_calls=1         # only mdverse
+uv run snakemake all --cores all --resources gpu=1 api_calls=1                       # all
 ```
 
 > [!TIP]

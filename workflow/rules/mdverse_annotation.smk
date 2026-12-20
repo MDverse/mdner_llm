@@ -116,7 +116,7 @@ rule annotate_mdverse_with_gliner:
             "CUDA_VISIBLE_DEVICES=" if wildcards.device == "cpu" else ""
         ),
     resources:
-        gpu_slot=1,
+        gpu=1,
     run:
         start_time = time.perf_counter()
         # Run GLiNER on the MDVerse texts, skipping existing outputs.
@@ -163,6 +163,8 @@ rule annotate_mdverse_with_llm:
         framework=LLM_SETTINGS["framework"],
         temperature=LLM_SETTINGS["temperature"],
         out_dir="results/mdverse/inferences/llm/{model_name}_api",
+    resources:
+        api_calls=1,
     run:
         start_time = time.perf_counter()
         # Run LLM on the MDVerse texts, skipping existing outputs.
