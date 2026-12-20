@@ -109,7 +109,51 @@ def plot_entity_counts_by_category(
     if output_path:
         # Save the plot.
         fig.savefig(output_path, bbox_inches="tight", dpi=300)
-        logger.success(f"Saved entity distribution plot in '{output_path}'.")
+    return fig
+
+
+def plot_top_entities_per_category(
+    df: pd.DataFrame,
+    top_n: int = 10,
+    output_path: Path | None = None,
+    logger: "loguru.Logger" = loguru.logger,
+) -> plt.Figure:
+    """Plot the most frequent names of each category, counted in texts.
+
+    Returns
+    -------
+    plt.Figure
+        Figure with one horizontal bar chart per category.
+    """
+    titles = {
+        "MOL": "Molecules (MOL)",
+        "SOFTNAME": "Software names (SOFTNAME)",
+        "STEMP": "Simulation temperatures (STEMP)",
+        "FFM": "Force fields and models (FFM)",
+        "SOFTVERS": "Software versions (SOFTVERS)",
+        "STIME": "Simulation times (STIME)",
+    }
+    fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+    for ax, (category, title) in zip(axes.flat, titles.items(), strict=True):
+        # Number of texts mentioning each name.
+        counts = (
+            df[df["category"] == category]
+            .groupby("entity_normalized")["json_file"]
+            .nunique()
+            .nlargest(top_n)
+        )
+        bars = ax.barh(counts.index, counts, color=COLORS[category], edgecolor="black")
+        ax.bar_label(bars, padding=3, fontsize=13)
+        ax.tick_params(axis="y", labelsize=15)
+        ax.invert_yaxis()
+        ax.margins(x=0.1)
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_title(title, fontweight="bold", fontsize=16)
+        ax.set_xlabel("Number of texts", fontsize=13)
+    fig.tight_layout()
+    if output_path:
+        fig.savefig(output_path, dpi=300, bbox_inches="tight")
     return fig
 
 
@@ -192,7 +236,6 @@ def plot_per_doc_entity_counts(
         out_p = Path(output_path)
         out_p.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out_p, bbox_inches="tight", dpi=300)
-        logger.success(f"Saved entity distribution plot in '{out_p}'.")
     return fig
 
 
@@ -274,9 +317,6 @@ def plot_categories_per_text_distribution(
     # Save the plot.
     if output_path:
         fig.savefig(output_path, dpi=350)
-        logger.success(
-            f"Saved categories per text distribution plot in '{output_path}'."
-        )
     # Closed so that Jupyter only shows the returned figure, once.
     plt.close(fig)
     return fig
@@ -330,7 +370,6 @@ def plot_text_length_distribution(
     # Save the plot.
     if output_path:
         fig.savefig(output_path, dpi=350)
-        logger.success(f"Saved text length distribution plot in '{output_path}'.")
     plt.close(fig)
     return fig
 
@@ -409,7 +448,6 @@ def plot_text_similarity_distribution(
     # Save the plot.
     if output_path:
         fig.savefig(output_path, dpi=350)
-        logger.success(f"Saved text similarity distribution plot in '{output_path}'.")
     plt.close(fig)
     return fig
 
@@ -517,6 +555,5 @@ def plot_embeddings_projection(
         final_path = out_p.with_name(f"{out_p.stem}_{method_lower}{out_p.suffix}")
         final_path.parent.mkdir(parents=True, exist_ok=True)
         fig.write_html(str(final_path))
-        logger.success(f"Interactive projection saved to '{final_path}'.")
 
     return fig
