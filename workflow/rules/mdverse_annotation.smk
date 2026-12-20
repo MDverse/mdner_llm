@@ -23,7 +23,7 @@ LLM_MODELS = {
     sanitize_filename(model["model_name"]): model["model_name"]
     for model in LLM_SETTINGS["models"]
 }
-# One run per output directory: results/mdverse/<run>/.
+# One run per output directory: results/mdverse/inferences/<run>/.
 # Run names are "<engine>/<sanitized_model_name>_<device>", e.g.:
 #   - "gliner/gliner-biomed-large-v1.0-finetuned_cuda"
 #   - "gliner/gliner-biomed-large-v1.0-finetuned_cpu"
@@ -68,7 +68,8 @@ def write_annotation_log(log_path, title_lines, out_dir, elapsed_time) -> None:
 
 rule run_mdverse_annotation:
     input:
-        expand("results/mdverse/{run}/annotations.html", run=MDVERSE_RUNS),
+        expand("results/mdverse/inferences/{run}/annotations.html", run=MDVERSE_RUNS),
+        expand("results/mdverse/inferences_normalized/{run}/.done", run=MDVERSE_RUNS),
 
 
 # Write one JSON per Zenodo and Figshare dataset: title and description.
@@ -104,12 +105,12 @@ rule annotate_mdverse_with_gliner:
     input:
         f"{MDVERSE_DIR}/.done",
     output:
-        done=touch("results/mdverse/gliner/{model_name}_{device}/.done"),
+        done=touch("results/mdverse/inferences/gliner/{model_name}_{device}/.done"),
     log:
         annotation="logs/snakemake/mdverse/gliner/{model_name}_{device}.log",
     params:
         model_path=lambda wildcards: GLINER_MODELS[wildcards.model_name],
-        out_dir="results/mdverse/gliner/{model_name}_{device}",
+        out_dir="results/mdverse/inferences/gliner/{model_name}_{device}",
         # On CPU runs, hide the GPU from the model.
         hide_gpu=lambda wildcards: (
             "CUDA_VISIBLE_DEVICES=" if wildcards.device == "cpu" else ""
@@ -154,14 +155,14 @@ rule annotate_mdverse_with_llm:
         guidelines=LLM_SETTINGS["guidelines_path"],
         examples=LLM_SETTINGS["examples_path"],
     output:
-        done=touch("results/mdverse/llm/{model_name}_api/.done"),
+        done=touch("results/mdverse/inferences/llm/{model_name}_api/.done"),
     log:
         annotation="logs/snakemake/mdverse/llm/{model_name}_api.log",
     params:
         model=lambda wildcards: LLM_MODELS[wildcards.model_name],
         framework=LLM_SETTINGS["framework"],
         temperature=LLM_SETTINGS["temperature"],
-        out_dir="results/mdverse/llm/{model_name}_api",
+        out_dir="results/mdverse/inferences/llm/{model_name}_api",
     run:
         start_time = time.perf_counter()
         # Run LLM on the MDVerse texts, skipping existing outputs.
@@ -198,11 +199,43 @@ rule annotate_mdverse_with_llm:
 # Last step of each run: one HTML page with all its texts and highlighted entities.
 rule render_mdverse_annotations_html:
     input:
-        done="results/mdverse/{run}/.done",
+        done="results/mdverse/inferences/{run}/.done",
     output:
-        html="results/mdverse/{run}/annotations.html",
+        html="results/mdverse/inferences/{run}/annotations.html",
     run:
         export_annotations_to_html(
-            annotation_dir=f"results/mdverse/{wildcards.run}",
+            annotation_dir=f"results/mdverse/inferences/{wildcards.run}",
             output_html_path=output.html,
         )
+
+
+# Normalize the entities of one run (hallucination check, plus full
+# normalization if is_normalized is true).
+rule normalize_mdverse:
+    input:
+        done="results/mdverse/inferences/{run}/.done",
+        ffm_db=config["ffm_db_path"],
+        softname_db=config["softname_db_path"],
+        mol_db=config["mol_db_path"],
+    output:
+        done=touch("results/mdverse/inferences_normalized/{run}/.done"),
+    params:
+        inferences_dir="results/mdverse/inferences/{run}",
+        out_dir="results/mdverse/inferences_normalized/{run}",
+        norm_model=config["mdverse_normalization_model"],
+        mol_model=config["mdverse_molecule_model"],
+        hallu_flag="" if config["is_normalized"] else "--hallucination-only",
+    resources:
+        # Full normalization calls the LLM API for STIME, and Jev for MOL.
+        api_calls=1 if config["is_normalized"] else 0,
+    shell:
+        """
+        uv run normalize-extracted-entities \
+            --inferences-path {params.inferences_dir} \
+            --ffm-db-path {input.ffm_db} \
+            --softname-db-path {input.softname_db} \
+            --stime-model-name "{params.norm_model}" \
+            --mol-db-path {input.mol_db} \
+            --mol-model-name "{params.mol_model}" \
+            --output-dir {params.out_dir} {params.hallu_flag}
+        """

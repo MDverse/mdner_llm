@@ -6,6 +6,16 @@ raw_datasets:
 # Working directory for extracted input JSON files.
 mdverse_dir: "data/mdverse"
 
+# Normalization of the extracted entities: true = full normalization
+# (hallucination check + STEMP, FFM, SOFTNAME, MOL and STIME, with LLM API calls
+# for STIME and MOL), false = hallucination check only.
+is_normalized: true
+# LLM used to normalize STIME entities (only if is_normalized is true).
+mdverse_normalization_model: "qwen/qwen4-35b-a3b"
+# Jev model used to classify the MOL entities that are not in mol_db_path
+# (only if is_normalized is true). The database itself is never changed.
+mdverse_molecule_model: "typesafe/jev-1.16"
+
 # Pipeline execution engines to run: ["gliner"], ["llm"], or ["gliner", "llm"].
 engines:
   - "gliner"
