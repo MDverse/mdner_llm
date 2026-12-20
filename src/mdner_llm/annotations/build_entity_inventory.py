@@ -33,6 +33,9 @@ def collect_entities(
     """
     Collect normalized entity counts per class from annotation files.
 
+    Files of normalize-extracted-entities are already normalized: their names
+    and molecular types are read as they are, without the hallucinated entities.
+
     Returns
     -------
     pd.DataFrame
@@ -55,6 +58,20 @@ def collect_entities(
         except json.JSONDecodeError as exc:
             logger.error(f"Failed to parse JSON file {json_file.name}: {exc}")
             continue
+        if "normalized_entities" in data:
+            entities_list += [
+                {
+                    "entity": entity["text"],
+                    "entity_normalized": entity["text_normalized"],
+                    "category": entity["category"],
+                    # Name of the annotated text, the same for every model.
+                    "json_file": Path(data["input_json_path"]).name,
+                    "molecular_type": entity.get("molecular_type"),
+                }
+                for entity in (data["normalized_entities"] or {}).get("entities", [])
+                if not entity["is_hallucinated"]
+            ]
+            continue
         raw_entities += [(json_file, entity) for entity in get_raw_entities(data)]
     # Normalize each entity and log the progress.
     total = len(raw_entities)
@@ -70,20 +87,17 @@ def collect_entities(
             model_name,
             api_key,
         )
-        # Several results for an interval: "100-200 ns" -> "100.0 ns-200.0 ns".
-        text_normalized = "-".join(
-            result["text_normalized"] for result in normalized_results
-        )
-        entities_list.append(
+        entities_list += [
             {
                 "entity": text,
-                "entity_normalized": text_normalized,
+                "entity_normalized": result["text_normalized"],
                 "category": category,
                 "json_file": Path(json_file).name,
             }
-        )
+            for result in normalized_results
+        ]
         logger.info(f"Processed {index}/{total} entities ({index / total * 100:.0f}%)")
-        logger.debug(f"Entity: {text} -> Normalized: {text_normalized}")
+        logger.debug(f"Entity: {text} -> Normalized: {normalized_results}")
     logger.success(f"Collected {len(entities_list)} entities successfully.")
     return pd.DataFrame(entities_list)
 
