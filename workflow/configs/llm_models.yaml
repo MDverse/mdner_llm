@@ -6,6 +6,7 @@ minimal_guidelines_path: "docs/minimal_annotation_rules.md"
 examples_path: "docs/few_shot_examples.md"
 ffm_db_path: "data/normalization/md_forcefields_registry.json"
 softname_db_path: "data/normalization/software_names_registry.json"
+mol_db_path: "data/normalization/molecule_names_registry.json"
 
 # --- Global Parameters ---
 normalization_model: "openai/gpt-6.1-terra" # Used for STIME normalization (GLiNER workflow)
