@@ -56,7 +56,9 @@ def load_model(
     except (OSError, ValueError) as gliner2_error:
         try:
             # Fall back to GLiNER v1.
-            model = GLiNER.from_pretrained(str(model_path))
+            # GLiNER v1 loads on CPU by default: move it to the device.
+            model = GLiNER.from_pretrained(str(model_path), map_location=device)
+            model.to(device)
         except (OSError, ValueError) as gliner_error:
             logger.error(f"Model loading failed: {gliner_error}")
             raise gliner2_error from gliner_error
