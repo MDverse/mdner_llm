@@ -19,40 +19,39 @@ from sklearn.metrics import roc_auc_score, roc_curve
 from mdner_llm.visualization.llm import load_models_metadata
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
-# Map colors per model, in chronological order of the model families (this
-# order is also the bar order of the benchmark figure). Family hues follow a
-# yellow -> green -> turquoise -> blue -> violet -> pink progression; models of
-# a family are shades of its hue, from light to dark (OKLCH lightness steps).
+# Warm colors for the GLiNER models (cold colors are for the LLMs, see LLM_PALETTE),
+# from light for the oldest model to dark for the newest. The order of this dict is
+# the bar order of the benchmark figure.
 FAMILY_PALETTE = {
-    # BioNER (Kosprdic et al., 2023): golden yellow
-    "bioner": "#ffdc85",
-    "zeroshotbioner": "#dcb035",
-    # GLiNER (Zaratiana et al., 2023): olive
-    "gliner_base": "#d8e286",
-    "gliner_large-v2.1": "#afb93d",
-    # GLiNER News (Tornquist et al., 2024): apple green
-    "gliner_medium_news-v2.1": "#86bd58",
-    # NuNER Zero (Bogdanov et al., 2024): green
-    "nuner_zero-span": "#7dbe7e",
-    "nuner_zero": "#52a556",
-    "nuner_zero-4k": "#328638",
-    # ModernGLiNER (2024): turquoise
-    "modern-gliner-bi-base-v1.0": "#6ccad9",
-    "modern-gliner-bi-large-v1.0": "#00a3b7",
-    # GLiNER-BioMed (Yazdani et al., 2025): blue
-    "gliner-biomed-bi-base-v1.0": "#82afed",
-    "gliner-biomed-bi-large-v1.0": "#5e96e1",
-    "gliner-biomed-base-v1.0": "#467dc6",
-    "gliner-biomed-large-v1.0": "#2f65ac",
-    # GLiNER2 (Zaratiana et al., 2025): blue-violet
-    "gliner2-base-v1": "#8480d5",
-    "gliner2-large-v1": "#5f53bb",
-    # GLiNER2.5 (Fastino, 2026): violet
-    "gliner2.5-base-v1": "#a35bbf",
-    # OpenBioNER-v2 (Cocchieri et al., 2026): pink
-    "openbioner-base-v2": "#e07ba3",
-    # ReDefiNER (Kumaresan and T A, 2026): coral red
-    "redefiner-0.8b": "#e0705a",
+    # BioNER (Kosprdic et al., 2023)
+    "bioner": "#f5f0ce",
+    "zeroshotbioner": "#f2e9bb",
+    # GLiNER (Zaratiana et al., 2023)
+    "gliner_base": "#f1e2a9",
+    "gliner_large-v2.1": "#f0da95",
+    # GLiNER News (Tornquist et al., 2024)
+    "gliner_medium_news-v2.1": "#ecce83",
+    # NuNER Zero (Bogdanov et al., 2024)
+    "nuner_zero-span": "#eac582",
+    "nuner_zero": "#eabe79",
+    "nuner_zero-4k": "#e9b771",
+    # ModernGLiNER (2024)
+    "modern-gliner-bi-base-v1.0": "#e5af72",
+    "modern-gliner-bi-large-v1.0": "#e4a86b",
+    # GLiNER-BioMed (Yazdani et al., 2025)
+    "gliner-biomed-bi-base-v1.0": "#dea16c",
+    "gliner-biomed-bi-large-v1.0": "#df9863",
+    "gliner-biomed-base-v1.0": "#dd8f5d",
+    "gliner-biomed-large-v1.0": "#d98253",
+    # GLiNER2 (Zaratiana et al., 2025)
+    "gliner2-base-v1": "#c46446",
+    "gliner2-large-v1": "#ac4b3d",
+    # GLiNER2.5 (Fastino, 2026)
+    "gliner2.5-base-v1": "#772938",
+    # OpenBioNER-v2 (Cocchieri et al., 2026)
+    "openbioner-base-v2": "#903f3d",
+    # ReDefiNER (Kumaresan and T A, 2026)
+    "redefiner-0.8b": "#431d27",
 }
 
 
@@ -550,7 +549,7 @@ def add_score_bar(
     score = {
         "text": f"{value:.2f}",
         "showarrow": False,
-        "font": {"size": 11, "color": "#111111"},
+        "font": {"size": 14, "color": "#111111"},
     }
     if horizontal:
         figure.add_bar(
@@ -620,7 +619,7 @@ def add_finetuning_bridge(
     gain = {
         "text": f"<b>{'+' if delta >= 0 else ''}{delta:.2f}</b>",
         "showarrow": False,
-        "font": {"size": 11, "color": "#111111"},
+        "font": {"size": 14, "color": "#111111"},
     }
     if horizontal:
         figure.add_annotation(x=bridge, y=middle, xanchor="left", xshift=2, **gain)
@@ -737,9 +736,14 @@ def apply_benchmark_layout(
             barmode="overlay",
             # Model names on the left; height grows with the number of models.
             height=200 + 22 * len(data),
-            margin={"l": 200, "r": 230, "t": 40, "b": 80},
+            margin={"l": 240, "r": 230, "t": 40, "b": 80},
             # Model axis reversed: first model (weakest family) at the top.
-            yaxis={**model_axis, "title": None, "range": [len(data) - 0.5, -0.5]},
+            yaxis={
+                **model_axis,
+                "title": None,
+                "range": [len(data) - 0.5, -0.5],
+                "tickfont": {"size": 18},
+            },
             xaxis={**score_axis, "tickangle": 0},
             **legends,
         )
@@ -1225,6 +1229,7 @@ def plot_paper_roc_curves(
     }
     fig.update_layout(
         hovermode=False,
+        font_color="black",
         margin={"l": 55, "r": 20, "t": 20, "b": 55},
         xaxis={
             **axis,

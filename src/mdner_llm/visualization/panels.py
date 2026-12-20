@@ -18,7 +18,7 @@ def assemble_panels(
     """Assemble images into one figure, labelled A, B, C... row by row.
 
     Each row fills the figure width, its images side by side with the same
-    width. A missing image is drawn as a grey box with its file name.
+    height. A missing image is drawn as a grey box with its file name.
     For example, rows=[[screenshot], [plot_1, plot_2, plot_3]] gives panel A
     on top at full width, and panels B, C and D below it.
 
@@ -49,7 +49,10 @@ def assemble_panels(
     grid = fig.add_gridspec(len(rows), 1, height_ratios=row_heights, hspace=0.05)
     labels = iter(string.ascii_uppercase)
     for row_index, (row_paths, row_images) in enumerate(zip(rows, images, strict=True)):
-        row_grid = grid[row_index].subgridspec(1, len(row_paths), wspace=0)
+        aspects = [image.shape[1] / image.shape[0] for image in row_images]
+        row_grid = grid[row_index].subgridspec(
+            1, len(row_paths), wspace=0, width_ratios=aspects
+        )
         for col_index, (path, image) in enumerate(
             zip(row_paths, row_images, strict=True)
         ):

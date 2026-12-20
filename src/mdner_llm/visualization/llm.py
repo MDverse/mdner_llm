@@ -7,24 +7,34 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from pandas.io.formats.style import Styler
-from plotly.colors import sample_colorscale
 from plotly.subplots import make_subplots
 
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
-HEATMAP_COLORS = ["#F6E1EC", "#A3306A"]
-# Color gradient of each group of models, from light to dark
-GROUP_GRADIENTS = [
-    ["#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8", "#0c2c84"],  # Green to blue
-    ["#f3bfd6", "#d0609a", "#8e2259"],  # Pink to plum
-]
+HEATMAP_COLORS = ["#e6edf6", "#42689c"]
+# Cold colors for the LLMs (warm colors are for the GLiNER models, see
+# FAMILY_PALETTE): blue to turquoise for frontier LLMs, mauve for lightweight ones.
+LLM_PALETTE = {
+    "anthropic/claude-fable-5.2": "#cbe8ed",
+    "google/gemini-4-neon": "#87c1d5",
+    "openai/gpt-6.3-astra": "#a6c3de",
+    "moonshotai/kimi-k3.1-pro": "#5f98a6",
+    "z-ai/glm-5.4": "#88a0ce",
+    "amazon/ergo-1.0": "#5b78bc",
+    "deepseek/deepseek-v4.1-flash-1214": "#42689c",
+    "mistralai/mistral-large-4-0": "#92a2b1",
+    "openai/gpt-6.1-terra": "#8accc0",
+    "google/gemma-4-31b-it": "#d8c4e9",
+    "openai/gpt-oss-20b": "#af91d4",
+    "qwen/qwen4-35b-a3b": "#9f7fc4",
+}
 # Horizontal legend centered above the plot
 LEGEND_STYLE = {"orientation": "h", "x": 0.5, "xanchor": "center", "yanchor": "bottom"}
 # Families of the consensus figure, from top to bottom
 FAMILY_COLORS = {
-    "Small LLM (single run)": "#BDD7EE",
-    "Consensus of small LLMs": "#1F77B4",
-    "Frontier LLM": "#595959",
+    "Small LLM (single run)": "#d8c4e9",
+    "Consensus of small LLMs": "#9f7fc4",
+    "Frontier LLM": "#42689c",
 }
 # Titles that cannot be derived from the metric name
 METRIC_TITLES = {
@@ -252,7 +262,7 @@ def display_strategies_table(file_path_or_df: str | pd.DataFrame) -> Styler:
 def style_models(
     available_models: list[str], model_groups: dict[str, list[str]] | None
 ) -> list[tuple[str, str, str | None]]:
-    """Give a color to each model, with one color family per group if any.
+    """Give a color to each model, from LLM_PALETTE if there are groups.
 
     Returns
     -------
@@ -265,18 +275,12 @@ def style_models(
             (model, color, None)
             for model, color in zip(available_models, colors, strict=True)
         ]
-    styles = []
-    for (group, models), gradient in zip(
-        model_groups.items(), GROUP_GRADIENTS, strict=False
-    ):
-        kept = [model for model in models if model in available_models]
-        # Evenly spread colors
-        shades = [rank / max(len(kept) - 1, 1) for rank in range(len(kept))]
-        colors = sample_colorscale(gradient, shades)
-        styles += [
-            (model, color, group) for model, color in zip(kept, colors, strict=True)
-        ]
-    return styles
+    return [
+        (model, LLM_PALETTE[model], group)
+        for group, models in model_groups.items()
+        for model in models
+        if model in available_models
+    ]
 
 
 def add_group_legends(fig: go.Figure, groups: list[str]) -> None:

@@ -45,6 +45,8 @@ def plot_entity_counts_by_category(
     df: pd.DataFrame,
     output_path: Path | None = None,
     logger: "loguru.Logger" = loguru.logger,
+    *,
+    show_title: bool = True,
 ) -> plt.Figure:
     """Plot a bar chart showing the total number of entities per category.
 
@@ -85,11 +87,12 @@ def plot_entity_counts_by_category(
         )
     # Set title, labels, and legend.
     total_entities = counts.sum()
-    ax.set_title(
-        "Entity counts by category "
-        f"({total_texts} texts / {total_entities:,} entities)",
-        fontsize=15,
-    )
+    if show_title:
+        ax.set_title(
+            "Entity counts by category "
+            f"({total_texts} texts / {total_entities:,} entities)",
+            fontsize=15,
+        )
     ax.set_ylabel("Entity count", fontsize=13)
     ax.set_ylim(0, max(counts) * 1.2)
     ax.set_xticks(x)
@@ -219,7 +222,7 @@ def plot_per_doc_entity_counts(
             xlabel="Number of entities",
             ylabel="Number of documents",
             xlim=(-0.5, global_max + 0.5),
-            xticks=range(global_max + 1),
+            xticks=range(0, global_max + 1, 1 if global_max <= 60 else 10),
             title=f"Category {category}\nmin: {min_val} max: {max_val}",
         )
         axis.title.set_fontweight("bold")
@@ -244,6 +247,8 @@ def plot_categories_per_text_distribution(
     df: pd.DataFrame,
     output_path: Path | None = None,
     logger: "loguru.Logger" = loguru.logger,
+    *,
+    show_title: bool = True,
 ) -> plt.Figure:
     """Plot distribution of unique entity categories per text.
 
@@ -304,15 +309,18 @@ def plot_categories_per_text_distribution(
         if total > 0:
             ax.text(idx, total + 0.2, str(total), ha="center", va="bottom")
     # Configure plot labels and layout attributes.
+    if show_title:
+        ax.set_title(
+            f"Category diversity per document\n({n_texts} texts / {n_cats} categories)"
+        )
     ax.set(
-        title=f"Category diversity per document\n({n_texts} texts / "
-        f"{n_cats} categories)",
         xlabel="Distinct categories per document",
         ylabel="Number of documents",
     )
     ax.tick_params(axis="x", rotation=0)
-    # Two-column legend, short enough to stay above the bars.
-    ax.legend(loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.2)
+    # Two-column legend, above the bars and away from the highest one.
+    legend_side = "left" if totals[1] < totals.max() else "right"
+    ax.legend(loc=f"upper {legend_side}", ncol=2, columnspacing=0.8, handlelength=1.2)
     ax.set_ylim(top=ax.get_ylim()[1] * 1.25)
     # Save the plot.
     if output_path:
