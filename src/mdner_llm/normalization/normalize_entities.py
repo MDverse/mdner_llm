@@ -21,7 +21,7 @@ from mdner_llm.common import clean_text
 from mdner_llm.logger import create_logger
 from mdner_llm.models.entities import ListOfEntities
 from mdner_llm.models.entities_normalized import ListOfEntitiesNormalized
-from mdner_llm.models.simulation_time import SimulationTimes
+from mdner_llm.models.simulation_time import SimulationTime, SimulationTimes
 from mdner_llm.normalization.classify_molecules import (
     find_in_database,
     identify_molecule,
@@ -30,6 +30,7 @@ from mdner_llm.normalization.classify_molecules import (
 )
 
 STIME_RE = re.compile(r"([0-9]+)(\.?[0-9]+)? *(ps|ns|μs|ms|s)", re.IGNORECASE)
+NS_PER_UNIT = {"ps": 1e-3, "ns": 1, "μs": 1e3, "ms": 1e6, "s": 1e9}
 STEMP_RE = re.compile(r"([0-9]+)(\.?[0-9]+)?( *˚? *[a-z]*)?", re.IGNORECASE)
 # Integer part, decimal part, then unit with an optional degree sign.
 # "\u030a" is the ring of "˚" after Unicode normalization (NFKC).
@@ -189,21 +190,55 @@ def norm_temp(temperature: str) -> dict[str, Any]:
     return {"text_normalized": f"{value:g} {unit}", "value": value, "unit": unit}
 
 
+def get_longest_time(
+    simulation_time: str, times: list[SimulationTime]
+) -> dict[str, Any]:
+    """Keep one time per entity, the longest, and write it in ns.
+
+    - One time: we want the length of the simulation, and an interval is not two
+      simulations. Its end is the closest to this length, whether it is a part of a
+      trajectory ("500-1000 ns") or a range over replicas ("0.6-1.6 μs per replica").
+    - In ns: "1 μs" and "1000 ns" are the same time and must be counted together.
+
+    Returns
+    -------
+    dict[str, Any]
+        Text in ns, with the original value and unit: "1 μs" -> "1000 ns", 1, "μs".
+        Only the text, unchanged, if the value ("microsecond") or the unit ("148")
+        is missing.
+    """
+    complete_times = [time for time in times if time.value is not None and time.unit]
+    # The LLM sometimes invents a unit for a number alone: check the text itself.
+    has_unit = any(char.isalpha() for char in simulation_time)
+    if not complete_times or not has_unit:
+        return {"text_normalized": simulation_time}
+    longest = max(complete_times, key=lambda time: time.value * NS_PER_UNIT[time.unit])
+    value_in_ns = longest.value * NS_PER_UNIT[longest.unit]
+    return {
+        "value": longest.value,
+        "unit": longest.unit,
+        # .10g: up to 10 digits, without useless zeros (1000.0 -> "1000") nor
+        # scientific notation from 1 ms, unlike :g (2000000.0 -> "2e+06").
+        "text_normalized": f"{value_in_ns:.10g} ns",
+    }
+
+
 # Cached: the LLM is called (and paid) once per distinct time, e.g. "100 ns".
 # Failures are cached too, until the end of the program (or the webapp restart).
 @cache
 def norm_stime(
     simulation_time: str, stime_model_name: str, api_key: str | None = None
 ) -> list[dict[str, Any]]:
-    """Normalize a simulation time with an LLM.
+    """Normalize a simulation time with an LLM, see `get_longest_time`.
 
-    e.g. "100-200 ns" -> [{"value": 100.0, "unit": "ns", ...}, {"value": 200.0, ...}].
+    e.g. "100-200 ns" -> [{"value": 200.0, "unit": "ns", "text_normalized": "200 ns"}].
 
     Returns
     -------
     list[dict[str, Any]]
-        Normalized text, value and unit of each time. Only the text, unchanged,
-        if there is no value (e.g. "microsecond") or if the LLM fails.
+        Normalized text, value and unit of the longest time. Only the text,
+        unchanged, if there is no value (e.g. "microsecond") or if the LLM fails.
+        Empty for "0 ns": a starting point, not a simulation time.
     """
     load_dotenv()
     client = instructor.from_openai(
@@ -231,16 +266,10 @@ def norm_stime(
     ) as exc:
         logger.error(f"STIME: LLM failed for '{simulation_time}': {exc}")
         return [{"text_normalized": simulation_time}]
-    times = [
-        {
-            "value": time.value,
-            "unit": time.unit,
-            "text_normalized": f"{time.value} {time.unit or ''}".strip(),
-        }
-        for time in answer.output
-        if time.value is not None
-    ]
-    return times or [{"text_normalized": simulation_time}]
+    # "0 ns" is a starting point, not a simulation time: the entity is removed.
+    if answer.output and all(time.value == 0 for time in answer.output):
+        return []
+    return [get_longest_time(simulation_time, answer.output)]
 
 
 def norm_stime_regex(simulation_time: str) -> tuple[float | None, str | None]:
@@ -318,7 +347,7 @@ def normalize_entity(
       With its type and IDs if `molecules` is given (see `norm_mol`).
     - STEMP: "37 °C" -> "310.15 K".
     - FFM / SOFTNAME: canonical name from the database, if a path is given.
-    - STIME: one result per time found by the LLM, if a model is given.
+    - STIME: longest time found by the LLM, in ns, if a model is given.
     - Other categories are only cleaned.
 
     Returns
@@ -326,7 +355,7 @@ def normalize_entity(
     list[dict[str, Any]]
         Normalized fields: "text_normalized", with "value" and "unit" for STEMP and
         STIME, or "molecular_type", "chebi_id" and "pubchem_id" for MOL.
-        One result, or several for a STIME with several times.
+        Empty for a STIME of 0, which is then removed.
     """
     name = clean_text(name)
     if category == "STEMP":

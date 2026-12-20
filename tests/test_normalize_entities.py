@@ -1,11 +1,15 @@
 """Tests of normalize_entities.py: normalization and hallucination check."""
 
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 
+from mdner_llm.models.simulation_time import SimulationTime, SimulationTimes
+from mdner_llm.normalization import normalize_entities
 from mdner_llm.normalization.normalize_entities import (
     check_hallucination,
+    get_longest_time,
     normalize_entity,
 )
 
@@ -25,6 +29,36 @@ TEXT = "popc bilayer simulated with gromacs for 60 to 200 ns"
 def test_temperatures_are_converted_to_kelvin(text: str, expected: str) -> None:
     """Every way of writing a temperature gives a value in kelvin."""
     assert normalize_entity(text, "STEMP")[0]["text_normalized"] == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "times", "expected"),
+    [
+        ("1 μs", [(1, "μs")], "1000 ns"),
+        ("0-1000 ns", [(0, "ns"), (1000, "ns")], "1000 ns"),
+        ("300 ns and 1 μs", [(300, "ns"), (1, "μs")], "1000 ns"),
+        ("microsecond", [(None, None)], "microsecond"),
+        # The LLM invents units for a number alone.
+        ("148", [(148, "ns"), (148, "s")], "148"),
+    ],
+)
+def test_longest_simulation_time_is_kept_in_ns(
+    text: str, times: list, expected: str
+) -> None:
+    """An interval gives one time, and a time without value or unit is unchanged."""
+    times = [SimulationTime(value=value, unit=unit) for value, unit in times]
+    assert get_longest_time(text, times)["text_normalized"] == expected
+
+
+def test_simulation_time_of_zero_is_removed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A time of 0 is a starting point, not the length of a simulation."""
+    client = MagicMock()
+    client.chat.completions.create.return_value = SimulationTimes(
+        input="0 ns", output=[SimulationTime(value=0, unit="ns")]
+    )
+    monkeypatch.setattr(normalize_entities.instructor, "from_openai", lambda _: client)
+    result = normalize_entity("0 ns", "STIME", stime_model_name="test", api_key="test")
+    assert result == []
 
 
 @pytest.mark.parametrize(
