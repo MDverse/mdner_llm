@@ -72,7 +72,7 @@ def extract_entities_all_texts(
 
         # Log progress
         percent_done = (idx / total_files) * 100
-        logger.info(f"Processed {idx}/{total_files} files ({percent_done:.1f}%)")
+        logger.info(f"Processed {idx}/{total_files} files ({percent_done:.0f}%)")
 
     elapsed_time = int((datetime.now(UTC) - start_time).total_seconds())
     logger.success(

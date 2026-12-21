@@ -408,6 +408,18 @@
     "openrouter_link": "https://openrouter.ai/mistralai/mistral-5-flash"
   },
   {
+    "id": "mistralai/mistral-5-nano",
+    "name": "Mistral 5 Nano",
+    "size_in_B": {
+      "active": 7,
+      "all": 95
+    },
+    "open_weight": true,
+    "architecture": "MoE Decoder",
+    "release_date": "2026-12-17",
+    "openrouter_link": "https://openrouter.ai/mistralai/mistral-5-nano"
+  },
+  {
     "id": "qwen/qwen4-35b-a3b",
     "name": "Qwen4 35B A3B",
     "size_in_B": {
