@@ -420,6 +420,30 @@
     "openrouter_link": "https://openrouter.ai/mistralai/mistral-5-nano"
   },
   {
+    "id": "qwen/qwen3-14b",
+    "name": "Qwen3 14B",
+    "size_in_B": {
+      "active": 14,
+      "all": 14
+    },
+    "open_weight": true,
+    "architecture": "Dense Decoder",
+    "release_date": "2025-04-28",
+    "openrouter_link": "https://openrouter.ai/qwen/qwen3-14b"
+  },
+  {
+    "id": "meta-llama/llama-3.1-70b-instruct",
+    "name": "Llama 3.1 70B Instruct",
+    "size_in_B": {
+      "active": 70,
+      "all": 70
+    },
+    "open_weight": true,
+    "architecture": "Dense Decoder",
+    "release_date": "2024-07-23",
+    "openrouter_link": "https://openrouter.ai/meta-llama/llama-3.1-70b-instruct"
+  },
+  {
     "id": "qwen/qwen4-35b-a3b",
     "name": "Qwen4 35B A3B",
     "size_in_B": {
