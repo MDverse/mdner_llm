@@ -82,7 +82,7 @@ rule train_gliner:
         # Keep only the best model of each fold: the other checkpoints
         # (several GB each) would fill the disk.
         find {GLINER_DIR}/models/{wildcards.model}/seed_{wildcards.seed} \
-            -mindepth 2 -maxdepth 2 -type d \( -name "checkpoint-*" -o -name final \) \
+            -mindepth 2 -maxdepth 2 -type d \\( -name "checkpoint-*" -o -name final \\) \
             -exec rm -rf {{}} +
         """
 
