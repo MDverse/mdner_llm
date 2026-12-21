@@ -39,7 +39,7 @@ The following repository contains trajectory data from 1-microsecond MD simulati
 source = "https://zenodo.org/records/18089451"
 
 [llm]
-model_name = "google/gemini-3.8-flash"
+model_name = "openai/gpt-6.1-terra"
 framework = "instructor"
 prompt_path = "docs/prompt_template.md"
 guidelines_path = "docs/annotation_rules.md"
