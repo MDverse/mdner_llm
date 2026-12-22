@@ -16,6 +16,7 @@ from matplotlib.ticker import MaxNLocator
 from pandas.io.formats.style import Styler
 from sklearn.metrics import roc_auc_score, roc_curve
 
+from mdner_llm.visualization.export import save_figure
 from mdner_llm.visualization.llm import load_models_metadata
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
@@ -735,6 +736,7 @@ def apply_benchmark_layout(
             hovermode=False,
             barmode="overlay",
             # Model names on the left; height grows with the number of models.
+            width=1000,
             height=200 + 22 * len(data),
             margin={"l": 240, "r": 230, "t": 40, "b": 80},
             # Model axis reversed: first model (weakest family) at the top.
@@ -751,6 +753,8 @@ def apply_benchmark_layout(
         figure.update_layout(
             hovermode=False,
             barmode="overlay",
+            width=1000,
+            height=550,
             margin={"l": 80, "r": 140, "t": 90, "b": 150},
             xaxis={**model_axis, "tickangle": -45, "range": [-0.5, len(data) - 0.5]},
             yaxis=score_axis,
@@ -811,6 +815,7 @@ def plot_benchmark_gliner_models(
     category: str = "OVERALL_MICRO",
     metadata_path: str | Path | None = None,
     orientation: str = "vertical",
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot benchmark bar chart comparing base vs fine-tuned models.
 
@@ -952,6 +957,7 @@ def plot_benchmark_gliner_models(
         add_human_iaa_line(figure, human_iaa, horizontal=horizontal)
     # Configure publication-ready theme and layout dimensions
     apply_benchmark_layout(figure, data, metric, metric_title, horizontal=horizontal)
+    save_figure(figure, output_path)
     return figure
 
 
@@ -1037,6 +1043,7 @@ def plot_confidence_score_distributions(
     seed: str | int | None = None,
     *,
     log_y: bool = False,
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot the confidence score histograms of TP and FP for one model and seed.
 
@@ -1051,6 +1058,8 @@ def plot_confidence_score_distributions(
         single "none" seed.
     log_y : bool
         Log scale on the density axis.
+    output_path : str | Path | None
+        Image file to save the figure to (format given by the extension).
 
     Returns
     -------
@@ -1088,6 +1097,8 @@ def plot_confidence_score_distributions(
         template="simple_white",
         barmode="overlay",
         hovermode=False,
+        width=1000,
+        height=550,
         # Ticks every 0.1, in the middle of a bar.
         xaxis={
             **axis,
@@ -1109,6 +1120,7 @@ def plot_confidence_score_distributions(
             "yanchor": "bottom",
         },
     )
+    save_figure(figure, output_path)
     return figure
 
 
@@ -1146,6 +1158,7 @@ def plot_paper_roc_curves(
     metadata_path: str | Path | None = None,
     models: list[str] | None = None,
     curve_seed: str | int = 42,
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot the ROC curves of the confidence scores, TP against FP.
 
@@ -1159,6 +1172,8 @@ def plot_paper_roc_curves(
         Keep only these models (exact names of the "model" column).
     curve_seed : str | int
         Seed whose ROC curve is drawn for the fine-tuned models.
+    output_path : str | Path | None
+        Image file to save the figure to (format given by the extension).
 
     Returns
     -------
@@ -1253,6 +1268,7 @@ def plot_paper_roc_curves(
             "font": {"size": 10, "family": "Arial"},
         },
     )
+    save_figure(fig, output_path)
     return fig
 
 
@@ -1260,6 +1276,7 @@ def plot_threshold_impact_heatmap(
     comparison_dataframe: pd.DataFrame,
     metric: str = "f1",
     metadata_path: str | Path | None = None,
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot the metric change due to the confidence threshold, per model and category.
 
@@ -1274,6 +1291,8 @@ def plot_threshold_impact_heatmap(
         "f1", "precision" or "recall".
     metadata_path : str | Path | None
         Metadata file giving the short model names of the y-axis.
+    output_path : str | Path | None
+        Image file to save the figure to (format given by the extension).
 
     Returns
     -------
@@ -1336,4 +1355,5 @@ def plot_threshold_impact_heatmap(
         xaxis={"side": "top", "tickangle": 0, "tickfont": {"size": 11}},
         yaxis={"tickfont": {"size": 11}},
     )
+    save_figure(figure, output_path)
     return figure
