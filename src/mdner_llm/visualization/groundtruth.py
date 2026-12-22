@@ -12,11 +12,11 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import umap
-from matplotlib.ticker import MaxNLocator
+from matplotlib.ticker import FuncFormatter, MaxNLocator
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
-from mdner_llm.annotations.categories import CATEGORIES
+from mdner_llm.annotations.categories import CATEGORIES, CATEGORY_TITLES
 from mdner_llm.annotations.create_embeddings import get_or_create_embeddings
 from mdner_llm.visualization.colors import COLORS
 
@@ -44,7 +44,6 @@ STATS_BOX = {
 def plot_entity_counts_by_category(
     df: pd.DataFrame,
     output_path: Path | None = None,
-    logger: "loguru.Logger" = loguru.logger,
     *,
     show_title: bool = True,
 ) -> plt.Figure:
@@ -80,7 +79,7 @@ def plot_entity_counts_by_category(
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             total,
-            f"{total:.0f}\n({unique:.0f})",
+            f"{total:,.0f}\n({unique:,.0f})",
             ha="center",
             va="bottom",
             fontsize=10,
@@ -90,11 +89,12 @@ def plot_entity_counts_by_category(
     if show_title:
         ax.set_title(
             "Entity counts by category "
-            f"({total_texts} texts / {total_entities:,} entities)",
+            f"({total_texts:,} texts / {total_entities:,} entities)",
             fontsize=15,
         )
     ax.set_ylabel("Entity count", fontsize=13)
     ax.set_ylim(0, max(counts) * 1.2)
+    ax.yaxis.set_major_formatter(FuncFormatter("{:,.0f}".format))
     ax.set_xticks(x)
     ax.set_xticklabels(categories, fontweight="bold")
     ax.legend(
@@ -119,7 +119,6 @@ def plot_top_entities_per_category(
     df: pd.DataFrame,
     top_n: int = 10,
     output_path: Path | None = None,
-    logger: "loguru.Logger" = loguru.logger,
 ) -> plt.Figure:
     """Plot the most frequent names of each category, counted in texts.
 
@@ -128,16 +127,8 @@ def plot_top_entities_per_category(
     plt.Figure
         Figure with one horizontal bar chart per category.
     """
-    titles = {
-        "MOL": "Molecules (MOL)",
-        "SOFTNAME": "Software names (SOFTNAME)",
-        "STEMP": "Simulation temperatures (STEMP)",
-        "FFM": "Force fields and models (FFM)",
-        "SOFTVERS": "Software versions (SOFTVERS)",
-        "STIME": "Simulation times (STIME)",
-    }
     fig, axes = plt.subplots(2, 3, figsize=(18, 10))
-    for ax, (category, title) in zip(axes.flat, titles.items(), strict=True):
+    for ax, (category, title) in zip(axes.T.flat, CATEGORY_TITLES.items(), strict=True):
         # Number of texts mentioning each name.
         counts = (
             df[df["category"] == category]
@@ -164,10 +155,12 @@ def plot_per_doc_entity_counts(
     df: pd.DataFrame,
     *,
     non_redundant: bool = False,
+    show_labels: bool = True,
     output_path: Path | None = None,
-    logger: "loguru.Logger" = loguru.logger,
 ) -> plt.Figure:
     """Plot per-document entity count distributions by category.
+
+    Set show_labels to False to hide the count written above each bar.
 
     Returns
     -------
@@ -185,7 +178,8 @@ def plot_per_doc_entity_counts(
         .reset_index()
     )
     # Add missing document/category combinations with zero counts.
-    categories = ["MOL", "FFM", "SOFTNAME", "SOFTVERS", "STIME", "STEMP"]
+    # Categories follow CATEGORIES, two per row (MOL and FFM on the first one).
+    categories = list(CATEGORIES)
     files = df["json_file"].unique()
     index = pd.MultiIndex.from_product(
         [categories, files],
@@ -212,18 +206,21 @@ def plot_per_doc_entity_counts(
             hatch="//" if non_redundant else None,
         )[2]
         # Label non-zero bars and use integer y-axis ticks.
-        axis.bar_label(
-            bars,
-            labels=[int(v) if v else "" for v in bars.datavalues],
-            padding=2,
-        )
+        if show_labels:
+            axis.bar_label(
+                bars,
+                labels=[f"{int(v):,}" if v else "" for v in bars.datavalues],
+                padding=2,
+            )
         axis.yaxis.set_major_locator(MaxNLocator(integer=True))
+        axis.xaxis.set_major_formatter(FuncFormatter("{:,.0f}".format))
+        axis.yaxis.set_major_formatter(FuncFormatter("{:,.0f}".format))
         axis.set(
             xlabel="Number of entities",
             ylabel="Number of documents",
             xlim=(-0.5, global_max + 0.5),
             xticks=range(0, global_max + 1, 1 if global_max <= 60 else 10),
-            title=f"Category {category}\nmin: {min_val} max: {max_val}",
+            title=f"Category {category}\nmin: {min_val:,} max: {max_val:,}",
         )
         axis.title.set_fontweight("bold")
     # Configure overall figure title.
@@ -307,20 +304,33 @@ def plot_categories_per_text_distribution(
     totals = cat_per_file.value_counts().reindex(range(1, n_cats + 1), fill_value=0)
     for idx, total in enumerate(totals):
         if total > 0:
-            ax.text(idx, total + 0.2, str(total), ha="center", va="bottom")
+            ax.text(idx, total + 0.2, f"{total:,}", ha="center", va="bottom")
     # Configure plot labels and layout attributes.
     if show_title:
         ax.set_title(
-            f"Category diversity per document\n({n_texts} texts / {n_cats} categories)"
+            "Category diversity per document\n"
+            f"({n_texts:,} texts / {n_cats} categories)"
         )
     ax.set(
         xlabel="Distinct categories per document",
         ylabel="Number of documents",
     )
     ax.tick_params(axis="x", rotation=0)
+    ax.yaxis.set_major_formatter(FuncFormatter("{:,.0f}".format))
     # Two-column legend, above the bars and away from the highest one.
+    # Matplotlib fills the legend column by column: reorder the entries so that
+    # it reads row by row in the CATEGORIES order (MOL and FFM on the first row).
+    handles, labels = ax.get_legend_handles_labels()
+    order = [*range(0, len(labels), 2), *range(1, len(labels), 2)]
     legend_side = "left" if totals[1] < totals.max() else "right"
-    ax.legend(loc=f"upper {legend_side}", ncol=2, columnspacing=0.8, handlelength=1.2)
+    ax.legend(
+        [handles[i] for i in order],
+        [labels[i] for i in order],
+        loc=f"upper {legend_side}",
+        ncol=2,
+        columnspacing=0.8,
+        handlelength=1.2,
+    )
     ax.set_ylim(top=ax.get_ylim()[1] * 1.25)
     # Save the plot.
     if output_path:

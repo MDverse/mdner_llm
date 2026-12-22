@@ -63,3 +63,13 @@ SHORT_LABELS = {
     "STEMP": "simulation temperature",
     "STIME": "simulation time",
 }
+
+# Titles of the figures with one panel per category, in the order of CATEGORIES.
+CATEGORY_TITLES = {
+    "MOL": "Molecule name (MOL)",
+    "FFM": "Force field and model (FFM)",
+    "SOFTNAME": "Software name (SOFTNAME)",
+    "SOFTVERS": "Software version (SOFTVERS)",
+    "STEMP": "Simulation temperature (STEMP)",
+    "STIME": "Simulation time (STIME)",
+}
