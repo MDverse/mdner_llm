@@ -1635,6 +1635,17 @@ wheels = [
 ]
 
 [[package]]
+name = "matplotlib-venn"
+version = "1.1.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e8/f7/47bddf95492f4d1370ed7164d2b16407805e8eeb38231361de65d387a562/matplotlib-venn-1.1.2.tar.gz", hash = "sha256:6f2b07a03e9bb5a62de2f32f965216739e175176f9d654dd19e7af2c22ec36e3", size = 40821, upload-time = "2025-02-25T10:44:24.294Z" }
+
+[[package]]
 name = "mdner-llm"
 version = "0.1.0"
 source = { editable = "." }
@@ -1651,6 +1662,7 @@ dependencies = [
     { name = "kaleido" },
     { name = "loguru" },
     { name = "matplotlib" },
+    { name = "matplotlib-venn" },
     { name = "openai" },
     { name = "pandas" },
     { name = "pydantic" },
@@ -1696,6 +1708,7 @@ requires-dist = [
     { name = "kaleido", specifier = ">=1.4.0" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "matplotlib", specifier = ">=3.10.3" },
+    { name = "matplotlib-venn", specifier = ">=1.1.2" },
     { name = "openai", specifier = ">=2.15.0" },
     { name = "pandas", specifier = ">=2.2.3" },
     { name = "pydantic", specifier = ">=2.12.5" },

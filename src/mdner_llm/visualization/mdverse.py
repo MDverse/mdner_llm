@@ -3,14 +3,19 @@
 Entities are DataFrames returned by collect_entities, one row per entity.
 """
 
+from functools import partial
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib_venn import venn2, venn2_circles, venn3, venn3_circles
+from matplotlib_venn.layout.venn2 import DefaultLayoutAlgorithm as Venn2Layout
+from matplotlib_venn.layout.venn3 import DefaultLayoutAlgorithm as Venn3Layout
 
-from mdner_llm.visualization.colors import COLORS
+from mdner_llm.annotations.categories import CATEGORIES
+from mdner_llm.visualization.complementarity_analysis import compute_pairwise_agreement
 
 PREDICTION_COLUMNS = ["json_file", "category", "entity_normalized"]
 # Proteins, lipids, ions, carbohydrates and nucleic acids: colors of the figure of
@@ -27,19 +32,6 @@ MOLECULE_COLORS = {
     "Gas, aerosol": "#a9d3e6",
     "Undefined": "#b5b5b5",
 }
-# Venn diagram of 3 circles of radius 1: centers, then positions of the names.
-VENN_CENTERS = [(-0.6, 0.5), (0.6, 0.5), (0, -0.5)]
-VENN_NAMES = [(-0.9, 1.7), (0.9, 1.7), (0, -1.75)]
-# Position of each count, keyed by the models that share the predictions.
-VENN_REGIONS = {
-    (0,): (-1.05, 0.75),
-    (1,): (1.05, 0.75),
-    (2,): (0, -1.05),
-    (0, 1): (0, 0.95),
-    (0, 2): (-0.65, -0.2),
-    (1, 2): (0.65, -0.2),
-    (0, 1, 2): (0, 0.17),
-}
 
 
 def get_predictions(entities: pd.DataFrame) -> set[tuple]:
@@ -53,28 +45,90 @@ def get_predictions(entities: pd.DataFrame) -> set[tuple]:
     return set(entities[PREDICTION_COLUMNS].itertuples(index=False, name=None))
 
 
+def compute_models_agreement(
+    models: dict[str, pd.DataFrame], category: str | None = None
+) -> pd.DataFrame:
+    """Compute the agreement (%) between the predictions of each pair of models.
+
+    Returns
+    -------
+    pd.DataFrame
+        Square matrix of intersection over union percentages, one row per model.
+    """
+    predictions = pd.Series(
+        {
+            name: get_predictions(
+                entities
+                if category is None
+                else entities.query("category == @category")
+            )
+            for name, entities in models.items()
+        }
+    )
+    return compute_pairwise_agreement(predictions, list(models))
+
+
+def format_venn_count(count: int, total: int) -> str:
+    """Format the count of a Venn region with its share of the total.
+
+    Returns
+    -------
+    str
+        Count and percentage, on two lines.
+    """
+    return f"{count:,}\n({count / total:.0%})"
+
+
 def plot_venn(
     models: list[tuple[str, pd.DataFrame, str]], output_path: str | Path
 ) -> None:
-    """Plot the predictions shared by 3 models, given as (name, entities, color).
+    """Plot the predictions shared by 2 or 3 models, given as (name, entities, color).
 
     The size of the circles is fixed: only the counts are informative.
     """
-    predictions = [get_predictions(entities) for _, entities, _ in models]
+    predictions = []
+    names = []
+    for name, entities, _ in models:
+        predictions.append(get_predictions(entities))
+        names.append(name)
+    # Predictions found by at least one model: denominator of the percentages.
     total = len(set.union(*predictions))
+    # All the regions get the same size, otherwise the circles are distorted.
+    if len(models) == 2:
+        venn, venn_circles = venn2, venn2_circles
+        layout = Venn2Layout(fixed_subset_sizes=(1, 1, 1))
+    else:
+        venn, venn_circles = venn3, venn3_circles
+        layout = Venn3Layout(fixed_subset_sizes=(1, 1, 1, 1, 1, 1, 1))
     fig, ax = plt.subplots(figsize=(7, 7))
-    for rank, (name, _, color) in enumerate(models):
-        ax.add_patch(plt.Circle(VENN_CENTERS[rank], 1, color=color, alpha=0.45))
-        label = f"{name}\n({len(predictions[rank]):,})"
-        ax.text(*VENN_NAMES[rank], label, ha="center", va="center", fontsize=14)
-    for region, position in VENN_REGIONS.items():
-        shared = set.intersection(*[predictions[rank] for rank in region])
-        others = [predictions[rank] for rank in range(3) if rank not in region]
-        count = len(shared.difference(*others))
-        label = f"{count:,}\n({count / total:.0%})"
-        ax.text(*position, label, ha="center", va="center", fontsize=13)
-    ax.set(xlim=(-1.9, 1.9), ylim=(-2, 2), aspect="equal")
-    ax.axis("off")
+    # Draw the regions with their counts, and the name of each model with its total.
+    diagram = venn(
+        predictions,
+        set_labels=[
+            f"{name}\n({len(found):,})"
+            for name, found in zip(names, predictions, strict=True)
+        ],
+        subset_label_formatter=partial(format_venn_count, total=total),
+        layout_algorithm=layout,
+        ax=ax,
+    )
+    # The regions are drawn with blended colors: hide them and fill the circles
+    # instead, so that the overlaps get darker.
+    for region in diagram.patches:
+        if region:
+            region.set_visible(False)
+    circles = venn_circles(predictions, layout_algorithm=layout, ax=ax)
+    for circle, (_, _, color) in zip(circles, models, strict=True):
+        circle.set(facecolor=color, edgecolor=color, alpha=0.45, linewidth=1)
+    # Font sizes; centered names would overlap below the 2 circles.
+    for label in diagram.set_labels:
+        label.set_fontsize(14)
+        if len(models) == 3:
+            label.set_horizontalalignment("center")
+    for label in diagram.subset_labels:
+        if label:
+            label.set_fontsize(13)
+    ax.set_title(f"{total:,} unique predictions", fontsize=14)
     fig.savefig(output_path, dpi=300, bbox_inches="tight")
 
 
@@ -86,14 +140,17 @@ def plot_agreement_by_category(
     for group, models in groups.items():
         predictions = [get_predictions(entities) for entities in models]
         columns = {"columns": PREDICTION_COLUMNS}
+        # Predictions found by all the models, and by at least one of them.
         shared = pd.DataFrame(set.intersection(*predictions), **columns)
         found = pd.DataFrame(set.union(*predictions), **columns)
+        # Percentage per category: the two counts are aligned on the category names.
         agreement[group] = (
             100 * shared["category"].value_counts() / found["category"].value_counts()
         )
-    df = pd.DataFrame(agreement).sort_values(list(groups)[-1], ascending=False)
+    # One row per category, in the order of CATEGORIES, one column per group.
+    df = pd.DataFrame(agreement).reindex(list(CATEGORIES))
     ax = df.plot.bar(width=0.8, figsize=(8, 4.5), rot=0)
-    # Pale fill and coloured outline, as in the Venn diagrams.
+    # One set of bars per group: pale fill and colored outline, as in the Venn diagrams.
     for bars, color in zip(ax.containers, colors, strict=True):
         plt.setp(bars, facecolor=(color, 0.45), edgecolor=color)
         ax.bar_label(bars, fmt="%.0f", padding=2)
@@ -131,24 +188,39 @@ def summarize_molecules(
     return summary.reset_index()
 
 
-def plot_molecule_combinations(
-    molecules: pd.DataFrame, output_path: str | Path, top_n: int = 15
+def plot_combinations(
+    entities: pd.DataFrame,
+    output_path: str | Path,
+    top_n: int = 15,
+    type_column: str = "molecular_type",
+    type_colors: dict[str, str] = MOLECULE_COLORS,
+    order: list[str] | None = None,
 ) -> None:
-    """Plot the molecular types found together in the texts, as an UpSet plot.
+    """Plot the types (of `type_column`) found together in the texts, as an UpSet plot.
 
     The colors of a bar are the types of the combination, not their proportions.
+    The types are shown from top to bottom in `order`, by frequency if not given.
     """
-    found = pd.crosstab(molecules["json_file"], molecules["molecular_type"]) > 0
+    # One row per text, one column per type: True if the text mentions the type.
+    found = pd.crosstab(entities["json_file"], entities[type_column]) > 0
+    # Number of texts mentioning each type, from the rarest to the most frequent.
     totals = found.sum().sort_values()
+    # The first row is drawn at the bottom: reverse the order to read it top-down.
+    if order:
+        totals = totals.reindex(order[::-1])
     types = totals.index.tolist()
+    # Number of texts with exactly the same set of types, for the top combinations.
     combinations = found[types].value_counts().head(top_n)
+    # Top: size of the combinations. Left: totals per type. Dots: types combined.
     fig, ((corner, top), (left, dots)) = plt.subplots(
         2, 2, figsize=(11, 7), width_ratios=[1, 4], height_ratios=[1, 1]
     )
     corner.axis("off")
+    # One column per combination: its bar on top, its dots below.
     for x, (is_found, count) in enumerate(combinations.items()):
+        # Rows (types) that belong to the combination.
         rows = [y for y, present in enumerate(is_found) if present]
-        colors = [MOLECULE_COLORS[types[y]] for y in rows]
+        colors = [type_colors[types[y]] for y in rows]
         dots.scatter([x] * len(rows), rows, s=130, c=colors, edgecolor="k", zorder=3)
         # Gradient of the types, in the order of the dots (one type: same color twice).
         gradient = colors if len(colors) > 1 else colors * 2
@@ -159,21 +231,27 @@ def plot_molecule_combinations(
             origin="lower",
             aspect="auto",
         )
+        # Outline of the bar and number of texts, over the gradient.
         top.bar(x, count, fill=False, edgecolor="black", width=0.6)
         top.text(x, count, f"{count:,}", ha="center", va="bottom")
+        # Grey dots for the absent types, and a line linking the types found.
         dots.scatter([x] * len(types), range(len(types)), s=130, color="lightgrey")
         dots.plot([x, x], [rows[0], rows[-1]], color="black", zorder=2)
     top.set(ylabel="Number of texts", xticks=[], xlim=(-0.6, len(combinations) - 0.4))
     top.set_ylim(0, combinations.max() * 1.05)
-    bars = left.barh(types, totals, color=[MOLECULE_COLORS[name] for name in types])
+    # Total number of texts per type, with the bars growing to the left.
+    bars = left.barh(types, totals, color=[type_colors[name] for name in types])
     left.bar_label(bars, fmt="{:,.0f}", padding=3)
     left.set(xlabel="Number of texts", yticks=[], ylim=(-0.6, len(types) - 0.4))
     left.margins(x=0.25)
     left.invert_xaxis()
+    # The axis is inverted: move the labels to the left end of the bars.
     for bar_label in left.texts:
         bar_label.set(ha="right", position=(-3, 0))
+    # Align the dots with the bars of the two other panels.
     dots.set(xticks=[], xlim=top.get_xlim(), ylim=left.get_ylim())
     dots.set_yticks(range(len(types)), types, fontsize=12)
+    # Remove the frames and the ticks.
     for ax in (top, left, dots):
         ax.spines[["top", "right", "left"]].set_visible(False)
     dots.spines["bottom"].set_visible(False)
@@ -184,7 +262,9 @@ def plot_molecule_combinations(
 
 def plot_category_cooccurrence(entities: pd.DataFrame, output_path: str | Path) -> None:
     """Plot, among the texts with the row category, the % with the column one."""
-    found = pd.crosstab(entities["json_file"], entities["category"])[list(COLORS)] > 0
+    found = (
+        pd.crosstab(entities["json_file"], entities["category"])[list(CATEGORIES)] > 0
+    )
     n_texts = found.sum()
     both = found.astype(int).T @ found.astype(int)
     percents = 100 * both.div(n_texts, axis=0)
@@ -198,6 +278,9 @@ def plot_category_cooccurrence(entities: pd.DataFrame, output_path: str | Path) 
     labels = [f"{category} ({count:,})" for category, count in n_texts.items()]
     ax.set_xticks(range(len(percents)), percents.columns, rotation=30)
     ax.set_yticks(range(len(percents)), labels)
-    ax.set(xlabel="Also mentions", ylabel="Texts mentioning (number of texts)")
-    fig.colorbar(image, label="Texts (%)")
+    ax.set(
+        xlabel="... that also mention this category",
+        ylabel="Texts mentioning this category (number)",
+    )
+    fig.colorbar(image, label="% of row texts")
     fig.savefig(output_path, dpi=300, bbox_inches="tight")
