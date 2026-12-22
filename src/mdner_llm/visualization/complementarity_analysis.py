@@ -7,8 +7,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
+from mdner_llm.annotations.categories import CATEGORIES, CATEGORY_TITLES
 from mdner_llm.visualization.colors import COLORS
+from mdner_llm.visualization.export import save_figure
 
 SET_COLUMNS = [
     "groundtruth_by_category",
@@ -224,6 +227,18 @@ def compute_agreement_matrix(
     return compute_pairwise_agreement(entity_sets, annotators)
 
 
+def agreement_label(*, only_true_positives: bool) -> str:
+    """Name the predictions the agreement is computed on.
+
+    Returns
+    -------
+    str
+        e.g. "Agreement on all predictions (%)".
+    """
+    predictions = "true positive" if only_true_positives else "all"
+    return f"Agreement on {predictions} predictions (%)"
+
+
 def plot_model_agreement_heatmap(
     details_csv_path: str | Path,
     models: list[str] | None = None,
@@ -232,13 +247,14 @@ def plot_model_agreement_heatmap(
     *,
     only_true_positives: bool = False,
     base_dir: str | Path | None = None,
+    output_path: str | Path | None = None,
 ) -> go.Figure:
     """Plot the pairwise agreement (%) between annotators as a heatmap.
 
     Returns
     -------
     go.Figure
-        Heatmap without title.
+        Heatmap without title, saved to `output_path` if given.
     """
     matrix = compute_agreement_matrix(
         details_csv_path,
@@ -248,6 +264,28 @@ def plot_model_agreement_heatmap(
         only_true_positives=only_true_positives,
         base_dir=base_dir,
     )
+    return plot_agreement_matrix(
+        matrix,
+        category,
+        only_true_positives=only_true_positives,
+        output_path=output_path,
+    )
+
+
+def plot_agreement_matrix(
+    matrix: pd.DataFrame,
+    category: str | None = None,
+    *,
+    only_true_positives: bool = False,
+    output_path: str | Path | None = None,
+) -> go.Figure:
+    """Plot an agreement matrix (%), e.g. from `compute_pairwise_agreement`.
+
+    Returns
+    -------
+    go.Figure
+        Heatmap without title, saved to `output_path` if given.
+    """
     # Greys by default, else category color (pastel at 0%, dark at 100%)
     colorscale = (
         [[0.0, COLORS[category]], [1.0, "#20242c"]] if category in COLORS else "Greys"
@@ -262,7 +300,12 @@ def plot_model_agreement_heatmap(
             colorscale=colorscale,
             texttemplate="%{z:.0f}",
             textfont={"size": 13},
-            colorbar={"title": {"text": "Agreement (%)"}},
+            colorbar={
+                "title": {
+                    "text": agreement_label(only_true_positives=only_true_positives),
+                    "side": "right",
+                }
+            },
         )
     )
     fig.update_yaxes(autorange="reversed")
@@ -277,6 +320,85 @@ def plot_model_agreement_heatmap(
         width=side + 120,
         height=side,
     )
+    save_figure(fig, output_path)
+    return fig
+
+
+def plot_model_agreement_heatmap_by_category(
+    details_csv_path: str | Path,
+    models: list[str] | None = None,
+    temperatures: list[float] | None = None,
+    *,
+    only_true_positives: bool = False,
+    base_dir: str | Path | None = None,
+    output_path: str | Path | None = None,
+) -> go.Figure:
+    """Plot one agreement heatmap per category, as a grid of 2 rows.
+
+    Returns
+    -------
+    go.Figure
+        Grid of 2 rows and 3 columns, saved to `output_path` if given.
+    """
+    matrices = {
+        category: compute_agreement_matrix(
+            details_csv_path,
+            models=models,
+            temperatures=temperatures,
+            category=category,
+            only_true_positives=only_true_positives,
+            base_dir=base_dir,
+        )
+        for category in CATEGORY_TITLES
+    }
+    return plot_agreement_matrices_by_category(
+        matrices, only_true_positives=only_true_positives, output_path=output_path
+    )
+
+
+def plot_agreement_matrices_by_category(
+    matrices: dict[str, pd.DataFrame],
+    *,
+    only_true_positives: bool = False,
+    output_path: str | Path | None = None,
+) -> go.Figure:
+    """Plot one agreement matrix per category, in a 2 x 3 grid filled by column.
+
+    Returns
+    -------
+    go.Figure
+        Grid of 2 rows and 3 columns, saved to `output_path` if given.
+    """
+    # Plotly reads the titles row by row: the top row, then the bottom one.
+    titles = list(CATEGORY_TITLES.values())
+    fig = make_subplots(
+        rows=2,
+        cols=3,
+        subplot_titles=titles[0::2] + titles[1::2],
+        shared_xaxes=True,
+        shared_yaxes=True,
+        # Default (0.15) leaves a large gap: the top row has no x tick labels.
+        vertical_spacing=0.07,
+    )
+    for i, category in enumerate(CATEGORY_TITLES):
+        heatmap = plot_agreement_matrix(matrices[category], category)
+        # One colorscale per category: the values written in the cells replace it.
+        fig.add_trace(
+            heatmap.data[0].update(showscale=False), row=i % 2 + 1, col=i // 2 + 1
+        )
+    fig.update_yaxes(autorange="reversed")
+    fig.update_xaxes(tickangle=-30)
+    fig.update_layout(
+        template="simple_white",
+        font={"size": 13},
+        title={
+            "text": agreement_label(only_true_positives=only_true_positives),
+            "x": 0.5,
+        },
+        width=1400,
+        height=900,
+    )
+    save_figure(fig, output_path)
     return fig
 
 
@@ -443,12 +565,15 @@ def compute_detailed_category_overlap(df_aligned: pd.DataFrame) -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        One row per category, sorted by ground truth size.
+        One row per category, in the order of CATEGORIES.
     """
     summaries = list(
         starmap(summarize_category_overlap, df_aligned.groupby("category"))
     )
-    return pd.DataFrame(summaries).sort_values(by="total_groundtruth", ascending=False)
+    order = list(CATEGORIES)
+    return pd.DataFrame(summaries).sort_values(
+        by="category", key=lambda categories: categories.map(order.index)
+    )
 
 
 def plot_complementarity_profile(
@@ -491,7 +616,5 @@ def plot_complementarity_profile(
         width=900,
         height=550,
     )
-    if output_fig_path:
-        Path(output_fig_path).parent.mkdir(parents=True, exist_ok=True)
-        fig.write_image(output_fig_path, scale=3)
+    save_figure(fig, output_fig_path)
     return fig
