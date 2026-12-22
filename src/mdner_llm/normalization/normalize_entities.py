@@ -37,6 +37,8 @@ STEMP_RE = re.compile(r"([0-9]+)(\.?[0-9]+)?( *˚? *[a-z]*)?", re.IGNORECASE)
 TEMPERATURE_RE = re.compile(r"([0-9]+)(\.?[0-9]+)?( *[°˚\u030a]? *[a-z]*)?")
 NAMED_TEMPERATURES = {"room temperature": "293 K", "human body temperature": "310 K"}
 LATEX_SUBSCRIPT_RE = re.compile(r"_([0-9]+[+-]?)")
+# A unit alone, without value: "microsecond", "microseconds", "μs" (µ: micro sign).
+MICROSECOND_ALONE_RE = re.compile(r"^(micro[ -]?seconds?|[μµ]s)$", re.IGNORECASE)
 
 STIME_PROMPT = """
 You are a unit normalization assistant for molecular dynamics simulation times.
@@ -204,7 +206,7 @@ def get_longest_time(
     -------
     dict[str, Any]
         Text in ns, with the original value and unit: "1 μs" -> "1000 ns", 1, "μs".
-        Only the text, unchanged, if the value ("microsecond") or the unit ("148")
+        Only the text, unchanged, if the value ("nanoseconds") or the unit ("148")
         is missing.
     """
     complete_times = [time for time in times if time.value is not None and time.unit]
@@ -237,9 +239,12 @@ def norm_stime(
     -------
     list[dict[str, Any]]
         Normalized text, value and unit of the longest time. Only the text,
-        unchanged, if there is no value (e.g. "microsecond") or if the LLM fails.
+        unchanged, if there is no value (e.g. "nanoseconds") or if the LLM fails.
         Empty for "0 ns": a starting point, not a simulation time.
+        "microsecond" alone (no value) is read as 1 μs, without calling the LLM.
     """
+    if MICROSECOND_ALONE_RE.match(simulation_time.strip()):
+        return [{"value": 1.0, "unit": "μs", "text_normalized": "1000 ns"}]
     load_dotenv()
     client = instructor.from_openai(
         OpenAI(
