@@ -9,6 +9,7 @@ import plotly.graph_objects as go
 from pandas.io.formats.style import Styler
 from plotly.subplots import make_subplots
 
+from mdner_llm.visualization.export import save_figure
 from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 
 HEATMAP_COLORS = ["#e6edf6", "#42689c"]
@@ -56,13 +57,6 @@ def load_results(file_path_or_df: str | pd.DataFrame) -> pd.DataFrame:
     if isinstance(file_path_or_df, str):
         return pd.read_csv(file_path_or_df)
     return file_path_or_df
-
-
-def save_figure(fig: go.Figure, output_path: str | Path | None) -> None:
-    """Save a figure (format given by the extension), if a path is given."""
-    if output_path:
-        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-        fig.write_image(output_path, scale=3)
 
 
 def format_score(score: float, best_score: float | None = None) -> str:
