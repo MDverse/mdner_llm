@@ -303,10 +303,10 @@
     "id": "z-ai/glm-5.4",
     "name": "GLM-5.4",
     "size_in_B": {
-      "active": null,
-      "all": null
+      "active": 41,
+      "all": 754
     },
-    "open_weight": false,
+    "open_weight": true,
     "architecture": "MoE Decoder",
     "release_date": "2026-12-02",
     "openrouter_link": "https://openrouter.ai/z-ai/glm-5.4"
