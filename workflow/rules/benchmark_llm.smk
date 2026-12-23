@@ -222,7 +222,7 @@ rule build_benchmark_tables:
 # date (benchmark_models_<YYYY-MM-DD>.zip).
 rule export_benchmark_table:
     input:
-        models_csv=f"{EVAL_DIR}/benchmark_models.csv",
+        benchmark_path=f"{EVAL_DIR}/benchmark_models.csv",
         metadata="data/models_metadata.json",
     output:
         f"{EVAL_DIR}/benchmark_models.html",

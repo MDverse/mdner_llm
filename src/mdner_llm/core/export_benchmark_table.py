@@ -14,7 +14,7 @@ from mdner_llm.visualization.llm import display_benchmark_table
 
 @click.command()
 @click.option(
-    "--models-csv",
+    "--benchmark-path",
     type=click.Path(exists=True, dir_okay=False, path_type=Path),
     required=True,
     help="Benchmark table of the LLMs (benchmark_models.csv).",
@@ -39,7 +39,7 @@ from mdner_llm.visualization.llm import display_benchmark_table
     help="Directory of the HTML page and of the zip file.",
 )
 def run_main_from_cli(
-    models_csv: Path,
+    benchmark_path: Path,
     metadata_path: Path,
     target_nb_texts: int,
     output_dir: Path,
@@ -47,7 +47,7 @@ def run_main_from_cli(
     """Write benchmark_models.html and benchmark_models_<YYYY-MM-DD>.zip."""
     # Same table as in the notebook.
     table = display_benchmark_table(
-        pd.read_csv(models_csv),
+        pd.read_csv(benchmark_path),
         category="OVERALL_MICRO",
         sort_by="Micro F1",
         target_nb_texts=target_nb_texts,
