@@ -555,10 +555,16 @@ def display_benchmark_table(
         "Micro F1": ("f1", "{:.2f}"),
         "Macro F1": ("macro_f1", "{:.2f}"),
         # Seen: good examples of the prompt, unseen: every other entity
-        "Seen among Correct (%)": ("seen_among_correct_(%)", "{:.1f}"),
-        "Recall (Seen)": ("recall_seen", "{:.2f}"),
-        "Recall (Unseen)": ("recall_unseen", "{:.2f}"),
-        "Bad Examples Extracted (%)": ("bad_examples_extracted_(%)", "{:.1f}"),
+        "Share of good examples in correct predictions (%)": (
+            "seen_among_correct_(%)",
+            "{:.1f}",
+        ),
+        "Recall of good examples": ("recall_seen", "{:.2f}"),
+        "Recall of entities not in good examples": ("recall_unseen", "{:.2f}"),
+        "Share of bad examples in all predictions (%)": (
+            "bad_examples_extracted_(%)",
+            "{:.1f}",
+        ),
     }
     table = pd.DataFrame(
         {
