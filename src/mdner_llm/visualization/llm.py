@@ -523,7 +523,6 @@ def display_benchmark_table(
     is_ascending: bool = False,
     without_consensus: bool = True,
     target_nb_texts: int = 4000,
-    base_nb_texts: int = 160,
     metadata_path: str | Path | None = None,
 ) -> Styler:
     """Build and format a centered benchmark summary table for LLMs.
@@ -543,7 +542,8 @@ def display_benchmark_table(
     )
     metadata = load_models_metadata(metadata_path) if metadata_path else {}
     # Extrapolate time and cost to the MDverse corpus
-    scale = target_nb_texts / base_nb_texts
+    # Each model is scaled by the number of texts it was run on (e.g. 160).
+    scale = target_nb_texts / cat_df["number_of_texts_with_category"]
     time_s, cost = cat_df["inference_time_total_(s)"], cat_df["cost_total_($)"]
     estimation = f"MDverse Inference {{}} Estimation (n = {target_nb_texts})"
     # Displayed column: (source column, format of the mean)

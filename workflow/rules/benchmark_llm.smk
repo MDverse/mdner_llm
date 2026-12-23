@@ -76,6 +76,7 @@ rule run_benchmark_llm:
         f"{EVAL_DIR}/benchmark_strategies.csv",
         f"{EVAL_DIR}/benchmark_models.csv",
         f"{EVAL_DIR}/all_per_text_and_category_confusion_metrics.parquet",
+        f"{EVAL_DIR}/benchmark_models.html",
 
 
 # ==============================================================================
@@ -215,3 +216,25 @@ rule build_benchmark_tables:
         details_parquet=f"{EVAL_DIR}/all_per_text_and_category_confusion_metrics.parquet",
     run:
         build_benchmark_tables(Path(EVAL_DIR))
+
+
+# Export the table of the models as an HTML page, zipped with the
+# date (benchmark_models_<YYYY-MM-DD>.zip).
+rule export_benchmark_table:
+    input:
+        models_csv=f"{EVAL_DIR}/benchmark_models.csv",
+        metadata="data/models_metadata.json",
+    output:
+        f"{EVAL_DIR}/benchmark_models.html",
+    params:
+        out_dir=EVAL_DIR,
+        # Time and cost extrapolated to the 5000 MDverse texts.
+        target_nb_texts=5000,
+    shell:
+        """
+        uv run export-benchmark-table \
+            --models-csv {input.models_csv} \
+            --metadata-path {input.metadata} \
+            --target-nb-texts {params.target_nb_texts} \
+            --output-dir {params.out_dir}
+        """
