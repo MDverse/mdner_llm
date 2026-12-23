@@ -76,6 +76,7 @@ rule run_benchmark_llm:
         f"{EVAL_DIR}/benchmark_strategies.csv",
         f"{EVAL_DIR}/benchmark_models.csv",
         f"{EVAL_DIR}/all_per_text_and_category_confusion_metrics.parquet",
+        f"{EVAL_DIR}/benchmark_models.html",
 
 
 # ==============================================================================
@@ -215,3 +216,21 @@ rule build_benchmark_tables:
         details_parquet=f"{EVAL_DIR}/all_per_text_and_category_confusion_metrics.parquet",
     run:
         build_benchmark_tables(Path(EVAL_DIR))
+
+
+
+rule export_benchmark_table:
+    input:
+        notebook="notebooks/benchmark_llm.ipynb",
+        benchmark=f"{EVAL_DIR}/benchmark_models.csv",
+        metadata="data/models_metadata.json",
+    output:
+        f"{EVAL_DIR}/benchmark_models.html",
+    params:
+        out_dir=EVAL_DIR,
+    shell:
+        """
+        uv run jupyter nbconvert {input.notebook} --execute --to html --no-input \
+            --output-dir {params.out_dir} --output benchmark_models
+        zip -j {params.out_dir}/benchmark_models_$(date +%F).zip {output}
+        """

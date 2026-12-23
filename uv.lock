@@ -1177,6 +1177,15 @@ wheels = [
 ]
 
 [[package]]
+name = "itables"
+version = "2.9.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/55/246f94d8d6d3d7acf44d416a02fbd911c556715c42ea0a3e17885f3b3dd7/itables-2.9.2.tar.gz", hash = "sha256:17c0c0e36bbea04cf3927e7930b20dfc882072d6372e96df5fa20b6e0f95bba3", size = 1543367, upload-time = "2026-11-29T23:03:02.561Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e8/17/eb3915d85a648acb32cb8ca3795922edc2a1031a9b76120c17ed98fd4423/itables-2.9.2-py3-none-any.whl", hash = "sha256:8685552ed9f7b5a3bc1210c698ed4d8174786b6c9fa6e788156267e64d658fb9", size = 1569095, upload-time = "2026-11-29T23:03:00.98Z" },
+]
+
+[[package]]
 name = "itsdangerous"
 version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1671,6 +1680,7 @@ dependencies = [
     { name = "gliner2" },
     { name = "instructor" },
     { name = "ipython" },
+    { name = "itables" },
     { name = "jupyterlab" },
     { name = "kaleido" },
     { name = "loguru" },
@@ -1718,6 +1728,7 @@ requires-dist = [
     { name = "gliner2", specifier = ">=2.2.0" },
     { name = "instructor", specifier = ">=1.16.0" },
     { name = "ipython", specifier = "==8.13.2" },
+    { name = "itables", specifier = ">=2.9.2" },
     { name = "jupyterlab", specifier = ">=4.4.4" },
     { name = "kaleido", specifier = ">=1.4.0" },
     { name = "loguru", specifier = ">=0.7.3" },
