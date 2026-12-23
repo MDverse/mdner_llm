@@ -23,14 +23,15 @@ openbioner-base-v2-short:
   short_labels: true
   script: "--with zshot==0.0.11 --with gliner --with 'transformers<5' src/mdner_llm/gliner/extract_entities_with_openbioner_all_texts.py --device cuda"
 
-# ReDefiNER: span model that follows a rulebook built from the category
-# descriptions (https://huggingface.co/jungroo-ai/redefiner-0.8b).
+# ReDefiNER: span model that follows a written rulebook
+# (https://huggingface.co/jungroo-ai/redefiner-0.8b). It is used as intended:
+# with the full annotation guidelines (docs/redefiner_rulebook.md).
 # redefiner[gpu] adds the flash-linear-attention kernels, without which the
 # GPU path is much slower (model card, "Installing").
 redefiner-0.8b:
   model_path: "jungroo-ai/redefiner-0.8b"
   is_trainable: false
-  script: "--with 'redefiner[gpu]' src/mdner_llm/gliner/extract_entities_with_redefiner_all_texts.py --device cuda"
+  script: "--with 'redefiner[gpu]' src/mdner_llm/gliner/extract_entities_with_redefiner_all_texts.py --device cuda --rulebook-path docs/redefiner_rulebook.md"
 
 redefiner-0.8b-short:
   model_path: "jungroo-ai/redefiner-0.8b"

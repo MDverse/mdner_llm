@@ -15,8 +15,9 @@ import loguru
 from dotenv import load_dotenv
 from gliner2.processor import WhitespaceTokenSplitter
 
-# redefiner is not in the project environment: run the script with
-# `uv run --with 'redefiner[gpu]'` (see workflow/configs/gliner_models.yaml).
+# redefiner is not in the project environment, as it needs transformers>=5.19:
+# run the script with `uv run --with 'redefiner[gpu]'`
+# (see workflow/configs/gliner_models.yaml).
 from redefiner import Tagger
 
 from mdner_llm.annotations.categories import CATEGORIES, SHORT_LABELS
@@ -32,14 +33,11 @@ from mdner_llm.logger import create_logger
 from mdner_llm.models.entities import ListOfEntities
 
 
-def build_rulebook(labels: dict[str, str]) -> str:
+def build_rulebook_from_labels(labels: dict[str, str]) -> str:
     """Build the ReDefiNER rulebook: one [TYPE] block per entity type.
 
     Same layout as the rulebooks of the model card (Quickstart section):
     https://huggingface.co/jungroo-ai/redefiner-0.8b#quickstart
-    Only the type names and descriptions are given, the same information as
-    for the GLiNER models: no extra rules or examples, which would give
-    ReDefiNER more information than the other models.
 
     Example: labels {"MOL": "Molecular compounds, ...", "STEMP": "Thermal ..."}
     ->
@@ -174,14 +172,13 @@ def extract_entities_with_redefiner_all_texts(
     output_dir: Path,
     device: str,
     threshold: float,
-    labels: dict[str, str],
+    rulebook: str,
     logger: "loguru.Logger" = loguru.logger,
 ) -> None:
     """Load the model, then extract the entities of every text."""
     # Load the model on the device (Tagger.from_pretrained, model card).
     tagger = Tagger.from_pretrained(model_path, device=device)
     logger.info(f"ReDefiNER loaded on {tagger.device}.")
-    rulebook = build_rulebook(labels)
     # The first call encodes the rulebook and caches it (same rulebook for
     # all texts): do it now, so it is not counted in the first text.
     tagger.extract("warm up", rulebook)
@@ -246,12 +243,20 @@ def extract_entities_with_redefiner_all_texts(
     is_flag=True,
     help="Describe each type by its short name instead of its full description.",
 )
+@click.option(
+    "--rulebook-path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Rulebook file (e.g. docs/redefiner_rulebook.md). "
+    "Default: rulebook built from the type names and descriptions only.",
+)
 def run_main_from_cli(
     model_path: str,
     output_dir: Path,
     texts_path: Path,
     device: str,
     threshold: float,
+    rulebook_path: Path | None,
     *,
     short_labels: bool,
 ) -> None:
@@ -263,9 +268,14 @@ def run_main_from_cli(
     texts, groundtruths, json_paths, urls = load_texts(
         find_json_paths(texts_path), logger=logger
     )
-    # Short entity type names, or full descriptions (the model card advises
-    # descriptions: "Names-only rulebooks are weaker", Limitations section).
+    # Without a rulebook file: rulebook built from the labels (short names for
+    # the short labels run, else the category descriptions).
     labels = SHORT_LABELS if short_labels else CATEGORIES
+    if rulebook_path is not None:
+        rulebook = rulebook_path.read_text(encoding="utf-8")
+        logger.info(f"Rulebook read from {rulebook_path}.")
+    else:
+        rulebook = build_rulebook_from_labels(labels)
     # Extract the entities of every text and save one JSON per text.
     extract_entities_with_redefiner_all_texts(
         texts,
@@ -276,7 +286,7 @@ def run_main_from_cli(
         output_dir,
         device,
         threshold,
-        labels,
+        rulebook,
         logger=logger,
     )
 
