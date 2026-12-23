@@ -43,7 +43,6 @@ benchmark_models:
   - "deepseek/deepseek-v4.1-flash-1214"
   - "z-ai/glm-5.4"
   - "mistralai/mistral-5-flash"
-  
 
 # --- Scenario 2: Benchmark SoT LLM models ---
 full_eval_models:
@@ -112,6 +111,7 @@ determinism_models:
   - "anthropic/claude-opus-5.5"
   - "qwen/qwen3-14b"
   - "meta-llama/llama-3.1-70b-instruct"
+  - "anthropic/claude-opus-5.6"
 
 
 # Total number of runs (including the Scenario 2 run)
