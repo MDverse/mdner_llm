@@ -3,9 +3,13 @@
 import json
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from brokenaxes import brokenaxes
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FormatStrFormatter
 from pandas.io.formats.style import Styler
 from plotly.subplots import make_subplots
 
@@ -16,7 +20,7 @@ HEATMAP_COLORS = ["#e6edf6", "#42689c"]
 # Cold colors for the LLMs (warm colors are for the GLiNER models, see
 # FAMILY_PALETTE): blue to turquoise for frontier LLMs, mauve for lightweight ones.
 LLM_PALETTE = {
-    "anthropic/claude-fable-5.2": "#cbe8ed",
+    "anthropic/claude-fable-5.2": "#8fcbd8",
     "google/gemini-4-neon": "#87c1d5",
     "openai/gpt-6.3-astra": "#a6c3de",
     "moonshotai/kimi-k3.1-pro": "#5f98a6",
@@ -25,12 +29,23 @@ LLM_PALETTE = {
     "deepseek/deepseek-v4.1-flash-1214": "#42689c",
     "mistralai/mistral-large-4-0": "#92a2b1",
     "openai/gpt-6.1-terra": "#8accc0",
-    "google/gemma-4-31b-it": "#d8c4e9",
-    "openai/gpt-oss-20b": "#af91d4",
-    "qwen/qwen4-35b-a3b": "#9f7fc4",
+    "google/gemma-4-31b-it": "#c9aee6",
+    "openai/gpt-oss-20b": "#9b74cc",
+    "qwen/qwen4-35b-a3b": "#6a4699",
 }
 # Horizontal legend centered above the plot
 LEGEND_STYLE = {"orientation": "h", "x": 0.5, "xanchor": "center", "yanchor": "bottom"}
+# Matplotlib look of the Plotly figures: Arial (Liberation Sans on Linux), sizes
+# of the Plotly figures converted from pixels to points (1 px = 0.72 pt)
+PLOTLY_LIKE_STYLE = {
+    "font.family": ["Liberation Sans"],
+    "font.size": 11.5,
+    "axes.titlesize": 11.5,
+    "xtick.labelsize": 11.5,
+    "ytick.labelsize": 10,
+    "xtick.direction": "out",
+    "ytick.direction": "out",
+}
 # Families of the consensus figure, from top to bottom
 FAMILY_COLORS = {
     "Small LLM (single run)": "#d8c4e9",
@@ -285,8 +300,8 @@ def add_group_legends(fig: go.Figure, groups: list[str]) -> None:
         fig.layout[legend_id] = {
             **LEGEND_STYLE,
             "y": 1.04 + 0.1 * (len(groups) - rank),
-            "font": {"size": 18},
-            "title": {"text": f"<b>{group}</b>", "side": "left"},
+            "font": {"size": 15},
+            "title": {"text": f"<b>{group}</b>", "side": "left", "font": {"size": 15}},
         }
 
 
@@ -779,4 +794,113 @@ def plot_small_llm_consensus_vs_frontier(
         },
     )
     save_figure(fig, output_path)
+    return fig
+
+
+def plot_strategy_slopes(
+    df: pd.DataFrame,
+    model_groups: dict[str, list[str]],
+    metric: str = "f1",
+    human_iaa: float | None = None,
+    output_path: str | Path | None = None,
+) -> plt.Figure:
+    """Plot the effect of Instructor as one slope per model, one panel per guideline.
+
+    The first group of `model_groups` is drawn in solid lines, the others dotted.
+    The y axis is broken between 0.04 and 0.5.
+
+    Returns
+    -------
+    plt.Figure
+        Two panels: without and with guidelines.
+    """
+    data = df[df["category"] == "OVERALL_MICRO"]
+    instructor, guideline = label_strategies(
+        data, ("No Instructor", "With Instructor"), ("Without", "With")
+    )
+    scores = data.pivot_table(
+        index=[guideline, instructor], columns="name", values=metric
+    )
+    styles = style_models(list(scores.columns), model_groups)
+    first_group = next(iter(model_groups))
+    line = {"linewidth": 2.2, "marker": "o", "markersize": 7.2}
+    with plt.rc_context(PLOTLY_LIKE_STYLE):
+        fig = plt.figure(figsize=(11, 5.5))
+        # Same plot area as the Plotly figures (1100 x 550 px)
+        grid = fig.add_gridspec(
+            1, 2, left=0.063, right=0.778, bottom=0.163, top=0.873, wspace=0.27
+        )
+        for col, panel in enumerate(("Without", "With")):
+            bax = brokenaxes(
+                ylims=((0, 0.04), (0.5, 1)),
+                height_ratios=(12, 1),
+                subplot_spec=grid[col],
+                hspace=0.1,
+                d=0.012,
+            )
+            for model, color, group in styles:
+                bax.plot(
+                    [0, 1],
+                    scores.loc[panel, model],
+                    color=color,
+                    linestyle="-" if group == first_group else (0, (1, 1)),
+                    **line,
+                )
+            if human_iaa is not None:
+                bax.axhline(
+                    human_iaa, color="#cccccc", linestyle=(0, (6, 4)), linewidth=1.1
+                )
+            bax.set_title(f"{panel} guidelines", pad=8)
+            bax.grid(axis="y", color="black", alpha=0.08)
+            for ax in bax.axs:
+                ax.set_xlim(-0.12, 1.12)
+                ax.tick_params(labelleft=col == 0, length=5)
+                ax.yaxis.set_major_formatter(FormatStrFormatter("%g"))
+            bax.axs[0].set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1])
+            bax.axs[-1].set_yticks([0])
+            bax.axs[-1].set_xticks([0, 1], scores.loc[panel].index)
+        if human_iaa is not None:
+            bax.axs[0].text(
+                1.12,
+                human_iaa - 0.006,
+                "Human IAA",
+                ha="right",
+                va="top",
+                color="#555555",
+            )
+        metric_name = metric.split("_")[0]
+        fig.supylabel(
+            "Micro " + {"f1": "F1"}.get(metric_name, metric_name.capitalize()),
+            x=0.005,
+            fontsize=12.2,
+        )
+        # One legend block per group, on the right
+        for rank, group in enumerate(model_groups):
+            group_styles = [(m, c) for m, c, g in styles if g == group]
+            handles = [
+                Line2D(
+                    [],
+                    [],
+                    color=c,
+                    linestyle="-" if group == first_group else (0, (1, 1)),
+                    **line,
+                )
+                for _, c in group_styles
+            ]
+            fig.legend(
+                handles,
+                [m.split("/")[-1] for m, _ in group_styles],
+                title=group,
+                title_fontproperties={"weight": "bold", "size": 10.8},
+                fontsize=10,
+                loc="upper left",
+                bbox_to_anchor=(0.795, 0.655 - 0.24 * rank),
+                frameon=False,
+                alignment="left",
+            )
+    if output_path:
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_path, dpi=300)
+    # Closed so that Jupyter shows the figure once (the returned one), not twice
+    plt.close(fig)
     return fig

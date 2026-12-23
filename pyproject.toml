@@ -51,6 +51,7 @@ dependencies = [
     "umap-learn>=0.5.12",
     "wordcloud>=1.9.6",
     "matplotlib-venn>=1.1.2",
+    "brokenaxes>=0.6.2",
 ]
 
 [dependency-groups]
