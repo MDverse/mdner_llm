@@ -24,35 +24,38 @@ from mdner_llm.visualization.theme import apply_journal_theme, generate_palette
 # from light for the oldest model to dark for the newest. The order of this dict is
 # the bar order of the benchmark figure.
 FAMILY_PALETTE = {
+    # Warm gradient, light to dark. The GLiNER lineage (GLiNER, GLiNER-BioMed,
+    # GLiNER2, GLiNER2.5) gets saturated colors with clear steps between
+    # generations; the other families get softer, muted shades in between.
     # BioNER (Kosprdic et al., 2023)
-    "bioner": "#f5f0ce",
-    "zeroshotbioner": "#f2e9bb",
-    # GLiNER (Zaratiana et al., 2023)
-    "gliner_base": "#f1e2a9",
-    "gliner_large-v2.1": "#f0da95",
-    # GLiNER News (Tornquist et al., 2024)
-    "gliner_medium_news-v2.1": "#ecce83",
+    "bioner": "#f6efcc",
+    "zeroshotbioner": "#f1e6b6",
     # NuNER Zero (Bogdanov et al., 2024)
-    "nuner_zero-span": "#eac582",
-    "nuner_zero": "#eabe79",
-    "nuner_zero-4k": "#e9b771",
+    "nuner_zero-span": "#efe2a8",
+    "nuner_zero": "#eadb98",
+    "nuner_zero-4k": "#e5d389",
+    # GLiNER (Zaratiana et al., 2023)
+    "gliner_base": "#f6d867",
+    "gliner_large-v2.1": "#f0c945",
+    # GLiNER News (Tornquist et al., 2024)
+    "gliner_medium_news-v2.1": "#e8c07f",
     # ModernGLiNER (2024)
-    "modern-gliner-bi-base-v1.0": "#e5af72",
-    "modern-gliner-bi-large-v1.0": "#e4a86b",
+    "modern-gliner-bi-base-v1.0": "#e3ad78",
+    "modern-gliner-bi-large-v1.0": "#dc9f6d",
     # GLiNER-BioMed (Yazdani et al., 2025)
-    "gliner-biomed-bi-base-v1.0": "#dea16c",
-    "gliner-biomed-bi-large-v1.0": "#df9863",
-    "gliner-biomed-base-v1.0": "#dd8f5d",
-    "gliner-biomed-large-v1.0": "#d98253",
+    "gliner-biomed-bi-base-v1.0": "#eea43c",
+    "gliner-biomed-bi-large-v1.0": "#ea9a33",
+    "gliner-biomed-base-v1.0": "#e58f2b",
+    "gliner-biomed-large-v1.0": "#de8222",
     # GLiNER2 (Zaratiana et al., 2025)
-    "gliner2-base-v1": "#c46446",
-    "gliner2-large-v1": "#ac4b3d",
+    "gliner2-base-v1": "#cf4a3c",
+    "gliner2-large-v1": "#a3342f",
     # GLiNER2.5 (Fastino, 2026)
-    "gliner2.5-base-v1": "#772938",
+    "gliner2.5-base-v1": "#7d2236",
     # OpenBioNER-v2 (Cocchieri et al., 2026)
-    "openbioner-base-v2": "#903f3d",
+    "openbioner-base-v2": "#6a3a45",
     # ReDefiNER (Kumaresan and T A, 2026)
-    "redefiner-0.8b": "#431d27",
+    "redefiner-0.8b": "#3b1d27",
 }
 
 
@@ -816,17 +819,22 @@ def plot_benchmark_gliner_models(
     metadata_path: str | Path | None = None,
     orientation: str = "vertical",
     output_path: str | Path | None = None,
+    models: list[str] | None = None,
 ) -> go.Figure:
     """Plot benchmark bar chart comparing base vs fine-tuned models.
 
-    Fine-tuned models are hatched, models prompted with short labels
-    ("-short" suffix) are dotted; both take the color of their base model.
+    Fine-tuned models are cross-hatched in both diagonals (x), models
+    prompted with short labels ("-short" suffix) are hatched (/); both take
+    the color of their base model.
 
     With `metadata_path`, bars are labeled with the short model names of
     the metadata file instead of the checkpoint names.
 
     `orientation` is "vertical" (one column per model, scores on the y axis)
     or "horizontal" (one row per model, scores on the x axis).
+
+    With `models`, only these models (checkpoint names, as in the "model"
+    column of `df`) are plotted; all models otherwise.
 
     Returns
     -------
@@ -855,15 +863,17 @@ def plot_benchmark_gliner_models(
         metric_title = f"{averaging} {metric_title}"
     # Filter category and extract model attributes
     data = df[df["category"] == category].copy()
+    if models is not None:
+        data = data[data["model"].isin(models)]
     data["base_family"] = data["model"].apply(get_base_family)
     data["generation_group"] = data["base_family"].apply(get_generation_group)
     data["is_finetuned"] = data["model"].str.contains("finetuned", case=False, na=False)
     data["is_short"] = data["model"].str.endswith("-short")
-    # Dotted bars: models prompted with short labels, i.e. the "-short"
-    # variants, and the NuNER Zero models, always prompted with short labels
-    # (they were trained on short type names, see their model card).
+    # Hatched bars: models prompted with short labels, i.e. the "-short"
+    # variants, and the NuNER Zero and BioNER models, always prompted with
+    # short labels (they were trained on short type names).
     data["uses_short_labels"] = data["is_short"] | data["base_family"].str.startswith(
-        "nuner_"
+        ("nuner_", "bioner", "zeroshotbioner")
     )
     model_names = load_model_names(metadata_path) if metadata_path else {}
     data["x_axis_label"] = data["model"].apply(
@@ -871,7 +881,8 @@ def plot_benchmark_gliner_models(
     )
     data[std_col] = data[std_col].fillna(0.0)
     # Order models from weakest to strongest family, following FAMILY_PALETTE:
-    # NuNER, GLiNER v1, ModernGLiNER, GLiNER-BioMed, GLiNER2, then GLiNER2.5.
+    # BioNER, NuNER, GLiNER v1, GLiNER News, ModernGLiNER, GLiNER-BioMed,
+    # GLiNER2, GLiNER2.5, OpenBioNER, then ReDefiNER.
     # Within a family: short labels, base, then fine-tuned (next to its base).
     family_order = list(FAMILY_PALETTE)
     family_rank = {fam: i for i, fam in enumerate(family_order)}
@@ -899,9 +910,9 @@ def plot_benchmark_gliner_models(
             "color": family_to_color[row["base_family"]],
             "line": {"color": "white", "width": 1.2},
             "pattern": {
-                "shape": "/"
+                "shape": "x"
                 if row["is_finetuned"]
-                else ("." if row["uses_short_labels"] else ""),
+                else ("/" if row["uses_short_labels"] else ""),
                 "solidity": 0.22,
                 "fgcolor": "white",
             },
@@ -923,17 +934,25 @@ def plot_benchmark_gliner_models(
     # One legend entry per bar pattern present (empty gray proxy bars),
     # in a second legend, vertical on the right of the plot
     for flag, shape, label in (
-        ("uses_short_labels", ".", "Short labels"),
-        ("is_finetuned", "/", "Fine-tuned"),
+        ("uses_short_labels", "/", "Short labels"),
+        ("is_finetuned", "x", "Fine-tuned"),
     ):
         if data[flag].any():
             figure.add_bar(
                 **proxy_position,
                 orientation="h" if horizontal else "v",
                 name=label,
+                # White swatch with dark strokes and no outline; pattern size
+                # 6 draws three strokes in the tiny legend swatch.
                 marker={
-                    "color": "#9CA3AF",
-                    "pattern": {"shape": shape, "solidity": 0.22, "fgcolor": "white"},
+                    "color": "white",
+                    "line": {"width": 0},
+                    "pattern": {
+                        "shape": shape,
+                        "size": 6,
+                        "solidity": 0.4,
+                        "fgcolor": "#1f2937",
+                    },
                 },
                 showlegend=True,
                 legend="legend2",
