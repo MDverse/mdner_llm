@@ -92,7 +92,6 @@ extract-entities-all-texts-llms-frameworks = "mdner_llm.llm.extract_entities_all
 normalize-extracted-entities = "mdner_llm.normalization.normalize_entities:run_main_from_cli"
 aggregate-consensus-entities = "mdner_llm.core.aggregate_consensus_entities:run_main_from_cli"
 evaluate-entities-extraction = "mdner_llm.core.evaluate_entities_extraction:run_main_from_cli"
-export-benchmark-table = "mdner_llm.core.export_benchmark_table:run_main_from_cli"
 
 train-gliner = "mdner_llm.gliner.train_gliner:run_main_from_cli"
 extract-entities-with-gliner-all-texts = "mdner_llm.gliner.extract_entities_with_gliner_all_texts:run_main_from_cli"

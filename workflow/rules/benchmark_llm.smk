@@ -218,23 +218,19 @@ rule build_benchmark_tables:
         build_benchmark_tables(Path(EVAL_DIR))
 
 
-# Export the table of the models as an HTML page, zipped with the
-# date (benchmark_models_<YYYY-MM-DD>.zip).
+
 rule export_benchmark_table:
     input:
-        benchmark_path=f"{EVAL_DIR}/benchmark_models.csv",
+        notebook="notebooks/benchmark_llm.ipynb",
+        benchmark=f"{EVAL_DIR}/benchmark_models.csv",
         metadata="data/models_metadata.json",
     output:
         f"{EVAL_DIR}/benchmark_models.html",
     params:
         out_dir=EVAL_DIR,
-        # Time and cost extrapolated to the 5000 MDverse texts.
-        target_nb_texts=5000,
     shell:
         """
-        uv run export-benchmark-table \
-            --models-csv {input.models_csv} \
-            --metadata-path {input.metadata} \
-            --target-nb-texts {params.target_nb_texts} \
-            --output-dir {params.out_dir}
+        uv run jupyter nbconvert {input.notebook} --execute --to html --no-input \
+            --output-dir {params.out_dir} --output benchmark_models
+        zip -j {params.out_dir}/benchmark_models_$(date +%F).zip {output}
         """
