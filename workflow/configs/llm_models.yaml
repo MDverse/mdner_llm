@@ -85,6 +85,7 @@ full_eval_models:
   - "mistralai/mistral-5-nano"
   - "qwen/qwen3-14b"
   - "meta-llama/llama-3.1-70b-instruct"
+  - "anthropic/claude-opus-5.6"
 
 # --- Scenario 3: Determinism (repeated runs of some models) ---
 # Run 1 reuses the Scenario 2 run (with_instructor_with_guidelines, T = 1).
