@@ -901,7 +901,7 @@ wheels = [
 
 [[package]]
 name = "gliner"
-version = "0.2.30"
+version = "0.2.31"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -913,9 +913,14 @@ dependencies = [
     { name = "tqdm" },
     { name = "transformers" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/03/3a/8b035ee9be6351a565690376851d01293c1327f0b6c00a537c9646a54585/gliner-0.2.30.tar.gz", hash = "sha256:836374222a1e27ae044b3fd07e12f52cb327e1a268de092371a4190a90ee6bf5", size = 372006, upload-time = "2026-10-31T16:30:04.239Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/df/4b/989ef927f3cab9b1bdcf13b6724fc6513112f577447685bb5c8c94aa0b63/gliner-0.2.31.tar.gz", hash = "sha256:73db172918d29eae67b923f8c5be58d483855426a0ff653093b0015719c5869d", size = 439676, upload-time = "2026-12-24T09:18:59.176Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/ea/6e5cfe1eda660db6e9418db102193fd044f32308522ada59998ded7a1a3a/gliner-0.2.30-py3-none-any.whl", hash = "sha256:ab5d43a8f1c69e76ed296ee6ad5e4c438060ef1c4484fd9c26b21598fbae4865", size = 307783, upload-time = "2026-10-31T16:30:02.637Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/4f/ff311701a01ee055e0db477ff7a4fa3a2878a20ccf84714d510f6f2bebdf/gliner-0.2.31-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:670a76cf162e2e0c0eed18873393e3f22c1a88c3c20a4ff3dc845c5c2ac6a479", size = 363064, upload-time = "2026-12-24T09:18:45.824Z" },
+    { url = "https://files.pythonhosted.org/packages/df/a9/3243e832e98ec9bdf7fd7615e698a229d11879439ea2c541a212c7babc09/gliner-0.2.31-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:3c436533475225eddbefeb5d37e0b07ea641e44a262cecfbbeebd1fa5598962b", size = 361992, upload-time = "2026-12-24T09:18:47.032Z" },
+    { url = "https://files.pythonhosted.org/packages/26/60/08e748bd7ea005a27d01cfec1b812bae27a59e70e6776b14768712147f7d/gliner-0.2.31-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:87577fbae89436bd2b7131ea4215fe4230956644b785c73412276a081897cfdd", size = 558775, upload-time = "2026-12-24T09:18:48.247Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/ea/2e4e633dc329b1403171819ac86569091c0a5787fc73dfc04371bcfaf60c/gliner-0.2.31-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:73639892351ac894797cdaeaa39d08538c59ddb6610c27cf988d97797fb3cccc", size = 565823, upload-time = "2026-12-24T09:18:49.765Z" },
+    { url = "https://files.pythonhosted.org/packages/56/03/c0965d0085db5d0815508aa957c31f9ded25aad38f1fd90ad05b40502fa6/gliner-0.2.31-cp313-cp313-win_amd64.whl", hash = "sha256:30576ea916f55858f2d4fe8464d5cc288142c7622ab242d3966086f6ce8eca9c", size = 557208, upload-time = "2026-12-24T09:18:50.876Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/73/03d040815ee4caf9d1445cd3cfabda51fb70e3fd68931b9baf6266de6d47/gliner-0.2.31-py3-none-any.whl", hash = "sha256:0996abd81c7f24559c0d92274417d597898462d6e496c46645fc8e7a360237bc", size = 343259, upload-time = "2026-12-24T09:18:58.063Z" },
 ]
 
 [package.optional-dependencies]
@@ -925,7 +930,7 @@ training = [
 
 [[package]]
 name = "gliner2"
-version = "2.2.0"
+version = "2.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
@@ -933,9 +938,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/21/b8/e1592946d945ca72fed380d00c4b637f2f6545f29348c17a7fc553301527/gliner2-2.2.0.tar.gz", hash = "sha256:20f99b5a7797d8d1c4491b6504d85a05bf714ec59bfcb84829453be9b524d5d5", size = 424321, upload-time = "2026-11-20T12:21:05.084Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a5/01/bbb7695a567f2affe7b609164beda1dd648c6c682260c4cc17f9a469b448/gliner2-2.2.2.tar.gz", hash = "sha256:f48cb67c3a94c1ec655e3d1737ccd97438739dbbe8ae542d34374764f451e7fc", size = 425835, upload-time = "2026-12-23T16:22:41.911Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/36/64/bbb96c966669af6ee7bfc9b605a2d8d3065e8b060f0460cfc48bfa829215/gliner2-2.2.0-py3-none-any.whl", hash = "sha256:649ec00350a2c337640ac980d5dd1b5a44402aaa59cdca9a4619b11f13d9d803", size = 375840, upload-time = "2026-11-20T12:21:01.445Z" },
+    { url = "https://files.pythonhosted.org/packages/47/21/19953eb2243bdb85bf0f8a918642ad2a2b17708e98aab9b5cf8deb07d593/gliner2-2.2.2-py3-none-any.whl", hash = "sha256:fac4b3439b03aa46b045a84371fad2ba2b1b021063449e7e74dfdbb9828589a3", size = 376289, upload-time = "2026-12-23T16:22:40.43Z" },
 ]
 
 [[package]]
@@ -1724,8 +1729,8 @@ requires-dist = [
     { name = "brokenaxes", specifier = ">=0.6.2" },
     { name = "click", specifier = ">=8.3.0" },
     { name = "fastparquet", specifier = ">=2025.12.0" },
-    { name = "gliner", extras = ["training"], specifier = ">=0.2.30" },
-    { name = "gliner2", specifier = ">=2.2.0" },
+    { name = "gliner", extras = ["training"], specifier = ">=0.2.31" },
+    { name = "gliner2", specifier = ">=2.2.2" },
     { name = "instructor", specifier = ">=1.16.0" },
     { name = "ipython", specifier = "==8.13.2" },
     { name = "itables", specifier = ">=2.9.2" },
