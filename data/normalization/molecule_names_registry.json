@@ -101,6 +101,15 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "ASTN1",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "AT1R",
     "category": "Protein",
     "curation": [
@@ -236,6 +245,14 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "CONA",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:42:33"
+  },
+  {
     "name": "CPs",
     "category": "Protein",
     "curation": [
@@ -360,6 +377,14 @@
     ],
     "date": "2026-12-18T15:55:31",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "ERCC",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
   },
   {
     "name": "EntF*",
@@ -634,6 +659,15 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "H4",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "HIV protein",
     "category": "Protein",
     "curation": [
@@ -787,6 +821,14 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "MA",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:42:33"
+  },
+  {
     "name": "MA-CA-SP",
     "category": "Protein",
     "curation": [
@@ -859,6 +901,14 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "MlaFEDB",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:42:33"
+  },
+  {
     "name": "MspA",
     "category": "Protein",
     "curation": [
@@ -877,12 +927,30 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "NCP",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "NOX4",
     "category": "Protein",
     "curation": [
       "Jev"
     ],
     "date": "2026-12-18T15:56:01",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "NPC",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -920,6 +988,15 @@
     "date": "2026-12-18T15:53:19"
   },
   {
+    "name": "P2",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "P7",
     "category": "Protein",
     "curation": [
@@ -954,6 +1031,14 @@
     ],
     "date": "2026-12-18T15:56:10",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "PMI",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:42:33"
   },
   {
     "name": "PPSA",
@@ -1060,6 +1145,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:56:22",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "RA95",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -1343,6 +1437,24 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "TS",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "TcPOP",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "Toll-like Receptor 4",
     "category": "Protein",
     "curation": [
@@ -1470,6 +1582,16 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "amanitin",
+    "category": "Protein",
+    "curation": [
+      "Manual",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "pubchem_id": "73755106"
+  },
+  {
     "name": "amyloid beta",
     "category": "Protein",
     "curation": [
@@ -1540,6 +1662,14 @@
     ],
     "date": "2026-12-18T15:56:44",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "bfre",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
   },
   {
     "name": "bok",
@@ -1657,6 +1787,14 @@
     ],
     "date": "2026-12-18T15:57:10",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "eYqjD",
+    "category": "Protein",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:42:33"
   },
   {
     "name": "elastin",
@@ -1965,6 +2103,15 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "nucleosome",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "open-lid Rhizopus chinensis lipase",
     "category": "Protein",
     "curation": [
@@ -2250,6 +2397,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:58:24",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "yibk",
+    "category": "Protein",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -2548,6 +2704,34 @@
     "pubchem_id": "134819286"
   },
   {
+    "name": "LDL",
+    "category": "Lipid",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
+  },
+  {
+    "name": "PA",
+    "category": "Lipid",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "PAs",
+    "category": "Lipid",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16337"
+  },
+  {
     "name": "POP1",
     "category": "Lipid",
     "curation": [
@@ -2614,6 +2798,15 @@
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:34086",
     "pubchem_id": "5283499"
+  },
+  {
+    "name": "PPIs",
+    "category": "Lipid",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "PSM",
@@ -2727,6 +2920,16 @@
     "date": "2026-12-18T15:56:58",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:16113"
+  },
+  {
+    "name": "cortisol",
+    "category": "Lipid",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:17650"
   },
   {
     "name": "dilinoleoyl phosphatidylserine",
@@ -2862,6 +3065,17 @@
     "chebi_id": "CHEBI:26208"
   },
   {
+    "name": "progesterone",
+    "category": "Lipid",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:17026"
+  },
+  {
     "name": "sterol",
     "category": "Lipid",
     "curation": [
@@ -2937,6 +3151,26 @@
     "chebi_id": "CHEBI:85867"
   },
   {
+    "name": "5-chloro-2′-deoxyuridine",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "pubchem_id": "65510"
+  },
+  {
+    "name": "AHA",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "AMPH",
     "category": "Small molecule",
     "curation": [
@@ -2948,6 +3182,18 @@
     "chebi_id": "CHEBI:2679"
   },
   {
+    "name": "AXT",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:42:33",
+    "chebi_id": "CHEBI:40968",
+    "pubchem_id": "5281224"
+  },
+  {
     "name": "BH4",
     "category": "Small molecule",
     "curation": [
@@ -2957,6 +3203,14 @@
     "date": "2026-12-18T15:54:54",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15372"
+  },
+  {
+    "name": "BROAD",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:42:33"
   },
   {
     "name": "C15",
@@ -2981,6 +3235,15 @@
     "date": "2026-12-18T15:54:59",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:45296"
+  },
+  {
+    "name": "C4",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "CAM833",
@@ -3011,6 +3274,50 @@
     "date": "2026-12-18T15:55:01",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:85365"
+  },
+  {
+    "name": "CML",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:53014",
+    "pubchem_id": "123800"
+  },
+  {
+    "name": "CTP",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:42:33",
+    "chebi_id": "CHEBI:17677",
+    "pubchem_id": "6176"
+  },
+  {
+    "name": "CU-T12-9",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "pubchem_id": "91826088"
+  },
+  {
+    "name": "DEA",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "DEC",
@@ -3122,6 +3429,25 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "Fe-S cluster",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:42:33",
+    "chebi_id": "CHEBI:30408"
+  },
+  {
+    "name": "GC",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "GSK3β inhibitors",
     "category": "Small molecule",
     "curation": [
@@ -3162,6 +3488,19 @@
     "date": "2026-12-18T15:55:44",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:15377"
+  },
+  {
+    "name": "HIS",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:15971",
+    "pubchem_id": "6274"
   },
   {
     "name": "HIV inhibitors",
@@ -3240,6 +3579,19 @@
     "pubchem_id": "10836"
   },
   {
+    "name": "MG-H1",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:199577",
+    "pubchem_id": "135625302"
+  },
+  {
     "name": "MLN-4760",
     "category": "Small molecule",
     "curation": [
@@ -3249,6 +3601,26 @@
     "date": "2026-12-18T15:55:54",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:166834"
+  },
+  {
+    "name": "Mn4CaO5",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:42:33",
+    "chebi_id": "CHEBI:189552"
+  },
+  {
+    "name": "Mn4O5Ca",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:42:33",
+    "chebi_id": "CHEBI:189552"
   },
   {
     "name": "N-acyl-dipeptidyl beta-ketoacid",
@@ -3271,6 +3643,29 @@
     "pubchem_id": "16637"
   },
   {
+    "name": "N6-methyladenosine",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:21891",
+    "pubchem_id": "102175"
+  },
+  {
+    "name": "NH3",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16134"
+  },
+  {
     "name": "NMS",
     "category": "Small molecule",
     "curation": [
@@ -3282,6 +3677,15 @@
     "pubchem_id": "4120"
   },
   {
+    "name": "OH",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
     "name": "OSDA",
     "category": "Small molecule",
     "curation": [
@@ -3290,12 +3694,31 @@
     "date": "2026-12-18T15:56:05"
   },
   {
+    "name": "OTS",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "pubchem_id": "8157"
+  },
+  {
     "name": "PC",
     "category": "Small molecule",
     "curation": [
       "Jev"
     ],
     "date": "2026-12-18T15:56:07",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "PCA",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -3308,6 +3731,25 @@
     "date": "2026-12-18T15:56:08",
     "model_name": "typesafe/jev-1.16",
     "pubchem_id": "53384373"
+  },
+  {
+    "name": "PFAS",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:172397"
+  },
+  {
+    "name": "PTEG-1",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
   },
   {
     "name": "Perfluorinated Alcohols",
@@ -3328,6 +3770,15 @@
     "date": "2026-12-18T15:56:22",
     "model_name": "typesafe/jev-1.16",
     "pubchem_id": "23056"
+  },
+  {
+    "name": "R1",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "SAG",
@@ -3363,6 +3814,28 @@
     "chebi_id": "CHEBI:15724"
   },
   {
+    "name": "UDP-GlcNAc",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16264"
+  },
+  {
+    "name": "UNC10088",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "pubchem_id": "171975625"
+  },
+  {
     "name": "VPX",
     "category": "Small molecule",
     "curation": [
@@ -3392,6 +3865,26 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "[4Fe-4S]",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:64607"
+  },
+  {
+    "name": "[FeS]",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:42:33",
+    "chebi_id": "CHEBI:30408"
+  },
+  {
     "name": "acthylcholine",
     "category": "Small molecule",
     "curation": [
@@ -3399,6 +3892,17 @@
     ],
     "date": "2026-12-18T15:56:37",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "alanine",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16449"
   },
   {
     "name": "alcohols",
@@ -3434,6 +3938,17 @@
     "chebi_id": "CHEBI:177648"
   },
   {
+    "name": "ammonia",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16134"
+  },
+  {
     "name": "amphetamine",
     "category": "Small molecule",
     "curation": [
@@ -3452,6 +3967,14 @@
     ],
     "date": "2026-12-18T15:56:42",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "asphaltene",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
   },
   {
     "name": "benzodiazepinedione",
@@ -3492,6 +4015,15 @@
       "Jev"
     ],
     "date": "2026-12-18T15:56:48",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "c-P6",
+    "category": "Small molecule",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -3647,6 +4179,18 @@
     "chebi_id": "CHEBI:16236"
   },
   {
+    "name": "ethanolamine",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:16000",
+    "pubchem_id": "700"
+  },
+  {
     "name": "ethylene carbonate",
     "category": "Small molecule",
     "curation": [
@@ -3679,6 +4223,19 @@
     "date": "2026-12-18T15:57:14",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:4904"
+  },
+  {
+    "name": "gln",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:18050",
+    "pubchem_id": "5961"
   },
   {
     "name": "glutamine",
@@ -3832,6 +4389,17 @@
     "date": "2026-12-18T15:57:33",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17790"
+  },
+  {
+    "name": "methionine",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16811"
   },
   {
     "name": "monoethanolamines",
@@ -3988,6 +4556,17 @@
     "chebi_id": "CHEBI:24833"
   },
   {
+    "name": "p-divinylbenzene",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "pubchem_id": "66041"
+  },
+  {
     "name": "p-tolyl phosphate",
     "category": "Small molecule",
     "curation": [
@@ -4017,6 +4596,18 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "panaxynol",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:66722",
+    "pubchem_id": "5281149"
+  },
+  {
     "name": "perfluorinated alcohols",
     "category": "Small molecule",
     "curation": [
@@ -4024,6 +4615,19 @@
     ],
     "date": "2026-12-18T15:58:03",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "phe",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:17295",
+    "pubchem_id": "6140"
   },
   {
     "name": "phenytoin",
@@ -4046,6 +4650,16 @@
     "date": "2026-12-18T15:58:05",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:39462"
+  },
+  {
+    "name": "proline",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:26271"
   },
   {
     "name": "propylene carbonate",
@@ -4098,6 +4712,22 @@
     "chebi_id": "CHEBI:45409"
   },
   {
+    "name": "s1ne",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
+  },
+  {
+    "name": "s1pe",
+    "category": "Small molecule",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
+  },
+  {
     "name": "saquinavir",
     "category": "Small molecule",
     "curation": [
@@ -4107,6 +4737,17 @@
     "date": "2026-12-18T15:58:15",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:63621"
+  },
+  {
+    "name": "serine",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:17822"
   },
   {
     "name": "smoothened agonist",
@@ -4120,6 +4761,27 @@
     "chebi_id": "CHEBI:138438"
   },
   {
+    "name": "spermidine",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:16610"
+  },
+  {
+    "name": "spermine",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:15746"
+  },
+  {
     "name": "talsaclidine",
     "category": "Small molecule",
     "curation": [
@@ -4131,6 +4793,17 @@
     "chebi_id": "CHEBI:754678"
   },
   {
+    "name": "teicoplanin",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:29687"
+  },
+  {
     "name": "tellurium diphenyl dichalcogenides",
     "category": "Small molecule",
     "curation": [
@@ -4138,6 +4811,19 @@
     ],
     "date": "2026-12-18T15:58:18",
     "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "thr",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:16857",
+    "pubchem_id": "6288"
   },
   {
     "name": "tipranavir",
@@ -4162,6 +4848,17 @@
     "chebi_id": "CHEBI:164200"
   },
   {
+    "name": "triterpenoid",
+    "category": "Small molecule",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:36615"
+  },
+  {
     "name": "urea",
     "category": "Small molecule",
     "curation": [
@@ -4173,6 +4870,18 @@
     "chebi_id": "CHEBI:16199"
   },
   {
+    "name": "uridine diphosphate glucose",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:46229",
+    "pubchem_id": "8629"
+  },
+  {
     "name": "vorapaxar",
     "category": "Small molecule",
     "curation": [
@@ -4182,6 +4891,18 @@
     "date": "2026-12-18T15:58:24",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:82702"
+  },
+  {
+    "name": "·NO2",
+    "category": "Small molecule",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:33101",
+    "pubchem_id": "3032552"
   },
   {
     "name": "BPY1,4-TFSI-Li",
@@ -4203,6 +4924,16 @@
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:29310",
     "pubchem_id": "24526"
+  },
+  {
+    "name": "CTAC",
+    "category": "Ion",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:53581"
   },
   {
     "name": "Ca2+",
@@ -4421,6 +5152,18 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "SDS",
+    "category": "Ion",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:8984",
+    "pubchem_id": "3423265"
+  },
+  {
     "name": "alkylammonium",
     "category": "Ion",
     "curation": [
@@ -4464,6 +5207,28 @@
     "chebi_id": "CHEBI:22984"
   },
   {
+    "name": "cetyltrimethylammonium bromide",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:3567"
+  },
+  {
+    "name": "cetyltrimethylammonium chloride",
+    "category": "Ion",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:53581"
+  },
+  {
     "name": "chloride",
     "category": "Ion",
     "curation": [
@@ -4473,6 +5238,16 @@
     "date": "2026-12-18T15:56:56",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:17996"
+  },
+  {
+    "name": "choline",
+    "category": "Ion",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:15354"
   },
   {
     "name": "choline chloride",
@@ -4604,6 +5379,16 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "peroxynitrite",
+    "category": "Ion",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:25941"
+  },
+  {
     "name": "potassium",
     "category": "Ion",
     "curation": [
@@ -4681,6 +5466,40 @@
     "pubchem_id": "66227"
   },
   {
+    "name": "C60",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:33128",
+    "pubchem_id": "123591"
+  },
+  {
+    "name": "C70",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:33195",
+    "pubchem_id": "16131935"
+  },
+  {
+    "name": "CHA",
+    "category": "Material, polymer",
+    "curation": [
+      "Manual"
+    ],
+    "date": "2026-12-24T23:37:57"
+  },
+  {
     "name": "Clathrate Hydrates",
     "category": "Material, polymer",
     "curation": [
@@ -4696,6 +5515,15 @@
       "Jev"
     ],
     "date": "2026-12-19T20:57:39",
+    "model_name": "typesafe/jev-1.16"
+  },
+  {
+    "name": "F-pentamer",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
     "model_name": "typesafe/jev-1.16"
   },
   {
@@ -4730,6 +5558,17 @@
     "date": "2026-12-18T15:56:06",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:53386"
+  },
+  {
+    "name": "PCL",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:53200"
   },
   {
     "name": "PEDOT",
@@ -4816,6 +5655,17 @@
     "chebi_id": "CHEBI:50883"
   },
   {
+    "name": "calcium phosphate",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:77635"
+  },
+  {
     "name": "carbon nanotube",
     "category": "Material, polymer",
     "curation": [
@@ -4895,6 +5745,15 @@
     "date": "2026-12-18T15:57:20",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:132889"
+  },
+  {
+    "name": "hexylthiophene",
+    "category": "Material, polymer",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "neon clathrate",
@@ -5004,6 +5863,60 @@
     "date": "2026-12-18T15:58:20",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:32234"
+  },
+  {
+    "name": "BOG",
+    "category": "Carbohydrate",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:41128",
+    "pubchem_id": "62852"
+  },
+  {
+    "name": "C8G2",
+    "category": "Carbohydrate",
+    "curation": [
+      "Manual",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "pubchem_id": "133920"
+  },
+  {
+    "name": "Cellulose I",
+    "category": "Carbohydrate",
+    "curation": [
+      "Jev",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:62968"
+  },
+  {
+    "name": "FBP",
+    "category": "Carbohydrate",
+    "curation": [
+      "Manual",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:28013",
+    "pubchem_id": "10267"
+  },
+  {
+    "name": "L3",
+    "category": "Carbohydrate",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "N-Glycans",
@@ -5246,6 +6159,16 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "PNA",
+    "category": "Nucleic acid",
+    "curation": [
+      "Manual",
+      "Chebi"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "chebi_id": "CHEBI:48021"
+  },
+  {
     "name": "RNV66",
     "category": "Nucleic acid",
     "curation": [
@@ -5370,6 +6293,19 @@
     "model_name": "typesafe/jev-1.16"
   },
   {
+    "name": "ethylene",
+    "category": "Gas, aerosol",
+    "curation": [
+      "Jev",
+      "Chebi",
+      "Pubchem"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16",
+    "chebi_id": "CHEBI:18153",
+    "pubchem_id": "6325"
+  },
+  {
     "name": "hydrogen sulfide",
     "category": "Gas, aerosol",
     "curation": [
@@ -5401,6 +6337,15 @@
     "date": "2026-12-18T15:57:48",
     "model_name": "typesafe/jev-1.16",
     "chebi_id": "CHEBI:33310"
+  },
+  {
+    "name": "oxygen",
+    "category": "Gas, aerosol",
+    "curation": [
+      "Jev"
+    ],
+    "date": "2026-12-24T23:37:57",
+    "model_name": "typesafe/jev-1.16"
   },
   {
     "name": "1AFO",
