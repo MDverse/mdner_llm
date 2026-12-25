@@ -194,7 +194,7 @@ def add_quality_columns(
     - `nb_hallucinated_entities`:
         Number of predicted entities not found in the original text.
     - `nb_predicted_entities_raw`:
-        Total number of predicted entities.
+        Total number of predicted entities, repeated ones included.
 
     Returns
     -------
@@ -310,6 +310,10 @@ def build_category_level_dataframe(
                     "prediction_by_category": pred_texts,
                     "hallucinated_by_category": hallucinated,
                     "grounded_prediction_by_category": grounded,
+                    # Every mention of the category, repeated ones included.
+                    "nb_predicted_entities_raw": sum(
+                        ent.get("category") == category for ent in pred_entities
+                    ),
                 }
             )
             rows.append(new_row)
@@ -476,6 +480,7 @@ def compute_grouped_stats(
                 "hallucinated_by_category",
                 lambda s: sum(len(x) for x in s),
             ),
+            nb_predicted_entities_raw=("nb_predicted_entities_raw", "sum"),
             pct_correct_format=("is_valid_output_format", lambda s: 100 * s.mean()),
             true_positives=("true_positives", "sum"),
             false_positives=("false_positives", "sum"),
@@ -506,7 +511,6 @@ def compute_grouped_stats(
         .agg(
             nb_texts_with_category=("text", "nunique"),
             pct_correct_format=("is_valid_output_format", lambda s: 100 * s.mean()),
-            nb_hallucinated_entities=("nb_hallucinated_entities", "sum"),
             nb_predicted_entities_raw=("nb_predicted_entities_raw", "sum"),
             total_cost_usd=("inference_cost_usd", "sum"),
             total_inference_time_sec=("inference_time_sec", "sum"),
@@ -526,6 +530,11 @@ def compute_grouped_stats(
             ),
             nb_predicted_entities=(
                 "prediction_by_category",
+                lambda s: s.map(len).sum(),
+            ),
+            # Unique entities, as in nb_predicted_entities.
+            nb_hallucinated_entities=(
+                "hallucinated_by_category",
                 lambda s: s.map(len).sum(),
             ),
             true_positives=("true_positives", "sum"),
