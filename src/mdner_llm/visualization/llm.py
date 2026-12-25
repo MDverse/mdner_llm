@@ -548,6 +548,7 @@ def display_benchmark_table(
     estimation = f"MDverse Inference {{}} Estimation (n = {target_nb_texts})"
     # Displayed column: (source column, format of the mean)
     mean_std_columns = {
+        "Number of Predicted Entities": ("number_of_predicted_entities", "{:.0f}"),
         "Valid Format (%)": ("correct_format_(%)", "{:.0f}"),
         "Hallucinations (%)": ("hallucinations_(%)", "{:.0f}"),
         "Precision": ("precision", "{:.2f}"),
@@ -574,6 +575,7 @@ def display_benchmark_table(
                 for column, values in metadata.items()
             },
             "Number of Runs": cat_df["number_of_runs"],
+            "Number of Texts with Category": cat_df["number_of_texts_with_category"],
             **{
                 column: cat_df[source]
                 for column, (source, _) in mean_std_columns.items()
